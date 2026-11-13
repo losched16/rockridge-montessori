@@ -3,6 +3,7 @@ import fs from 'node:fs';
 const read = (p) => JSON.parse(fs.readFileSync(new URL(p, import.meta.url), 'utf8'));
 const manifest = read('./content/photos.json').photos;
 const generated = read('./content/photos.generated.json');
+const logos = read('./content/logos.generated.json');
 
 export const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -27,3 +28,14 @@ export function img(name, { sizes = '100vw', alt, pos, priority = false } = {}) 
 }
 
 export const photoAlt = (name) => manifest[name]?.alt ?? '';
+
+/** Client-supplied logo as a transparent, responsive <img>. `height` is the displayed height in CSS px. */
+export function logo(name, { height = 72, alt = '', cls = '', priority = false } = {}) {
+  const g = logos[name];
+  if (!g) throw new Error(`Unknown logo "${name}". Run python3 scripts/build-logos.py`);
+  const w = Math.round((height * g.w) / g.h);
+  const srcset = g.sizes.map((s) => `/assets/img/logos/${name}-${s}.webp ${s}w`).join(', ');
+  const src = `/assets/img/logos/${name}-${g.sizes.includes(480) ? 480 : g.sizes[g.sizes.length - 1]}.webp`;
+  const load = priority ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
+  return `<img${cls ? ` class="${cls}"` : ''} src="${src}" srcset="${srcset}" sizes="${w}px" width="${w}" height="${height}" alt="${esc(alt)}" ${load}>`;
+}

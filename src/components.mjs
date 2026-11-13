@@ -2,7 +2,7 @@
 // header/footer/CTAs/forms are defined once so a nav change is a one-line edit.
 
 import { SITE, CAMPUSES, CAMPUS_LIST, NAV, FORMS, PROGRAMS, tourHref, mapsEmbed, mapsLink, upcomingEvents } from './content/site.mjs';
-import { img, esc } from './photos.mjs';
+import { img, logo, esc } from './photos.mjs';
 
 export { esc };
 
@@ -57,7 +57,9 @@ export function layout({ title, description, path, main, ogImage = '/assets/img/
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap">
@@ -113,7 +115,7 @@ export function header(path) {
 
   return `<header class="site-header" data-header>
 <div class="wrap header-row">
-<a class="brand" href="/" aria-label="${esc(SITE.name)}, home"><img class="brand__logo" src="/assets/img/rockridge-quail.png" alt="" width="63" height="44"><span class="brand__name">Rockridge Montessori</span></a>
+<a class="brand" href="/">${logo('rockridge-logo', { height: 72, cls: 'brand__logo', alt: `${SITE.name}, Oakland, California. Home`, priority: true })}</a>
 <nav class="nav" aria-label="Primary"><ul>
 ${items}
 </ul></nav>
@@ -146,7 +148,7 @@ ${c.hours ? `<p>${c.hours}</p>` : ''}
 <div class="wrap">
 <div class="footer__grid">
 <div class="footer__brand">
-<a class="footer__logo" href="/" aria-label="${esc(SITE.name)}, home"><img src="/assets/img/rockridge-quail.png" alt="" width="63" height="44" loading="lazy"><span>Rockridge Montessori</span></a>
+<a class="footer__logo" href="/">${logo('rockridge-logo', { height: 128, alt: `${SITE.name}, Oakland, California. Home` })}</a>
 <p>A family-owned Montessori school serving Oakland families since ${SITE.established}.</p>
 ${btn('/schedule-a-tour/', 'Schedule a Tour', 'light')}
 </div>
@@ -183,10 +185,11 @@ export function heroSplit({ photo, ratio = '45', arch = false, reverse = false, 
 </div></section>`;
 }
 
-export function heroFull({ photo, pos, alt, ...copy }) {
+export function heroFull({ photo, pos, alt, badge, ...copy }) {
+  const badgeHtml = badge ? `<div class="hero__badge">${logo(badge.name, { height: 104, alt: badge.alt, priority: true })}</div>` : '';
   return `<section class="hero hero--full">
 <div class="hero__bg">${img(photo, { sizes: '100vw', priority: true, pos, alt })}</div>
-<div class="wrap hero__inner"><div class="hero__copy hero__copy--light">${heroCopy(copy)}</div></div>
+<div class="wrap hero__inner"><div class="hero__copy hero__copy--light">${badgeHtml}${heroCopy(copy)}</div></div>
 </section>`;
 }
 
@@ -260,7 +263,7 @@ export function campusPanels({ withTour = true } = {}) {
   return `<div class="cpanels">${CAMPUS_LIST.map((c) => {
     const i = info[c.key];
     return `<article class="cpanel">
-<a class="cpanel__img" href="${c.path}" tabindex="-1" aria-hidden="true"><figure class="ph r-32">${img(i.photo, { sizes: '(min-width: 900px) 50vw, 100vw', pos: i.pos })}</figure></a>
+<a class="cpanel__img" href="${c.path}" tabindex="-1" aria-hidden="true"><figure class="ph r-32">${img(i.photo, { sizes: '(min-width: 900px) 50vw, 100vw', pos: i.pos })}</figure><span class="cpanel__badge">${logo(c.logo, { height: 84 })}</span></a>
 <div class="cpanel__body">
 <p class="eyebrow">${c.area}${c.key === 'rockridge' ? '' : ' neighborhood'}</p>
 <h3><a href="${c.path}">${c.name}</a></h3>
@@ -334,9 +337,9 @@ export function tourCta({ eyebrow: e = 'VISIT US', h2, text, campus = null, phot
 }
 
 // ── Contact blocks, map, forms ──────────────────────────────────────────────
-export function contactCard(c, { showHours = true } = {}) {
+export function contactCard(c, { showHours = true, withLogo = false } = {}) {
   return `<div class="ccard">
-<h3>${c.name}</h3>
+${withLogo ? logo(c.logo, { height: 88, cls: 'ccard__logo' }) : ''}<h3>${c.name}</h3>
 <ul class="ccard__list">
 <li>${I.phone}<a href="tel:${c.tel}">${c.phone}</a></li>
 <li>${I.mail}<a href="mailto:${c.email}">${c.email}</a></li>

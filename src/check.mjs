@@ -77,7 +77,8 @@ for (const p of pages) {
   // ── links ──
   for (const m of h.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)) {
     const href = (m[1].match(/\bhref="([^"]*)"/) || [])[1];
-    const text = m[2].replace(/<[^>]+>/g, '').trim();
+    // accessible name = text content + alt text of images inside the link
+    const text = m[2].replace(/<img\b[^>]*\balt="([^"]*)"[^>]*>/g, ' $1 ').replace(/<[^>]+>/g, '').trim();
     if (href === undefined) { err(name, '<a> without href'); continue; }
     if (!text && !/aria-label=/.test(m[1]) && !/aria-hidden="true"/.test(m[1])) err(name, `link with no text: ${href}`);
     if (href.startsWith('tel:')) { if (!allowedTel.has(href.slice(4))) err(name, `unknown phone ${href}`); continue; }

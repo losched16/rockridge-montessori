@@ -16,7 +16,8 @@ src/
   build.mjs               generator; also writes sitemap.xml, robots.txt, vercel.json, 404.html, docs/
   check.mjs               QA checker (links, anchors, images, alt text, headings, meta, JSON-LD, hygiene)
 public/                   generated site + hand-written assets/css/styles.css and assets/js/site.js
-scripts/                  build-images.py (photo pipeline), serve.mjs (local server)
+src/logos/                client-supplied logo originals (Rockridge JPEG, Oak Grove WebP)
+scripts/                  build-images.py (photos), build-logos.py (logos + favicons), serve.mjs (local server)
 docs/                     CLIENT-REVIEW.md (generated checklist), PHOTO-CREDITS.md
 vercel.json               GENERATED (output folder, clean URLs, redirects, headers)
 ```
@@ -29,6 +30,7 @@ npm run check     # QA the built site (fails on broken links, missing alt, bad h
 npm run verify    # build + check
 npm run serve     # http://localhost:8000
 npm run images    # re-download/resize photos from src/content/photos.json (needs Pillow)
+npm run logos     # rebuild transparent logos + favicons from src/logos/ (needs Pillow)
 ```
 
 **Edit `src/`, not `public/*.html`.** Hand-edits to generated HTML are overwritten by the next build.
@@ -62,6 +64,14 @@ All photos are licensed stand-ins (Unsplash License) and are **not** the school'
 (keep the `name-480/800/1200/1800.webp` pattern), or point an entry in `src/content/photos.json` at a new source
 and run `npm run images`. Update the `alt` text to describe the real photo. Every image has explicit
 `width`/`height` and a focal point (`pos`) so crops stay controlled at every breakpoint.
+
+## Logos
+
+The two client-supplied logos live in `src/logos/` and are converted by `npm run logos` into transparent, responsive
+WebP/PNG files in `public/assets/img/logos/` (plus favicons and the touch icon, drawn from the quail mark). They are
+never recolored: the footer inverts them to white with CSS. Where each appears: the Rockridge lockup in the header,
+footer and structured data; each campus's own logo on its campus page (hero badge), its campus panel, its tour
+panel and its contact card. To update a logo, replace the file in `src/logos/` (keep the filename) and run `npm run logos && npm run build`.
 
 ## Design system
 

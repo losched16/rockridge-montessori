@@ -23,6 +23,8 @@ export const SITE = {
 export const CAMPUSES = {
   rockridge: {
     key: 'rockridge',
+    logo: 'rockridge-logo',
+    logoAlt: 'Rockridge Montessori School, Oakland, California',
     name: 'Rockridge Campus',
     short: 'Rockridge',
     path: '/campuses/rockridge/',
@@ -44,6 +46,8 @@ export const CAMPUSES = {
   },
   'oak-grove': {
     key: 'oak-grove',
+    logo: 'oak-grove-logo',
+    logoAlt: 'Rockridge Montessori School, Oak Grove Campus',
     name: 'Oak Grove Campus',
     short: 'Oak Grove',
     path: '/campuses/oak-grove/',
@@ -231,6 +235,7 @@ export const REVIEW = [
   { sev: 'low', area: 'Admissions', item: 'Process steps are written generically to cover both campuses. Rockridge\'s published process: tour, registration form, shadow visit (about 30 minutes for toddlers; typically one morning for ages 3–6, with a developmental screening that may be requested), committee decision, enrollment packet and deposit. Oak Grove\'s: virtual tour, tour (starts with an adult-only class observation of 30–40 minutes), registration form. Confirm whether to publish campus-specific steps.', status: 'confirm' },
   { sev: 'low', area: 'Content', item: 'FAQ answers only restate approved copy and published facts. Ask the client for additional real questions (hours, calendar, meals, drop-off) and answers.', status: 'confirm' },
   { sev: 'low', area: 'Content', item: 'Oak Grove\'s site states breakfast, lunch and snacks are served daily and that cooking and specialized art happen a few times each week (TK/K). Not in the brief, so not published. Add if the client wants them.', status: 'confirm' },
+  { sev: 'med', area: 'Logos', item: 'Both logos are used exactly as supplied. The Rockridge logo arrived as a 1920px JPEG on white and was converted to a transparent version; the Oak Grove logo is only 512px, so it can look soft when shown large on high-density screens. Ask the client for vector originals (SVG, PDF, or AI) of both logos and drop them into src/logos/.', status: 'confirm' },
   { sev: 'low', area: 'Rockridge hours', item: 'No Rockridge hours were provided. None are shown.', status: 'confirm' },
   { sev: 'low', area: 'Launch', item: 'Preview mode is ON (search engines blocked). Set SITE.preview = false and rebuild at launch.', status: 'confirm' },
 ];

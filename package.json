@@ -3,12 +3,15 @@
   "private": true,
   "type": "module",
   "description": "Rockridge Montessori School website: static HTML generated from src/ into public/.",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node src/build.mjs",
     "check": "node src/check.mjs",
     "verify": "node src/build.mjs && node src/check.mjs",
     "serve": "node scripts/serve.mjs",
-    "images": "python3 scripts/build-images.py"
+    "images": "python3 scripts/build-images.py",
+    "logos": "python3 scripts/build-logos.py"
   }
 }

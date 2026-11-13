@@ -21,7 +21,7 @@ export default {
       { tone: 'ivory', id: 'call', cls: 'section--tight' }
     ),
     section(
-      `<div class="wrap"><div class="pair">${contactCard(R)}${contactCard(O)}</div></div>`,
+      `<div class="wrap"><div class="pair">${contactCard(R, { withLogo: true })}${contactCard(O, { withLogo: true })}</div></div>`,
       { tone: 'ivory' }
     ),
     section(

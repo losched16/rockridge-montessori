@@ -25,6 +25,7 @@ The site makes no claims about tuition, current enrollment/availability, staff c
 - [ ] **Events** (needs client answer): The current Rockridge site announces an Open House on Saturday, November 14 at 9:30 AM at the Oak Grove location; Oak Grove's site lists October 3 and 10 (expired). None are on the new site. Add approved events to OPEN_HOUSES in site.mjs; they hide themselves after they end.
 - [ ] **Domain** (needs client answer): Canonical URLs use https://www.rockridgemontessori.org (as in the brief). Confirm www vs apex before launch (SITE.url).
 - [ ] **Redirects** (needs client answer): Old Oak Grove subdomain and old www URLs are mapped in vercel.json for the pages listed in the brief only. Export the full old URL list (Oak Grove has ~23 pages plus neighborhood SEO pages) and map the rest before pointing DNS.
+- [ ] **Logos** (needs client answer): Both logos are used exactly as supplied. The Rockridge logo arrived as a 1920px JPEG on white and was converted to a transparent version; the Oak Grove logo is only 512px, so it can look soft when shown large on high-density screens. Ask the client for vector originals (SVG, PDF, or AI) of both logos and drop them into src/logos/.
 
 ## Nice to confirm
 

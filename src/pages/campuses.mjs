@@ -92,6 +92,7 @@ export const rockridge = {
       ctas: [{ href: tourHref('rockridge'), label: 'Schedule a Rockridge Tour', variant: 'light' }, { href: `tel:${R.tel}`, label: `Call ${R.phone}`, variant: 'outline-light' }],
       photo: 'room-shelves',
       pos: '50% 50%',
+      badge: { name: 'rockridge-logo', alt: 'Rockridge Montessori School, Oakland, California' },
     }),
     imageText({
       eyebrow: 'OUR STORY',
@@ -171,6 +172,7 @@ export const oakGrove = {
       ctas: [{ href: tourHref('oak-grove'), label: 'Schedule an Oak Grove Tour', variant: 'light' }, { href: `tel:${O.tel}`, label: `Call ${O.phone}`, variant: 'outline-light' }],
       photo: 'room',
       pos: '50% 50%',
+      badge: { name: 'oak-grove-logo', alt: 'Rockridge Montessori School, Oak Grove Campus' },
     }),
     imageText({
       eyebrow: 'OUR OAK GROVE STORY',

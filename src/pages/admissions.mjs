@@ -1,4 +1,5 @@
 import { heroCentered, heroSplit, imageText, textBlock, section, timeline, faq, callout, contactCard, contactForm, scheduleCards, tourCta, eyebrow, btn, link, P } from '../components.mjs';
+import { logo } from '../photos.mjs';
 import { CAMPUSES, CAMPUS_LIST, OAK_GROVE_FACTS as OG, TUITION_GUIDE, tourHref } from '../content/site.mjs';
 
 const R = CAMPUSES.rockridge;
@@ -91,7 +92,7 @@ export const howToApply = {
       { h2: 'Helpful Answers', tone: 'cream' }
     ),
     section(
-      `<div class="wrap"><div class="section__head">${eyebrow('NEED HELP?')}<h2>Talk With Our Admissions Teams</h2></div><div class="pair">${contactCard(R)}${contactCard(O)}</div></div>`,
+      `<div class="wrap"><div class="section__head">${eyebrow('NEED HELP?')}<h2>Talk With Our Admissions Teams</h2></div><div class="pair">${contactCard(R, { withLogo: true })}${contactCard(O, { withLogo: true })}</div></div>`,
       { tone: 'ivory' }
     ),
     tourCta({
@@ -186,7 +187,7 @@ const bookingBlock = (c) => {
       ? `<p class="fine">Prefer to talk first? Call <a href="tel:${c.tel}">${c.phone}</a> or use the request form below.</p>`
       : `<p class="fine">Use the request form below, or call <a href="tel:${c.tel}">${c.phone}</a>.</p>`;
   return `<article class="callout tour-panel" id="book-${c.key}">
-${eyebrow(c.area + (c.key === 'rockridge' ? '' : ' neighborhood'))}
+${logo(c.logo, { height: 80, cls: 'tour-panel__logo' })}${eyebrow(c.area + (c.key === 'rockridge' ? '' : ' neighborhood'))}
 <h3>${c.name}</h3>
 <ul class="addr-list">${c.addresses.map((a) => `<li><span>${a}<br>${c.cityLine}</span></li>`).join('')}</ul>
 ${c.hours ? `<p>${c.hours}</p>` : ''}
