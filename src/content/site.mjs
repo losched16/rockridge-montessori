@@ -1,0 +1,253 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// Central content configuration.
+// Anything time-sensitive or needing client confirmation lives HERE, not in the
+// page copy: contacts, program ages, tuition, enrollment status, open houses,
+// booking links. Pages read from this file; run `npm run build` after editing.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const SITE = {
+  // PREVIEW SWITCH. While true: robots.txt disallows all, every page gets
+  // <meta name="robots" content="noindex">, and vercel.json sends X-Robots-Tag.
+  // Set to false (and rebuild) at launch.
+  preview: true,
+
+  url: 'https://www.rockridgemontessori.org', // canonical origin; confirm www vs apex at launch
+  name: 'Rockridge Montessori School',
+  shortName: 'Rockridge Montessori',
+  established: 1986,
+  mission: 'To inspire joyful lifelong learning and nurture curiosity, creativity, and imagination.',
+};
+
+// ── Campuses ────────────────────────────────────────────────────────────────
+// Rockridge is ONE campus group with three addresses. Oak Grove is the sister campus.
+export const CAMPUSES = {
+  rockridge: {
+    key: 'rockridge',
+    name: 'Rockridge Campus',
+    short: 'Rockridge',
+    path: '/campuses/rockridge/',
+    area: 'North Oakland',
+    since: 1986,
+    phone: '(510) 652-7021',
+    tel: '+15106527021',
+    email: 'admin@rockridgemontessori.org',
+    addresses: ['5610 Broadway', '5616 Broadway', '5633 Manila Avenue'],
+    cityLine: 'Oakland, CA 94618',
+    mapQuery: '5610 Broadway, Oakland, CA 94618',
+    hours: null, // not provided for Rockridge; do not invent
+    // Tour booking. Rockridge's published sign-up is the GoHighLevel admission center.
+    tour: {
+      mode: 'link',
+      url: 'https://go.rockridgemontessori.org/admission-center',
+      label: 'Book a Rockridge Tour',
+    },
+    tuitionRequest: { mode: 'mailto', subject: 'Rockridge tuition information request' }, // set mode:'link' + url when the school's tuition request form URL is supplied
+  },
+  'oak-grove': {
+    key: 'oak-grove',
+    name: 'Oak Grove Campus',
+    short: 'Oak Grove',
+    path: '/campuses/oak-grove/',
+    area: 'Oak Knoll',
+    since: 2020,
+    phone: '(510) 430-1322',
+    tel: '+15104301322',
+    email: 'admin@oakgrovelearning.com',
+    addresses: ['8115 Fontaine Avenue'],
+    cityLine: 'Oakland, CA 94605',
+    mapQuery: '8115 Fontaine Avenue, Oakland, CA 94605',
+    hours: 'Monday–Friday, 7:00 AM–6:00 PM',
+    directions: 'Just off the 580 Freeway at the Keller Avenue exit.', // published on Oak Grove's location page
+    // Oak Grove's current site has no booking embed (tours are by phone/email).
+    // When a campus-specific booking URL exists, set mode:'link' and url.
+    tour: { mode: 'request', url: null, label: 'Request an Oak Grove Tour' },
+    tuitionRequest: { mode: 'mailto', subject: 'Oak Grove tuition information request' },
+  },
+};
+export const CAMPUS_LIST = [CAMPUSES.rockridge, CAMPUSES['oak-grove']];
+
+export const mapsEmbed = (c) => `https://maps.google.com/maps?q=${encodeURIComponent(c.mapQuery)}&z=15&output=embed`;
+export const mapsLink = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+export const tourHref = (campusKey) => (campusKey ? `/schedule-a-tour/#book-${campusKey}` : '/schedule-a-tour/');
+
+// ── Programs ────────────────────────────────────────────────────────────────
+export const PROGRAMS = {
+  toddler: {
+    path: '/programs/toddler/',
+    name: 'Toddler Program',
+    ages: 'Approximately 12–36 months, depending on campus and placement',
+    agesShort: '12–36 months',
+    badge: 'Approx. 12–36 months',
+    summary:
+      'A nurturing introduction to Montessori where young children develop independence, language, coordination, and confidence through meaningful everyday experiences.',
+    cta: 'Explore Toddler Program',
+    photo: 'toddler-stack',
+  },
+  preschool: {
+    path: '/programs/preschool/',
+    name: 'Preschool & Primary',
+    ages: 'Approximately 2–5 years',
+    agesShort: '2–5 years',
+    badge: 'Approx. 2–5 years',
+    summary:
+      'A vibrant mixed-age learning community where children explore language, mathematics, sensorial materials, practical life, culture, and creativity at their own pace.',
+    cta: 'Explore Preschool',
+    photo: 'craft-table',
+  },
+  kindergarten: {
+    path: '/programs/kindergarten/',
+    name: 'Transitional Kindergarten & Kindergarten',
+    ages: null,
+    agesShort: null,
+    badge: 'The kindergarten years',
+    summary:
+      'An enriching continuation of the Montessori journey, helping children deepen academic understanding, strengthen leadership skills, and prepare confidently for their next educational chapter.',
+    cta: 'Explore Kindergarten',
+    photo: 'writing-class',
+  },
+};
+
+// ── Oak Grove program facts (published on oakgrove.rockridgemontessori.org; checked 2026-11-13) ──
+// Keep these specific to Oak Grove. Re-confirm before launch.
+export const OAK_GROVE_FACTS = {
+  toddlerAges: 'approximately 18–36 months',
+  toddlerMaxClass: 11,
+  toddlerRatio: '1:6',
+  preschoolAges: '2–5',
+  preschoolClassrooms: 'three',
+  spanish: 'Weekly Spanish classes are included for all enrolled children.',
+  hours: 'Monday–Friday, 7:00 AM–6:00 PM',
+  schedules: [
+    { name: 'Extended Day', hours: '8:45 AM–4:00 PM', days: '4 or 5 days per week' },
+    { name: 'Full Day', hours: '7:00 AM–6:00 PM', days: '4 or 5 days per week' },
+  ],
+  financialAssistance:
+    'Oak Grove accepts families on subsidy programs, and scholarships may be available to private-pay families.',
+};
+
+// ── Tuition ─────────────────────────────────────────────────────────────────
+// NOT PUBLISHED. The Oak Grove figures below are copied exactly from the existing
+// Oak Grove website and are NOT independently verified. They render on the site
+// only when `verified: true` AND `schoolYear` is set. Until then the tuition page
+// shows schedule options and "contact admissions" instead of dollar amounts.
+export const TUITION = {
+  oakGrove: {
+    verified: false,
+    schoolYear: null, // e.g. '2026–2027', set when the client confirms
+    source: 'oakgrove.rockridgemontessori.org/tuition/ (checked 2026-11-13); "year-round, ages 18 months through Kindergarten"',
+    groups: [
+      { name: 'Extended Day', hours: '8:45 AM–4:00 PM', rows: [
+        { schedule: '4 days/week', annual: 20726, monthly: 1814 },
+        { schedule: '5 days/week', annual: 21605, monthly: 1890 },
+      ] },
+      { name: 'Full Day', hours: '7:00 AM–6:00 PM', rows: [
+        { schedule: '4 days/week', annual: 22719, monthly: 1988 },
+        { schedule: '5 days/week', annual: 25315, monthly: 2215 },
+      ] },
+    ],
+  },
+  rockridge: { verified: false }, // Rockridge does not publish tuition; families request it.
+};
+export const tuitionIsPublishable = (t) => Boolean(t.verified && t.schoolYear);
+
+// ── Enrollment & events (time-sensitive) ────────────────────────────────────
+export const ENROLLMENT = {
+  // Do not say "Now Enrolling" anywhere unless current availability is verified.
+  verifiedCurrent: false,
+  showNowEnrolling: false,
+};
+// Add approved events here. They render only while `end` is in the future AND approved is true.
+// { campus: 'oak-grove', title: 'Open House', start: '2026-12-05T09:30:00-08:00', end: '2026-12-05T11:00:00-08:00', approved: true }
+export const OPEN_HOUSES = [];
+export const upcomingEvents = (now = new Date()) =>
+  OPEN_HOUSES.filter((e) => e.approved && new Date(e.end) > now);
+
+// ── Forms ───────────────────────────────────────────────────────────────────
+// Until a real endpoint is set, the form composes an email to the chosen campus
+// (opens the visitor's email app). Nothing pretends to be submitted.
+export const FORMS = {
+  contact: { endpoint: null },
+  tour: { endpoint: null },
+};
+
+// ── Navigation ──────────────────────────────────────────────────────────────
+export const NAV = [
+  { label: 'About', href: '/about/' },
+  { label: 'Our Programs', href: '/programs/', children: [
+    { label: 'Toddler', href: '/programs/toddler/' },
+    { label: 'Preschool / Primary', href: '/programs/preschool/' },
+    { label: 'Transitional Kindergarten & Kindergarten', href: '/programs/kindergarten/' },
+  ] },
+  { label: 'Montessori Education', href: '/montessori-method/', children: [
+    { label: 'Montessori Method', href: '/montessori-method/' },
+    { label: 'Curriculum', href: '/curriculum/' },
+    { label: 'Practical Life', href: '/curriculum/practical-life/' },
+    { label: 'Language & Reading', href: '/curriculum/language-arts/' },
+  ] },
+  { label: 'Our Campuses', href: '/campuses/', children: [
+    { label: 'Rockridge', href: '/campuses/rockridge/' },
+    { label: 'Oak Grove', href: '/campuses/oak-grove/' },
+  ] },
+  { label: 'Admissions', href: '/admissions/', children: [
+    { label: 'Admissions Overview', href: '/admissions/' },
+    { label: 'How to Apply', href: '/admissions/how-to-apply/' },
+    { label: 'Tuition', href: '/tuition/' },
+    { label: 'Schedule a Tour', href: '/schedule-a-tour/' },
+  ] },
+  { label: 'Contact', href: '/contact/' },
+];
+
+// ── Redirects (written into vercel.json by the build) ───────────────────────
+// Old Oak Grove subdomain paths → new pages. Never just the homepage.
+export const OAK_GROVE_HOST = 'oakgrove.rockridgemontessori.org';
+export const OAK_GROVE_REDIRECTS = [
+  ['/about-our-school', '/campuses/oak-grove/'],
+  ['/toddler', '/programs/toddler/'],
+  ['/preschool', '/programs/preschool/'],
+  ['/transitional-kindergarten-kindergarten', '/programs/kindergarten/'],
+  ['/practical-life', '/curriculum/practical-life/'],
+  ['/language-arts-and-reading', '/curriculum/language-arts/'],
+  ['/enrollment', '/admissions/'],
+  ['/tuition', '/tuition/'],
+  ['/location', '/campuses/oak-grove/'],
+  ['/schedule-a-tour', '/schedule-a-tour/#book-oak-grove'],
+];
+// Old www paths (WordPress) → new pages.
+export const MAIN_REDIRECTS = [
+  ['/how-to-apply', '/admissions/how-to-apply/'],
+  ['/tuition-2', '/tuition/'],
+];
+// Routes that only ever existed on the earlier preview build (non-permanent).
+export const PREVIEW_ERA_REDIRECTS = [
+  ['/manila-ave/:path*', '/campuses/rockridge/'],
+  ['/oak-grove/:path*', '/campuses/oak-grove/'],
+  ['/tuition-and-aid/:path*', '/tuition/'],
+];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Client review checklist. Every item here appears in docs/CLIENT-REVIEW.md.
+// status: 'confirm' = needs the client; 'verified' = checked against a source site on 2026-11-13.
+// ─────────────────────────────────────────────────────────────────────────────
+export const REVIEW = [
+  { sev: 'high', area: 'Enrollment', item: 'The current Rockridge site says Rockridge is full with a waiting list for ages 2–6 for 2026–27 and is building an infant/toddler cohort for children turning 16–18 months by January 2027. The new copy makes NO availability claims. Decide how to present waitlist/availability (and whether the Rockridge "Schedule a Tour" CTA should become "Join the Waitlist").', status: 'confirm' },
+  { sev: 'high', area: 'Tuition', item: 'Oak Grove dollar amounts are NOT shown on the site. They are in src/content/site.mjs (TUITION.oakGrove) with verified:false. The published figures are $20,726/$1,814 and $21,605/$1,890 (Extended Day, 4 and 5 days) and $22,719/$1,988 and $25,315/$2,215 (Full Day, 4 and 5 days). Every monthly figure is about 5% above annual ÷ 12, which is consistent across all four rows. Ask the client what the monthly figure includes and which school year applies, then set verified:true and schoolYear.', status: 'confirm' },
+  { sev: 'high', area: 'Tuition', item: 'Rockridge does not publish tuition; the site tells families to request it (the "Request Rockridge Tuition Information" button opens an email). If the school has a tuition-request form, send the URL.', status: 'confirm' },
+  { sev: 'high', area: 'Booking', item: 'Rockridge tours link to https://go.rockridgemontessori.org/admission-center (the "Schedule a Visit" link on the current Rockridge admissions page). Oak Grove has no booking calendar on its current site, so the Oak Grove tour page offers call/email and a request form. Send a campus-specific booking URL or GoHighLevel embed for Oak Grove (and confirm the admission center is Rockridge-only) so it can be wired in (CAMPUSES.*.tour in site.mjs).', status: 'confirm' },
+  { sev: 'high', area: 'Forms', item: 'No form endpoint is connected. The contact and tour-request forms compose an email to the selected campus (opens the visitor\'s email app); they do not submit anything. Provide GoHighLevel form embeds or endpoints (FORMS in site.mjs).', status: 'confirm' },
+  { sev: 'high', area: 'Legal', item: 'There is no privacy policy page. The old one was WordPress boilerplate and has not been replaced. Add one before launch, especially once the forms collect data.', status: 'confirm' },
+  { sev: 'med', area: 'Photography', item: 'All photographs are licensed stock stand-ins (Unsplash License) showing generic children and Montessori-style materials, NOT the school\'s students or classrooms. Replace with real photography; credits are in docs/PHOTO-CREDITS.md. Campus pages especially need real exterior/classroom photos.', status: 'confirm' },
+  { sev: 'med', area: 'Oak Grove', item: 'Weekly Spanish classes appear on the Oak Grove homepage ("included for all children enrolled") but not on its preschool, TK/K or about pages. Published on the new site as stated; confirm still offered.', status: 'verified' },
+  { sev: 'med', area: 'Oak Grove', item: 'Toddler details published on the Oak Grove toddler page: ages 18–36 months, maximum class size 11, teacher ratio 1:6. Preschool: ages 2–5, three mixed-age classrooms, Montessori-trained lead teachers. Shown only on the Oak Grove-specific sections. Re-confirm before launch.', status: 'verified' },
+  { sev: 'med', area: 'Oak Grove', item: '"Oak Knoll neighborhood" and "just off the 580 Freeway at the Keller Avenue exit" come from the Oak Grove location page.', status: 'verified' },
+  { sev: 'med', area: 'Programs', item: 'Rockridge program ages: the brief says approximately 12 months through age six; the current Rockridge site lists a Toddler/Nido program (about 12–24 months, with admissions saying up to 3 years) and Primary (2–5), and says Rockridge serves "from age one through early childhood (age 6)". The site says "approximately" and defers to admissions. Confirm exact programs offered at each Rockridge address.', status: 'confirm' },
+  { sev: 'med', area: 'Programs', item: 'Each program page avoids claiming every program is offered at every campus. Confirm which programs run at which campus so the campus pages can list them precisely.', status: 'confirm' },
+  { sev: 'med', area: 'Enrollment', item: 'Oak Grove\'s site advertises "Open Enrollment … year-round based on availability" and "Now Enrolling". Not used anywhere on the new site until availability is verified (ENROLLMENT in site.mjs).', status: 'confirm' },
+  { sev: 'med', area: 'Events', item: 'The current Rockridge site announces an Open House on Saturday, November 14 at 9:30 AM at the Oak Grove location; Oak Grove\'s site lists October 3 and 10 (expired). None are on the new site. Add approved events to OPEN_HOUSES in site.mjs; they hide themselves after they end.', status: 'confirm' },
+  { sev: 'med', area: 'Domain', item: 'Canonical URLs use https://www.rockridgemontessori.org (as in the brief). Confirm www vs apex before launch (SITE.url).', status: 'confirm' },
+  { sev: 'med', area: 'Redirects', item: 'Old Oak Grove subdomain and old www URLs are mapped in vercel.json for the pages listed in the brief only. Export the full old URL list (Oak Grove has ~23 pages plus neighborhood SEO pages) and map the rest before pointing DNS.', status: 'confirm' },
+  { sev: 'low', area: 'Admissions', item: 'Process steps are written generically to cover both campuses. Rockridge\'s published process: tour, registration form, shadow visit (about 30 minutes for toddlers; typically one morning for ages 3–6, with a developmental screening that may be requested), committee decision, enrollment packet and deposit. Oak Grove\'s: virtual tour, tour (starts with an adult-only class observation of 30–40 minutes), registration form. Confirm whether to publish campus-specific steps.', status: 'confirm' },
+  { sev: 'low', area: 'Content', item: 'FAQ answers only restate approved copy and published facts. Ask the client for additional real questions (hours, calendar, meals, drop-off) and answers.', status: 'confirm' },
+  { sev: 'low', area: 'Content', item: 'Oak Grove\'s site states breakfast, lunch and snacks are served daily and that cooking and specialized art happen a few times each week (TK/K). Not in the brief, so not published. Add if the client wants them.', status: 'confirm' },
+  { sev: 'low', area: 'Rockridge hours', item: 'No Rockridge hours were provided. None are shown.', status: 'confirm' },
+  { sev: 'low', area: 'Launch', item: 'Preview mode is ON (search engines blocked). Set SITE.preview = false and rebuild at launch.', status: 'confirm' },
+];

@@ -1,73 +1,91 @@
-# Rockridge Montessori website
+# Rockridge Montessori School website
 
-Plain static HTML and one CSS file. No framework, no build step, no JavaScript. Deploys to Vercel as-is.
+A fast, accessible static website for Rockridge Montessori School (Rockridge campus and Oak Grove campus, Oakland, CA).
+No framework and no runtime dependencies. HTML is **generated** from `src/` into `public/` by a small Node script, and
+`public/` is committed, so Vercel serves it as-is (no build step on the host).
 
 ```
-public/                     the site (Vercel serves this folder)
-  index.html                brand hub (campus chooser)
-  about/ montessori-method/ tuition-and-aid/ events/ blog/ contact/ quiz/ privacy/
-  manila-ave/               campus home, programs/, schedule-a-tour/, location/, faq/
-  oak-grove/                same structure, same templates
-  assets/css/styles.css     all styling; design tokens at the top (:root)
-  assets/img/               logo, favicon, photos
-  sitemap.xml  robots.txt
-vercel.json                 output folder, clean URLs, redirects, headers
+src/
+  content/site.mjs        CENTRAL CONFIG: contacts, addresses, nav, program ages, tuition (gated),
+                          enrollment status, open houses, booking links, form endpoints, redirects,
+                          and the client-review checklist
+  content/photos.json     photo manifest (alt text, focal points, sources)
+  components.mjs          SiteHeader/Footer, heroes, ImageText, Features, ProgramCards, CampusPanels,
+                          FAQ, Timeline, TuitionBlock, TourCTA, ContactForm, Gallery, ...
+  pages/*.mjs             the 18 pages (copy lives here)
+  build.mjs               generator; also writes sitemap.xml, robots.txt, vercel.json, 404.html, docs/
+  check.mjs               QA checker (links, anchors, images, alt text, headings, meta, JSON-LD, hygiene)
+public/                   generated site + hand-written assets/css/styles.css and assets/js/site.js
+scripts/                  build-images.py (photo pipeline), serve.mjs (local server)
+docs/                     CLIENT-REVIEW.md (generated checklist), PHOTO-CREDITS.md
+vercel.json               GENERATED (output folder, clean URLs, redirects, headers)
 ```
 
-## Run locally
+## Everyday commands
 
-    npx serve public          # or: cd public && python3 -m http.server 8000
+```bash
+npm run build     # regenerate public/, sitemap, robots.txt, vercel.json, docs
+npm run check     # QA the built site (fails on broken links, missing alt, bad headings/meta, etc.)
+npm run verify    # build + check
+npm run serve     # http://localhost:8000
+npm run images    # re-download/resize photos from src/content/photos.json (needs Pillow)
+```
 
-## Deploy
+**Edit `src/`, not `public/*.html`.** Hand-edits to generated HTML are overwritten by the next build.
+Edit `public/assets/css/styles.css` and `public/assets/js/site.js` directly (they are not generated; the build
+adds a content hash to their URLs so browsers pick up changes despite long cache headers).
 
-1. Push this repo to GitHub.
-2. Vercel > Add New Project > import it. Framework preset: **Other**. Leave the build command empty. (`vercel.json` already sets the output folder to `public`.)
-3. Add the domain `rockridgemontessori.org` to the project. Set `www` to redirect to the apex.
-4. Add `oakgrove.rockridgemontessori.org` to the **same** project. The redirect in `vercel.json` then sends every old Oak Grove URL to `/oak-grove/...` with a 301.
-5. Leave `go.rockridgemontessori.org` (GoHighLevel) alone.
-6. Submit `https://rockridgemontessori.org/sitemap.xml` in Google Search Console.
+## Pages
 
-### Redirects: before launch
-The catch-all sends `oakgrove.rockridgemontessori.org/<path>` to `/oak-grove/<path>`. That only works where a page with the same name exists. Export the old subdomain's URL list and map any that differ (for example old program page names) by adding entries **above** the catch-all in `vercel.json`. Check every old URL after deploy.
+`/` · `/about/` · `/montessori-method/` · `/programs/` (`toddler/`, `preschool/`, `kindergarten/`) ·
+`/curriculum/` (`practical-life/`, `language-arts/`) · `/campuses/` (`rockridge/`, `oak-grove/`) ·
+`/admissions/` (`how-to-apply/`) · `/tuition/` · `/schedule-a-tour/` · `/contact/`
 
-## Where to paste copy
+## Time-sensitive content (all in `src/content/site.mjs`)
 
-Every page is a plain HTML file. Search for these markers:
+| Setting | What it does |
+|---|---|
+| `SITE.preview` | **Preview mode.** While `true`: robots.txt blocks all crawlers, every page has `noindex`, and `X-Robots-Tag` is sent. Set `false` and rebuild at launch. |
+| `TUITION.oakGrove` | Published Oak Grove figures kept as **draft data**. Dollar amounts render only when `verified: true` **and** `schoolYear` is set. Until then the page shows schedule options and a request button. |
+| `ENROLLMENT` | `showNowEnrolling` stays `false` until availability is verified. |
+| `OPEN_HOUSES` | Add approved events; they hide themselves when they end. Empty = nothing shown. |
+| `CAMPUSES.*.tour` | Tour booking per campus. Rockridge links to its admission center; Oak Grove uses a request form until a campus-specific booking URL exists. Families are never sent to the other campus's system. |
+| `FORMS` | Set an `endpoint` (e.g. a GoHighLevel form) to make a form really submit. With none set, the form composes an email to the chosen campus and says so; it does not pretend to submit. |
+| `OAK_GROVE_FACTS` | Oak Grove-specific figures (toddler ratio, class size, Spanish, schedules). Shown only in Oak Grove sections. |
 
-- `PASTE COPY HERE` comments mark where body copy goes.
-- Yellow `[BRACKETED]` text (class `todo` or `todo-block`) is placeholder copy. Replace it and delete the class.
-- Find every remaining placeholder: `grep -rn "todo" public`
+Everything that needs a client answer is listed in **`docs/CLIENT-REVIEW.md`** (generated from `REVIEW` in `site.mjs`).
 
-Each page also needs a final `<title>` and `<meta name="description">` (150 to 160 characters). Titles are set; descriptions are placeholders.
+## Photography
 
-## Swap images
+All photos are licensed stand-ins (Unsplash License) and are **not** the school's students or classrooms
+(see `docs/PHOTO-CREDITS.md`). To swap in real photos: replace the files in `public/assets/img/photos/`
+(keep the `name-480/800/1200/1800.webp` pattern), or point an entry in `src/content/photos.json` at a new source
+and run `npm run images`. Update the `alt` text to describe the real photo. Every image has explicit
+`width`/`height` and a focal point (`pos`) so crops stay controlled at every breakpoint.
 
-Every photo is the same Unsplash placeholder (`lj5ALRcon4g`). Each slot has a `SWAP IMAGE` comment.
+## Design system
 
-1. Export photos at 1600px wide (webp or jpg) into `public/assets/img/`.
-2. Replace the `src`/`srcset` on the `<img>`. Keep the `width`/`height` attributes and write real `alt` text.
-3. Delete the `pos-a` / `pos-b` classes (placeholder crops only).
+Defined as tokens at the top of `public/assets/css/styles.css`: navy `#03045E`; ivory `#FAF8F3`, cream `#F3EFE6`,
+sand `#E9E2D6`, tint `#EFF0F8`; ink `#20242B`, body `#555B63`. Headings DM Serif Display, body DM Sans (Google Fonts).
+Max content width 1240px. No competing accent colors.
 
-Aspect ratios are enforced by CSS, so any photo is cropped to fit: hero 4:5 desktop and 16:11 mobile, section and card images 16:10.
+## Deploying (Vercel)
 
-## Brand rules built in
+1. Import the repo in Vercel, Framework Preset **Other**, leave the build command empty (`vercel.json` sets `public` as the output folder).
+2. Deploys happen on pushes to the project's production branch. **Do not attach `rockridgemontessori.org` until the launch checklist below is done.**
+3. `vercel.json` is generated: it maps old Oak Grove subdomain URLs and old www URLs to the new pages with 301s, and sets cache and security headers.
 
-- Accent `#03045E`; background `#fbfaf6`; tint `#f4ede1`; border `#e9e3d6`; text `#1d1d1d`. Edit once in `:root`.
-- Georgia for headings, Montserrat for body. Confirm against the parent brand guidelines.
-- Both campuses use identical templates and identical fact fields. Keep it that way.
-- No tuition amounts anywhere. Tuition requests go through `/tuition-and-aid/`, and the form routes by campus.
-- Never put a side-by-side campus comparison in navigation, footer, blog or quiz results.
+### Launch checklist
 
-## Adding a page
+- [ ] Work through `docs/CLIENT-REVIEW.md`.
+- [ ] Replace stand-in photos with real photography.
+- [ ] Add a privacy policy page (forms collect personal data).
+- [ ] Connect forms (`FORMS`) and an Oak Grove booking URL (`CAMPUSES['oak-grove'].tour`).
+- [ ] Set `SITE.preview = false`, run `npm run verify`, commit, deploy.
+- [ ] Export the old Oak Grove and www URL lists and extend the redirect map in `site.mjs`; then add the domains in Vercel (`oakgrove.rockridgemontessori.org` to the **same** project so its redirects apply) and check every old URL.
+- [ ] Leave `go.rockridgemontessori.org` (GoHighLevel) alone.
+- [ ] Submit `https://www.rockridgemontessori.org/sitemap.xml` in Google Search Console; update Google Business Profile links, ad destinations, GoHighLevel assets and email templates.
 
-Copy any `public/<page>/index.html` to a new folder, edit the `<title>`, description, canonical URL, H1 and body, add it to `sitemap.xml`. Components available: hero, `.split`, `.strip` (3-up), `.cards` (3-up), `.quotes`, `.band`, `.cta`, `.steps`, `.faq` (native `<details>`), `.form-embed`.
+## Quality checks run on this build
 
-## Launch checklist
-
-- **Remove preview mode (search engines are blocked right now).** Replace `public/robots.txt` with the launch version in its comments, and delete the `X-Robots-Tag` header from `vercel.json`. If you skip this, the live site will not appear in Google.
-- Header and footer (and campus sub-nav) are repeated in each file. Change the nav in all files at once (find and replace).
-- Manila Ave: street number, phone, email, hours, license number, neighborhood, ages. Then uncomment its structured data in `manila-ave/index.html`.
-- Logo: replace the text wordmark in the header and add `assets/img/og.jpg` for link previews.
-- GoHighLevel forms: paste embeds into `tuition-and-aid`, both `schedule-a-tour` pages, and `contact`. Do not use `loading="lazy"` on GHL iframes.
-- `/quiz/`: drop the quiz HTML in. Results link to both campuses at the CTA level only.
-- Replace the privacy policy (the old one is WordPress boilerplate).
+`npm run check` (links, anchors, images, alt, headings, meta, JSON-LD, hygiene), axe-core (WCAG 2.1 A/AA and best-practice) on all 18 pages at 390px and 1440px, HTML validation, and responsive overflow checks at 390/768/1440px.

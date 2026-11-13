@@ -1,0 +1,31 @@
+{
+  "_note": "Licensed stand-in photography (Unsplash License: free for commercial use, no attribution required). Replace with the school's own photos. 'cdn' is the images.unsplash.com photo id; 'unsplash' is the photo page id; 'pos' is the CSS object-position focal point.",
+  "photos": {
+    "apron-girl":      { "cdn": "1769720199128-74eb799fc4db", "unsplash": "BjMK_8hEPaA", "pos": "50% 35%", "alt": "A smiling child in a small apron stands at a kitchen counter holding a wooden rolling pin." },
+    "calm-table":      { "cdn": "1596066190600-3af9aadaaea1", "unsplash": "FHFfHWWzbCc", "pos": "62% 45%", "alt": "A young boy in an orange shirt works at a white table in a bright room, with open shelves and baskets behind him." },
+    "shelf":           { "cdn": "1642379831546-67d5e2bf8bcc", "unsplash": "p_4lnpp2uVk", "pos": "50% 50%", "alt": "An open white shelf holding a few carefully chosen wooden and sensory learning materials, arranged for children to choose from." },
+    "threading":       { "cdn": "1769783664941-635bc57fe507", "unsplash": "XXO80UT3yfc", "pos": "50% 50%", "alt": "Colorful cords threaded through the holes of a round wooden board." },
+    "pegboard":        { "cdn": "1626187429639-7a77bfad0523", "unsplash": "ruk6_jaflts", "pos": "50% 60%", "alt": "A child's hand presses colored sticks into a round wooden peg board on a rug." },
+    "rings":           { "cdn": "1600620971628-7973f50adccc", "unsplash": "h0V-UV6Fa4Y", "pos": "50% 40%", "alt": "A round wooden board with colorful rings, seen from above on a deep teal surface." },
+    "sorter":          { "cdn": "1574175679797-9fc9eade1450", "unsplash": "ehaO7XywMGM", "pos": "50% 50%", "alt": "A small hand guides a dark wooden piece into a wooden shape-sorting box." },
+    "coloring":        { "cdn": "1587323655395-b1c77a12c89a", "unsplash": "mLqWFEtlIEs", "pos": "50% 50%", "alt": "An adult and a young child color together at a small wooden table, seen from above." },
+    "guidance":        { "cdn": "1785780224428-1e71ec3a1199", "unsplash": "JZXGFdD6UDk", "pos": "50% 55%", "alt": "An adult's hand points to a picture card while a child studies it at a round wooden table." },
+    "toddler-sunlit":  { "cdn": "1600880291319-1a7499c191e8", "unsplash": "Br-ayoAxFuQ", "pos": "50% 40%", "alt": "A toddler holding a small yellow cup stands in a sunlit room with tall arched windows and a few toys on the floor." },
+    "toddler-stack":   { "cdn": "1501686637-b7aa9c48a882", "unsplash": "Xz7MMD5tZwA", "pos": "50% 40%", "alt": "A toddler reaches up to stack colorful blocks on a white table." },
+    "toddler-letters": { "cdn": "1537655780520-1e392ead81f2", "unsplash": "Cq9slNxV8YU", "pos": "50% 55%", "alt": "Two toddlers sit on a rug playing with wooden letter blocks while an adult sits close by." },
+    "toddler-markers": { "cdn": "1637195141546-2469a5312504", "unsplash": "6NbSIxwZ3_4", "pos": "40% 45%", "alt": "A toddler draws with chunky markers at a wooden table." },
+    "reading":         { "cdn": "1599689868384-59cb2b01bb21", "unsplash": "BPXSTl_HBhk", "pos": "50% 40%", "alt": "A boy in a striped shirt leans over an open book at a wooden table, following the words with his finger." },
+    "writing-class":   { "cdn": "1588072432836-e10032774350", "unsplash": "GDokEYnOfnE", "pos": "55% 50%", "alt": "Children write at shared tables in a classroom, each concentrating on their own page." },
+    "writing-girl":    { "cdn": "1586694680938-9682c9e1f736", "unsplash": "xH04gkmk1sg", "pos": "35% 50%", "alt": "A girl writes carefully in a notebook at her desk, beside baskets of supplies." },
+    "craft-table":     { "cdn": "1588072432733-2b6a4873b187", "unsplash": "EpMIv296POE", "pos": "50% 50%", "alt": "Children work on art projects together at a long classroom table." },
+    "alphabet-puzzle": { "cdn": "1759678444821-565ff103465c", "unsplash": "3Xa4JziXxa0", "pos": "55% 55%", "alt": "A child on a carpet places wooden letters into an alphabet puzzle board." },
+    "alphabet-blocks": { "cdn": "1683234803972-cc87e51d4af1", "unsplash": "2SNZz-K0u08", "pos": "50% 50%", "alt": "A pile of wooden alphabet blocks in many colors." },
+    "number-puzzle":   { "cdn": "1685358272306-6e96880aa97d", "unsplash": "pkQV94wm_Ww", "pos": "50% 50%", "alt": "A child's hands fit pieces into a wooden number puzzle on a play mat." },
+    "pouring":         { "cdn": "1564546819062-380b327e33d2", "unsplash": "Xzohlcx8hbs", "pos": "50% 40%", "alt": "A hand pours from an orange pitcher into a row of small cups." },
+    "room":            { "cdn": "1763310225537-f7161d5c93e9", "unsplash": "S76pM9zZrAE", "pos": "50% 50%", "alt": "A bright, uncluttered room with child-sized tables and chairs and low open shelving." },
+    "room-shelves":    { "cdn": "1763310225230-6e15b125935a", "unsplash": "7Lbw1Dxwj3Y", "pos": "50% 50%", "alt": "A child-sized room with small tables, chairs and open shelves along the wall." },
+    "art-table":       { "cdn": "1596464716127-f2a82984de30", "unsplash": "OV44gxH71DU", "pos": "50% 50%", "alt": "A child's hand arranges small stones among markers and watercolors on a wooden table." },
+    "drawing":         { "cdn": "1560130958-0ea787c275de",    "unsplash": "YfNWGrQI3a4", "pos": "50% 50%", "alt": "A child's hand draws loops in pink and blue marker on paper." },
+    "story-circle":    { "cdn": "1588075592405-d3d4f0846961", "unsplash": "8LITuYkZRIo", "pos": "50% 50%", "alt": "Children gather on a classroom floor, listening to their teacher." }
+  }
+}

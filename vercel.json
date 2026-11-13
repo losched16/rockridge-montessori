@@ -4,23 +4,317 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/:path*",
-      "has": [{ "type": "host", "value": "oakgrove.rockridgemontessori.org" }],
-      "destination": "https://rockridgemontessori.org/oak-grove/:path*",
+      "source": "/about-our-school/",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/campuses/oak-grove/",
       "permanent": true
+    },
+    {
+      "source": "/about-our-school",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/campuses/oak-grove/",
+      "permanent": true
+    },
+    {
+      "source": "/toddler/",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/programs/toddler/",
+      "permanent": true
+    },
+    {
+      "source": "/toddler",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/programs/toddler/",
+      "permanent": true
+    },
+    {
+      "source": "/preschool/",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/programs/preschool/",
+      "permanent": true
+    },
+    {
+      "source": "/preschool",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/programs/preschool/",
+      "permanent": true
+    },
+    {
+      "source": "/transitional-kindergarten-kindergarten/",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/programs/kindergarten/",
+      "permanent": true
+    },
+    {
+      "source": "/transitional-kindergarten-kindergarten",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/programs/kindergarten/",
+      "permanent": true
+    },
+    {
+      "source": "/practical-life/",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/curriculum/practical-life/",
+      "permanent": true
+    },
+    {
+      "source": "/practical-life",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/curriculum/practical-life/",
+      "permanent": true
+    },
+    {
+      "source": "/language-arts-and-reading/",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/curriculum/language-arts/",
+      "permanent": true
+    },
+    {
+      "source": "/language-arts-and-reading",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/curriculum/language-arts/",
+      "permanent": true
+    },
+    {
+      "source": "/enrollment/",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/admissions/",
+      "permanent": true
+    },
+    {
+      "source": "/enrollment",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/admissions/",
+      "permanent": true
+    },
+    {
+      "source": "/tuition/",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/tuition/",
+      "permanent": true
+    },
+    {
+      "source": "/tuition",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/tuition/",
+      "permanent": true
+    },
+    {
+      "source": "/location/",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/campuses/oak-grove/",
+      "permanent": true
+    },
+    {
+      "source": "/location",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/campuses/oak-grove/",
+      "permanent": true
+    },
+    {
+      "source": "/schedule-a-tour/",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/schedule-a-tour/#book-oak-grove",
+      "permanent": true
+    },
+    {
+      "source": "/schedule-a-tour",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/schedule-a-tour/#book-oak-grove",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/campuses/oak-grove/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/campuses/oak-grove/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-apply/",
+      "destination": "/admissions/how-to-apply/",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-apply",
+      "destination": "/admissions/how-to-apply/",
+      "permanent": true
+    },
+    {
+      "source": "/tuition-2/",
+      "destination": "/tuition/",
+      "permanent": true
+    },
+    {
+      "source": "/tuition-2",
+      "destination": "/tuition/",
+      "permanent": true
+    },
+    {
+      "source": "/manila-ave/:path*",
+      "destination": "/campuses/rockridge/",
+      "permanent": false
+    },
+    {
+      "source": "/oak-grove/:path*",
+      "destination": "/campuses/oak-grove/",
+      "permanent": false
+    },
+    {
+      "source": "/tuition-and-aid/:path*",
+      "destination": "/tuition/",
+      "permanent": false
     }
   ],
   "headers": [
     {
-      "source": "/assets/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "source": "/assets/(css|js)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     }
   ]
