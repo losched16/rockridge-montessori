@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://rockridgemontessori.org/sitemap.xml
