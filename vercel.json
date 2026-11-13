@@ -235,6 +235,17 @@
       "permanent": true
     },
     {
+      "source": "/:path*/",
+      "has": [
+        {
+          "type": "host",
+          "value": "oakgrove.rockridgemontessori.org"
+        }
+      ],
+      "destination": "https://www.rockridgemontessori.org/campuses/oak-grove/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -266,13 +277,28 @@
       "permanent": true
     },
     {
+      "source": "/manila-ave/:path*/",
+      "destination": "/campuses/rockridge/",
+      "permanent": false
+    },
+    {
       "source": "/manila-ave/:path*",
       "destination": "/campuses/rockridge/",
       "permanent": false
     },
     {
+      "source": "/oak-grove/:path*/",
+      "destination": "/campuses/oak-grove/",
+      "permanent": false
+    },
+    {
       "source": "/oak-grove/:path*",
       "destination": "/campuses/oak-grove/",
+      "permanent": false
+    },
+    {
+      "source": "/tuition-and-aid/:path*/",
+      "destination": "/tuition/",
       "permanent": false
     },
     {

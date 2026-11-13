@@ -123,6 +123,10 @@ try {
     const dest = r.destination.replace(SITE.url, '').split('#')[0];
     if (dest.startsWith('/') && !dest.includes(':') && !routes.has(dest)) err('vercel.json', `redirect ${r.source} -> ${r.destination} does not resolve to a page`);
   }
+  // Wildcard redirects need a slash-terminated twin (Vercel trailingSlash handling; see build.mjs)
+  const srcs = new Set(v.redirects.map((r) => r.source));
+  for (const s of srcs) if (s.includes(':path*') && !s.endsWith('/') && !srcs.has(s + '/')) err('vercel.json', `wildcard redirect ${s} has no trailing-slash twin`);
+  for (const r of v.redirects) if (r.source.includes(':path*') && r.source.endsWith('/') && !srcs.has(r.source.slice(0, -1)) && !r.has) warn('vercel.json', `redirect ${r.source} has no slashless twin`);
   if (SITE.preview && !JSON.stringify(v.headers).includes('X-Robots-Tag')) err('vercel.json', 'preview mode but no X-Robots-Tag header');
 } catch (e) { err('vercel.json', e.message); }
 if (!exists('404.html')) err('public', 'missing 404.html');

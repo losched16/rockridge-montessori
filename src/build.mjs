@@ -116,14 +116,16 @@ write(
 
 // ── vercel.json (generated so redirects and the preview switch have one source) ──
 const hostOG = [{ type: 'host', value: OAK_GROVE_HOST }];
+// With trailingSlash:true Vercel appends the slash BEFORE evaluating redirects, and compiles wildcard sources
+// strictly (a source like '/x/:path*' never matches '/x/y/'). So every wildcard needs a slash-terminated twin.
 const both = (from) => [from + '/', from];
 const redirects = [
   ...OAK_GROVE_REDIRECTS.flatMap(([from, to]) => both(from).map((source) => ({ source, has: hostOG, destination: SITE.url + to, permanent: true }))),
   { source: '/', has: hostOG, destination: `${SITE.url}/campuses/oak-grove/`, permanent: true },
   // Catch-all LAST: unmapped old Oak Grove URLs land on the Oak Grove campus page, never the homepage.
-  { source: '/:path*', has: hostOG, destination: `${SITE.url}/campuses/oak-grove/`, permanent: true },
+  ...both('/:path*').map((source) => ({ source, has: hostOG, destination: `${SITE.url}/campuses/oak-grove/`, permanent: true })),
   ...MAIN_REDIRECTS.flatMap(([from, to]) => both(from).map((source) => ({ source, destination: to, permanent: true }))),
-  ...PREVIEW_ERA_REDIRECTS.map(([source, destination]) => ({ source, destination, permanent: false })),
+  ...PREVIEW_ERA_REDIRECTS.flatMap(([from, destination]) => both(from).map((source) => ({ source, destination, permanent: false }))),
 ];
 const headers = [
   { source: '/assets/(css|js)/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
