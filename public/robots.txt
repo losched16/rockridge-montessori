@@ -1,4 +1,11 @@
+# PREVIEW ONLY: blocks all crawlers while the site is reviewed.
+# Before launch, replace this file with the launch version below
+# and remove the X-Robots-Tag header from vercel.json.
 User-agent: *
-Disallow:
+Disallow: /
 
-Sitemap: https://rockridgemontessori.org/sitemap.xml
+# LAUNCH VERSION:
+# User-agent: *
+# Disallow:
+#
+# Sitemap: https://rockridgemontessori.org/sitemap.xml

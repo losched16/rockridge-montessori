@@ -64,15 +64,16 @@ h1 + .lede { margin-top: 20px; }
 
 /* ---------- Header ---------- */
 .site-header { background: var(--bg); border-bottom: 1px solid var(--line); }
-.header-row { display: flex; align-items: center; gap: 28px; min-height: 76px; }
+.header-row { display: flex; align-items: center; gap: 20px; min-height: 76px; }
 .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); margin-right: auto; }
-.brand__mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--navy); color: #fff; font-family: var(--serif); font-size: 1.35rem; }
-.brand__name { font-family: var(--serif); font-size: 1.25rem; }
-.nav ul { display: flex; gap: 26px; }
-.nav a, .menu a { color: var(--ink); text-decoration: none; font-size: .92rem; font-weight: 500; padding: 6px 0; border-bottom: 2px solid transparent; }
+.brand__logo { display: block; height: 44px; width: auto; }
+.brand__name { font-family: var(--serif); font-size: 1.15rem; white-space: nowrap; }
+.nav ul { display: flex; gap: 16px; }
+.nav a, .menu a { white-space: nowrap; color: var(--ink); text-decoration: none; font-size: .92rem; font-weight: 500; padding: 6px 0; border-bottom: 2px solid transparent; }
+.nav a { font-size: .88rem; }
 .nav a:hover { border-color: var(--line); }
 .nav a[aria-current="page"], .menu a[aria-current="page"] { border-color: var(--navy); color: var(--navy); }
-.header-cta { min-height: 44px; padding: 10px 20px; }
+.header-cta { min-height: 44px; padding: 10px 16px; white-space: nowrap; }
 .menu { display: none; position: relative; }
 .menu summary { list-style: none; cursor: pointer; font-weight: 600; font-size: .92rem; color: var(--navy); padding: 10px 16px; border: 2px solid var(--navy); border-radius: 10px; }
 .menu summary::-webkit-details-marker { display: none; }
@@ -185,7 +186,7 @@ h1 + .lede { margin-top: 20px; }
 .footer-legal { margin-top: clamp(32px, 5vw, 56px); padding-top: 20px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1020px) {
+@media (max-width: 1180px) {
   .nav, .header-cta { display: none; }
   .menu { display: block; }
 }

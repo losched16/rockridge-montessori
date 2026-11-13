@@ -64,6 +64,7 @@ Copy any `public/<page>/index.html` to a new folder, edit the `<title>`, descrip
 
 ## Launch checklist
 
+- **Remove preview mode (search engines are blocked right now).** Replace `public/robots.txt` with the launch version in its comments, and delete the `X-Robots-Tag` header from `vercel.json`. If you skip this, the live site will not appear in Google.
 - Header and footer (and campus sub-nav) are repeated in each file. Change the nav in all files at once (find and replace).
 - Manila Ave: street number, phone, email, hours, license number, neighborhood, ages. Then uncomment its structured data in `manila-ave/index.html`.
 - Logo: replace the text wordmark in the header and add `assets/img/og.jpg` for link previews.
