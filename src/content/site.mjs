@@ -41,7 +41,6 @@ export const CAMPUSES = {
       url: 'https://go.rockridgemontessori.org/admission-center',
       label: 'Book a Rockridge Tour',
     },
-    tuitionRequest: { mode: 'mailto', subject: 'Rockridge tuition information request' }, // set mode:'link' + url when the school's tuition request form URL is supplied
   },
   'oak-grove': {
     key: 'oak-grove',
@@ -61,7 +60,6 @@ export const CAMPUSES = {
     // Oak Grove's current site has no booking embed (tours are by phone/email).
     // When a campus-specific booking URL exists, set mode:'link' and url.
     tour: { mode: 'request', url: null, label: 'Request an Oak Grove Tour' },
-    tuitionRequest: { mode: 'mailto', subject: 'Oak Grove tuition information request' },
   },
 };
 export const CAMPUS_LIST = [CAMPUSES.rockridge, CAMPUSES['oak-grove']];
@@ -126,29 +124,13 @@ export const OAK_GROVE_FACTS = {
 };
 
 // ── Tuition ─────────────────────────────────────────────────────────────────
-// NOT PUBLISHED. The Oak Grove figures below are copied exactly from the existing
-// Oak Grove website and are NOT independently verified. They render on the site
-// only when `verified: true` AND `schoolYear` is set. Until then the tuition page
-// shows schedule options and "contact admissions" instead of dollar amounts.
-export const TUITION = {
-  oakGrove: {
-    verified: false,
-    schoolYear: null, // e.g. '2026–2027', set when the client confirms
-    source: 'oakgrove.rockridgemontessori.org/tuition/ (checked 2026-11-13); "year-round, ages 18 months through Kindergarten"',
-    groups: [
-      { name: 'Extended Day', hours: '8:45 AM–4:00 PM', rows: [
-        { schedule: '4 days/week', annual: 20726, monthly: 1814 },
-        { schedule: '5 days/week', annual: 21605, monthly: 1890 },
-      ] },
-      { name: 'Full Day', hours: '7:00 AM–6:00 PM', rows: [
-        { schedule: '4 days/week', annual: 22719, monthly: 1988 },
-        { schedule: '5 days/week', annual: 25315, monthly: 2215 },
-      ] },
-    ],
-  },
-  rockridge: { verified: false }, // Rockridge does not publish tuition; families request it.
+// CLIENT DECISION: tuition is NOT published anywhere on this site. No amounts are stored in
+// this repository either. Families request the tuition guide for their campus through the form
+// on /tuition/ (it routes by campus). Every "tuition" button on the site points there.
+export const TUITION_GUIDE = {
+  label: 'Request the Tuition Guide',
+  href: (campusKey) => `/tuition/${campusKey ? `?campus=${campusKey}` : ''}#request-guide`,
 };
-export const tuitionIsPublishable = (t) => Boolean(t.verified && t.schoolYear);
 
 // ── Enrollment & events (time-sensitive) ────────────────────────────────────
 export const ENROLLMENT = {
@@ -168,6 +150,7 @@ export const upcomingEvents = (now = new Date()) =>
 export const FORMS = {
   contact: { endpoint: null },
   tour: { endpoint: null },
+  tuition: { endpoint: null },
 };
 
 // ── Navigation ──────────────────────────────────────────────────────────────
@@ -230,8 +213,8 @@ export const PREVIEW_ERA_REDIRECTS = [
 // ─────────────────────────────────────────────────────────────────────────────
 export const REVIEW = [
   { sev: 'high', area: 'Enrollment', item: 'The current Rockridge site says Rockridge is full with a waiting list for ages 2–6 for 2026–27 and is building an infant/toddler cohort for children turning 16–18 months by January 2027. The new copy makes NO availability claims. Decide how to present waitlist/availability (and whether the Rockridge "Schedule a Tour" CTA should become "Join the Waitlist").', status: 'confirm' },
-  { sev: 'high', area: 'Tuition', item: 'Oak Grove dollar amounts are NOT shown on the site. They are in src/content/site.mjs (TUITION.oakGrove) with verified:false. The published figures are $20,726/$1,814 and $21,605/$1,890 (Extended Day, 4 and 5 days) and $22,719/$1,988 and $25,315/$2,215 (Full Day, 4 and 5 days). Every monthly figure is about 5% above annual ÷ 12, which is consistent across all four rows. Ask the client what the monthly figure includes and which school year applies, then set verified:true and schoolYear.', status: 'confirm' },
-  { sev: 'high', area: 'Tuition', item: 'Rockridge does not publish tuition; the site tells families to request it (the "Request Rockridge Tuition Information" button opens an email). If the school has a tuition-request form, send the URL.', status: 'confirm' },
+  { sev: 'high', area: 'Tuition', item: 'By client decision, NO tuition amounts appear anywhere on the site. Families request the tuition guide from the form on /tuition/ (it routes to the chosen campus). Confirm who sends the guide for each campus and the expected turnaround, and send the school\'s tuition-request form URL or GoHighLevel embed if one exists (FORMS.tuition in site.mjs).', status: 'confirm' },
+  { sev: 'med', area: 'Tuition', item: 'Oak Grove\'s current website publishes its tuition rates. At launch, oakgrove.rockridgemontessori.org/tuition/ redirects to the new tuition page (no rates), so those public rates will disappear. Confirm that is intended. (The old rates also remain in this repository\'s git history from an earlier commit.)', status: 'confirm' },
   { sev: 'high', area: 'Booking', item: 'Rockridge tours link to https://go.rockridgemontessori.org/admission-center (the "Schedule a Visit" link on the current Rockridge admissions page). Oak Grove has no booking calendar on its current site, so the Oak Grove tour page offers call/email and a request form. Send a campus-specific booking URL or GoHighLevel embed for Oak Grove (and confirm the admission center is Rockridge-only) so it can be wired in (CAMPUSES.*.tour in site.mjs).', status: 'confirm' },
   { sev: 'high', area: 'Forms', item: 'No form endpoint is connected. The contact and tour-request forms compose an email to the selected campus (opens the visitor\'s email app); they do not submit anything. Provide GoHighLevel form embeds or endpoints (FORMS in site.mjs).', status: 'confirm' },
   { sev: 'high', area: 'Legal', item: 'There is no privacy policy page. The old one was WordPress boilerplate and has not been replaced. Add one before launch, especially once the forms collect data.', status: 'confirm' },

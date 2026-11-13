@@ -310,11 +310,6 @@ a:hover > .link-arrow svg, .link-arrow:hover svg { transform: translateX(4px); }
 .sched__card h3 { margin-bottom: .25rem; font-size: 1.6rem; }
 .sched__hours { margin: 0 0 1rem; color: var(--navy); font: 600 .78rem/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
 .sched__card p:last-child { margin-bottom: 0; }
-.price { width: 100%; margin-top: 1rem; border-collapse: collapse; font-size: .98rem; }
-.price caption { padding-bottom: 8px; text-align: left; color: var(--ink); font: 400 1.5rem/1.2 var(--serif); }
-.price th, .price td { padding: 14px 12px; text-align: left; border-bottom: 1px solid var(--sand-deep); }
-.price thead th { color: var(--navy); font: 600 .74rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
-.price td:nth-child(n+2), .price th:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
 .events { background: var(--navy); color: #fff; padding-block: 10px; font-size: .92rem; text-align: center; }
 .events ul { display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: center; }
 .link-list { display: grid; gap: 4px; margin-top: 1rem; }
@@ -409,7 +404,6 @@ a:hover > .link-arrow svg, .link-arrow:hover svg { transform: translateX(4px); }
 .section--tight { padding-block: calc(var(--sec) * .6); }
 .callout { padding: clamp(26px, 3.4vw, 48px); background: #fff; border: 1px solid var(--sand); border-left: 3px solid var(--navy); border-radius: 0 var(--radius) var(--radius) 0; }
 .callout h2 { margin-bottom: 1.1rem; font-size: clamp(1.7rem, 1.2rem + 1.5vw, 2.4rem); }
-.price__hours { display: block; margin-top: 4px; color: var(--navy); font: 600 .74rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
 .compare-wrap { overflow-x: auto; }
 .compare { width: 100%; min-width: 520px; border-collapse: collapse; background: #fff; border: 1px solid var(--sand); }
 .compare th, .compare td { padding: 16px 20px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--sand); font-size: .98rem; }
@@ -452,3 +446,6 @@ a:hover > .link-arrow svg, .link-arrow:hover svg { transform: translateX(4px); }
 .tour-panel h3 { margin-bottom: 1rem; font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.3rem); }
 .tour-panel .addr-list li { border: 0; padding: 0 0 4px; }
 @media (max-width: 899px) { .features--3 { grid-template-columns: 1fr; } }
+.tour-panel .sched { gap: 12px; margin-top: 1.2rem; }
+.tour-panel .sched__card { padding: 18px; }
+.tour-panel .sched__card h3 { font-size: 1.3rem; white-space: nowrap; }

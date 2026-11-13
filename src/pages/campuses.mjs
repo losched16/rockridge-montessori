@@ -1,5 +1,5 @@
 import { heroCentered, heroFull, imageText, textBlock, section, gallery, tiles, compareTable, contactCard, map, directionsLink, tourCta, eyebrow, btn, link, P } from '../components.mjs';
-import { CAMPUSES, CAMPUS_LIST, OAK_GROVE_FACTS as OG, tourHref, mapsLink } from '../content/site.mjs';
+import { CAMPUSES, CAMPUS_LIST, OAK_GROVE_FACTS as OG, TUITION_GUIDE, tourHref, mapsLink } from '../content/site.mjs';
 
 const R = CAMPUSES.rockridge;
 const O = CAMPUSES['oak-grove'];
@@ -133,7 +133,7 @@ export const rockridge = {
       tone: 'cream',
     }),
     section(
-      `<div class="wrap textblock"><div class="textblock__head">${eyebrow('VISIT ROCKRIDGE')}<h2>Come See Rockridge for Yourself</h2></div><div class="textblock__body"><div class="prose">${P('Contact our admissions team to learn about available programs, the enrollment process, and upcoming opportunities to visit.')}</div><div style="margin-top:1.6rem">${contactCard(R)}</div><div class="actions">${btn(tourHref('rockridge'), 'Schedule a Rockridge Tour', 'primary')}${btn('/tuition/#rockridge-tuition', 'Request Tuition Information', 'ghost')}</div></div></div>`,
+      `<div class="wrap textblock"><div class="textblock__head">${eyebrow('VISIT ROCKRIDGE')}<h2>Come See Rockridge for Yourself</h2></div><div class="textblock__body"><div class="prose">${P('Contact our admissions team to learn about available programs, the enrollment process, and upcoming opportunities to visit.')}</div><div style="margin-top:1.6rem">${contactCard(R)}</div><div class="actions">${btn(tourHref('rockridge'), 'Schedule a Rockridge Tour', 'primary')}${btn(TUITION_GUIDE.href('rockridge'), TUITION_GUIDE.label, 'ghost')}</div></div></div>`,
       { tone: 'white' }
     ),
     tourCta({
@@ -212,7 +212,7 @@ export const oakGrove = {
       { tone: 'ivory' }
     ),
     section(
-      `<div class="wrap textblock"><div class="textblock__head">${eyebrow('VISIT OAK GROVE')}<h2>Come See Oak Grove for Yourself</h2></div><div class="textblock__body">${contactCard(O)}<p class="prose" style="margin-top:1rem">${O.directions}</p>${directionsLink(O.mapQuery, 'Get directions')}<div style="margin-top:1.6rem">${map(O)}</div><div class="actions">${btn(tourHref('oak-grove'), 'Schedule an Oak Grove Tour', 'primary')}${btn('/tuition/#oak-grove-tuition', 'Request Tuition Information', 'ghost')}</div></div></div>`,
+      `<div class="wrap textblock"><div class="textblock__head">${eyebrow('VISIT OAK GROVE')}<h2>Come See Oak Grove for Yourself</h2></div><div class="textblock__body">${contactCard(O)}<p class="prose" style="margin-top:1rem">${O.directions}</p>${directionsLink(O.mapQuery, 'Get directions')}<div style="margin-top:1.6rem">${map(O)}</div><div class="actions">${btn(tourHref('oak-grove'), 'Schedule an Oak Grove Tour', 'primary')}${btn(TUITION_GUIDE.href('oak-grove'), TUITION_GUIDE.label, 'ghost')}</div></div></div>`,
       { tone: 'white' }
     ),
     tourCta({

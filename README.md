@@ -46,11 +46,11 @@ adds a content hash to their URLs so browsers pick up changes despite long cache
 | Setting | What it does |
 |---|---|
 | `SITE.preview` | **Preview mode.** While `true`: robots.txt blocks all crawlers, every page has `noindex`, and `X-Robots-Tag` is sent. Set `false` and rebuild at launch. |
-| `TUITION.oakGrove` | Published Oak Grove figures kept as **draft data**. Dollar amounts render only when `verified: true` **and** `schoolYear` is set. Until then the page shows schedule options and a request button. |
+| `TUITION_GUIDE` | **Tuition is never published.** No amounts exist on the site or in this repo. Every tuition button goes to the request form on `/tuition/` (routes by campus). The checker fails the build if a dollar amount appears. |
 | `ENROLLMENT` | `showNowEnrolling` stays `false` until availability is verified. |
 | `OPEN_HOUSES` | Add approved events; they hide themselves when they end. Empty = nothing shown. |
 | `CAMPUSES.*.tour` | Tour booking per campus. Rockridge links to its admission center; Oak Grove uses a request form until a campus-specific booking URL exists. Families are never sent to the other campus's system. |
-| `FORMS` | Set an `endpoint` (e.g. a GoHighLevel form) to make a form really submit. With none set, the form composes an email to the chosen campus and says so; it does not pretend to submit. |
+| `FORMS` | `contact`, `tour`, `tuition`. Set an `endpoint` (e.g. a GoHighLevel form) to make a form really submit. With none set, the form composes an email to the chosen campus and says so; it does not pretend to submit. |
 | `OAK_GROVE_FACTS` | Oak Grove-specific figures (toddler ratio, class size, Spanish, schedules). Shown only in Oak Grove sections. |
 
 Everything that needs a client answer is listed in **`docs/CLIENT-REVIEW.md`** (generated from `REVIEW` in `site.mjs`).

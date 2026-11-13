@@ -351,7 +351,7 @@ export function map(c, { title } = {}) {
 }
 export const directionsLink = (q, label = 'Get directions') => `<a class="link-arrow" href="${mapsLink(q)}" rel="noopener">${label}${I.arrow}</a>`;
 
-export function contactForm({ purpose = 'contact', defaultCampus = '', idp = 'cf', submit = 'Send via email', intro } = {}) {
+export function contactForm({ purpose = 'contact', defaultCampus = '', idp = 'cf', submit = 'Send via email', intro, messageLabel = 'Message' } = {}) {
   const cfg = FORMS[purpose];
   const live = Boolean(cfg?.endpoint);
   const campusOpts = [
@@ -371,7 +371,7 @@ ${intro ? `<p class="form__intro">${intro}</p>` : ''}
 <div class="field"><label for="${idp}-phone">Phone</label><input id="${idp}-phone" name="phone" type="tel" autocomplete="tel"></div>
 <div class="field"><label for="${idp}-campus">Campus of interest</label><select id="${idp}-campus" name="campus" required>${campusOpts}</select></div>
 <div class="field field--full"><label for="${idp}-age">Child&rsquo;s age</label><input id="${idp}-age" name="age" type="text" placeholder="For example, 2 years 4 months"></div>
-<div class="field field--full"><label for="${idp}-msg">Message</label><textarea id="${idp}-msg" name="message" rows="5"></textarea></div>
+<div class="field field--full"><label for="${idp}-msg">${messageLabel}</label><textarea id="${idp}-msg" name="message" rows="5"></textarea></div>
 </div>
 <div class="form__foot"><button class="btn btn--primary" type="submit">${submit}</button>${live ? '' : '<p class="form__note" data-form-note>This opens your email app with your message ready to send. Prefer to talk? Call the campus directly.</p>'}</div>
 <p class="form__status" role="status" aria-live="polite" data-form-status></p>
@@ -398,30 +398,12 @@ export function callout({ eyebrow: e, h2, body, ctas, tone = 'white', id }) {
   );
 }
 
-// Tuition table. Renders dollar amounts ONLY when the data is verified and has a school year
-// (see TUITION in src/content/site.mjs). Otherwise render the schedule options without prices.
-export function tuitionBlock(t, { requestHref, requestLabel }) {
-  const fmt = (n) => '$' + n.toLocaleString('en-US');
-  if (t.verified && t.schoolYear) {
-    return `<p class="note">Published rates for the ${esc(t.schoolYear)} school year. Year-round program for children approximately 18 months through kindergarten.</p>
-${t.groups
-      .map(
-        (g) => `<table class="price"><caption>${g.name} <span class="price__hours">${g.hours}</span></caption><thead><tr><th scope="col">Schedule</th><th scope="col">Annual</th><th scope="col">Monthly</th></tr></thead><tbody>${g.rows
-          .map((r) => `<tr><th scope="row">${r.schedule}</th><td>${fmt(r.annual)}</td><td>${fmt(r.monthly)}</td></tr>`)
-          .join('')}</tbody></table>`
-      )
-      .join('')}`;
-  }
-  return `<div class="sched">${t.groups
-    .map(
-      (g) => `<div class="sched__card"><h3>${g.name}</h3><p class="sched__hours">${g.hours}</p><p>Four or five days per week.</p></div>`
-    )
-    .join('')}</div>
-<p class="note" style="margin-top:1.6rem">Current tuition amounts are shared by our admissions team so that you always receive up-to-date information.</p>
-<div class="actions">${btn(requestHref, requestLabel, 'primary')}</div>`;
+// Schedule options (hours and days only; tuition is never shown on this site).
+export function scheduleCards(schedules) {
+  return `<div class="sched">${schedules
+    .map((g) => `<div class="sched__card"><h3>${g.name}</h3><p class="sched__hours">${g.hours}</p><p>${g.days}.</p></div>`)
+    .join('')}</div>`;
 }
-
-export const mailtoHref = (c, subject) => `mailto:${c.email}?subject=${encodeURIComponent(subject)}`;
 
 export function compareTable(rows) {
   return `<div class="compare-wrap"><table class="compare"><thead><tr><td></td><th scope="col">Rockridge</th><th scope="col">Oak Grove</th></tr></thead><tbody>${rows

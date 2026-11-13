@@ -1,5 +1,5 @@
-import { heroCentered, heroSplit, imageText, textBlock, section, timeline, faq, callout, contactCard, contactForm, tuitionBlock, mailtoHref, tourCta, eyebrow, btn, link, P } from '../components.mjs';
-import { CAMPUSES, CAMPUS_LIST, OAK_GROVE_FACTS as OG, TUITION, tourHref } from '../content/site.mjs';
+import { heroCentered, heroSplit, imageText, textBlock, section, timeline, faq, callout, contactCard, contactForm, scheduleCards, tourCta, eyebrow, btn, link, P } from '../components.mjs';
+import { CAMPUSES, CAMPUS_LIST, OAK_GROVE_FACTS as OG, TUITION_GUIDE, tourHref } from '../content/site.mjs';
 
 const R = CAMPUSES.rockridge;
 const O = CAMPUSES['oak-grove'];
@@ -105,9 +105,12 @@ export const howToApply = {
 };
 
 // ── /tuition/ ───────────────────────────────────────────────────────────────
+// Tuition is never published on this site (client decision). Every route leads to the guide request form.
+const guideBtn = (c) => `<a class="btn btn--primary" href="#request-guide" data-pick-campus="${c.key}">${TUITION_GUIDE.label}</a>`;
+
 const tuitionFaq = faq(
   [
-    { q: 'How do I get current tuition information?', a: P(`Use the request button for your campus above, or call: Rockridge at <a href="tel:${R.tel}">${R.phone}</a> or Oak Grove at <a href="tel:${O.tel}">${O.phone}</a>.`) },
+    { q: 'How do I get the tuition guide?', a: P(`Use the request form above and choose your campus. You can also call Rockridge at <a href="tel:${R.tel}">${R.phone}</a> or Oak Grove at <a href="tel:${O.tel}">${O.phone}</a>.`) },
     { q: 'What schedules does Oak Grove offer?', a: P(`Oak Grove offers extended-day (${OG.schedules[0].hours}) and full-day (${OG.schedules[1].hours}) schedules, four or five days per week, for children approximately 18 months through kindergarten.`) },
     { q: 'Is financial assistance available?', a: P(`${OG.financialAssistance} For Rockridge, please ask our admissions team about current options.`) },
   ],
@@ -118,12 +121,13 @@ export const tuition = {
   path: '/tuition/',
   crumb: 'Tuition',
   title: 'Tuition | Rockridge Montessori School',
-  description: 'Learn how tuition works at Rockridge Montessori, request current tuition information for either campus, and find out about financial assistance.',
+  description: 'Request the tuition guide for Rockridge or Oak Grove, see Oak Grove’s schedule options, and learn about financial assistance.',
   main: [
     heroCentered({
       eyebrow: 'TUITION',
       h1: 'Investing in a Beautiful Beginning',
       lede: '<p>A Montessori education provides children with opportunities to develop independence, confidence, academic understanding, and a lifelong love of learning.</p>',
+      ctas: [{ href: '#request-guide', label: TUITION_GUIDE.label, variant: 'primary' }],
     }),
     textBlock({
       eyebrow: 'UNDERSTANDING TUITION',
@@ -135,33 +139,29 @@ export const tuition = {
       tone: 'ivory',
     }),
     section(
-      `<div class="wrap"><div class="section__head">${eyebrow('CHOOSE YOUR CAMPUS')}<h2>Tuition Information by Campus</h2></div><div class="pair">
-<a class="callout callout--link" href="#rockridge-tuition"><h3>Rockridge Campus</h3><p>Request the current tuition schedule.</p><span class="link-arrow">View Rockridge details</span></a>
-<a class="callout callout--link" href="#oak-grove-tuition"><h3>Oak Grove Campus</h3><p>Schedule options and current tuition.</p><span class="link-arrow">View Oak Grove details</span></a>
+      `<div class="wrap"><div class="section__head">${eyebrow('BY CAMPUS')}<h2>Tuition Guides for Each Campus</h2><p class="lede">Each campus shares its own current tuition guide with families. Choose your campus below or use the request form.</p></div><div class="pair">
+<article class="callout tour-panel" id="rockridge-tuition">${eyebrow('ROCKRIDGE CAMPUS')}<h3>Rockridge Campus</h3><div class="prose">${P('Please contact the Rockridge admissions team for the current tuition schedule and program options.')}</div><p style="margin-top:1rem"><a href="tel:${R.tel}">${R.phone}</a><br><a href="mailto:${R.email}">${R.email}</a></p><div class="actions">${guideBtn(R)}</div></article>
+<article class="callout tour-panel" id="oak-grove-tuition">${eyebrow('OAK GROVE CAMPUS')}<h3>Oak Grove Campus</h3><div class="prose">${P('Oak Grove is a year-round program for children approximately 18 months through kindergarten, with two schedule options.')}</div>${scheduleCards(OG.schedules)}<p style="margin-top:1rem"><a href="tel:${O.tel}">${O.phone}</a><br><a href="mailto:${O.email}">${O.email}</a></p><div class="actions">${guideBtn(O)}</div></article>
 </div></div>`,
-      { tone: 'cream', cls: 'section--tight' }
+      { tone: 'cream' }
     ),
     section(
-      `<div class="wrap textblock"><div class="textblock__head">${eyebrow('ROCKRIDGE CAMPUS')}<h2>Rockridge Campus Tuition</h2></div><div class="textblock__body"><div class="prose">${P('Please contact the Rockridge admissions team for the current tuition schedule and program options.')}</div><p style="margin-top:1.4rem"><a href="tel:${R.tel}">${R.phone}</a><br><a href="mailto:${R.email}">${R.email}</a></p><div class="actions">${btn(mailtoHref(R, R.tuitionRequest.subject), 'Request Rockridge Tuition Information', 'primary')}</div></div></div>`,
-      { tone: 'ivory', id: 'rockridge-tuition' }
-    ),
-    section(
-      `<div class="wrap textblock"><div class="textblock__head">${eyebrow('OAK GROVE CAMPUS')}<h2>Oak Grove Tuition</h2></div><div class="textblock__body"><div class="prose">${P('Oak Grove is a year-round program for children approximately 18 months through kindergarten, with extended-day and full-day schedule options.')}</div>${tuitionBlock(TUITION.oakGrove, { requestHref: mailtoHref(O, O.tuitionRequest.subject), requestLabel: 'Request Oak Grove Tuition Information' })}</div></div>`,
-      { tone: 'white', id: 'oak-grove-tuition' }
+      `<div class="wrap textblock"><div class="textblock__head">${eyebrow('REQUEST THE TUITION GUIDE')}<h2>Request the Tuition Guide</h2><div class="prose" style="margin-top:1rem">${P('Tell us a little about your family and choose your campus. Our admissions team will share the tuition guide for that campus.')}</div></div><div class="textblock__body">${contactForm({ purpose: 'tuition', idp: 'tg', submit: TUITION_GUIDE.label, messageLabel: 'Anything we should know? (optional)' })}</div></div>`,
+      { tone: 'ivory', id: 'request-guide' }
     ),
     textBlock({
       eyebrow: 'FINANCIAL ASSISTANCE',
       h2: 'Financial Assistance',
       body: P(`${OG.financialAssistance}`, 'Contact the school to discuss current eligibility and availability.'),
       ctas: [{ href: `tel:${O.tel}`, label: `Call Oak Grove: ${O.phone}`, variant: 'ghost' }],
-      tone: 'ivory',
+      tone: 'white',
     }),
     textBlock({
       eyebrow: 'FINDING THE FIT',
       h2: 'Choosing the Right Schedule',
       body: P('Our team can help families understand available schedules, tuition arrangements, and enrollment opportunities.'),
       ctas: [{ href: '/contact/', label: 'Speak With Admissions', variant: 'primary' }],
-      tone: 'cream',
+      tone: 'ivory',
     }),
     tuitionFaq,
     tourCta({

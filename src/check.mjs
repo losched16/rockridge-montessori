@@ -99,14 +99,23 @@ for (const p of pages) {
   for (const bad of [/\bTODO\b/i, /lorem ipsum/i, /\bPASTE COPY\b/i, /\[[A-Z ]{6,}[:\]]/, /\bplaceholder\b/i, /undefined/, /\[object /, /Now Enrolling/i, /COVID/i, /\bNaN\b/]) {
     if (bad.test(text)) err(name, `suspicious text matches ${bad}`);
   }
-  // tuition dollar amounts must not appear unless verified
-  if (/\$\s?\d{1,3},\d{3}/.test(text)) err(name, 'dollar amounts present (tuition must stay gated until verified)');
+  // tuition must never be published (client decision)
+  if (/\$\s?\d{1,3},\d{3}/.test(text)) err(name, 'dollar amounts present: tuition must not be published');
   // form labels
   for (const m of h.matchAll(/<(input|select|textarea)\b[^>]*\bid="([^"]+)"/g)) if (!new RegExp(`<label[^>]*for="${m[2]}"`).test(h)) err(name, `form control #${m[2]} has no <label>`);
 
   // ── JSON-LD ──
   for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try { JSON.parse(m[1]); } catch (e) { err(name, `invalid JSON-LD: ${e.message}`); }
+  }
+}
+
+// ── no tuition amounts anywhere in the repo sources ──
+for (const dir of ['src', 'docs', 'public']) {
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+  for (const f of walk(path.join(ROOT, dir))) {
+    if (!/\.(mjs|md|html|css|js|json|txt|xml)$/.test(f) || f.endsWith('check.mjs')) continue;
+    if (/\$\s?\d{1,3},\d{3}/.test(fs.readFileSync(f, 'utf8'))) err(path.relative(ROOT, f), 'contains a dollar amount (tuition must not be published or stored)');
   }
 }
 

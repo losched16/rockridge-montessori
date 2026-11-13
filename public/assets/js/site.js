@@ -64,10 +64,19 @@
     if (tourSelect && c2) tourSelect.value = c2;
   });
 
-  // ---- Tour page: "Request a tour" buttons preselect their campus in the form ----
+  // ---- Buttons with data-pick-campus preselect that campus in the form they point to ----
   doc.querySelectorAll('[data-pick-campus]').forEach(function (a) {
-    a.addEventListener('click', function () { if (tourSelect) tourSelect.value = a.getAttribute('data-pick-campus'); });
+    a.addEventListener('click', function () {
+      var box = doc.querySelector(a.getAttribute('href'));
+      var sel = box && box.querySelector('select[name="campus"]');
+      if (sel) sel.value = a.getAttribute('data-pick-campus');
+    });
   });
+  // ?campus=rockridge|oak-grove on any page with a campus select (e.g. /tuition/?campus=oak-grove#request-guide)
+  var qp = new URLSearchParams(location.search).get('campus');
+  if (qp === 'rockridge' || qp === 'oak-grove') {
+    doc.querySelectorAll('form select[name="campus"]').forEach(function (sel) { if (!sel.value) sel.value = qp; });
+  }
 
   // ---- Forms ----
   // Without a configured endpoint, compose an email to the chosen campus (honest fallback:
@@ -100,12 +109,11 @@
         "Child's age: " + (f.age.value.trim() || '-'),
         '', f.message.value.trim()
       ].join('\n');
-      var subject = (purpose === 'tour' ? 'Tour request' : 'Website inquiry') + ' - ' + campusLabel;
+      var subject = ({ tour: 'Tour request', tuition: 'Tuition guide request' }[purpose] || 'Website inquiry') + ' - ' + campusLabel;
       status.textContent = 'Opening your email app. If nothing opens, email ' + map[f.campus.value] + ' directly.';
       status.className = 'form__status';
       location.href = 'mailto:' + map[f.campus.value] + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     });
   });
 
-  // ---- Tuition-request mailto buttons carry their subject (set in markup) ----
 })();
