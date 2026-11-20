@@ -26,6 +26,16 @@
     "room-shelves":    { "cdn": "1763310225230-6e15b125935a", "unsplash": "7Lbw1Dxwj3Y", "pos": "50% 50%", "alt": "A child-sized room with small tables, chairs and open shelves along the wall." },
     "art-table":       { "cdn": "1596464716127-f2a82984de30", "unsplash": "OV44gxH71DU", "pos": "50% 50%", "alt": "A child's hand arranges small stones among markers and watercolors on a wooden table." },
     "drawing":         { "cdn": "1560130958-0ea787c275de",    "unsplash": "YfNWGrQI3a4", "pos": "50% 50%", "alt": "A child's hand draws loops in pink and blue marker on paper." },
-    "story-circle":    { "cdn": "1588075592405-d3d4f0846961", "unsplash": "8LITuYkZRIo", "pos": "50% 50%", "alt": "Children gather on a classroom floor, listening to their teacher." }
+    "story-circle":    { "cdn": "1588075592405-d3d4f0846961", "unsplash": "8LITuYkZRIo", "pos": "50% 50%", "alt": "Children gather on a classroom floor, listening to their teacher." },
+    "old-practical-life": {"url": "https://www.rockridgemontessori.org/wp-content/uploads/2025/01/109592789.jpg", "pos": "50% 40%", "alt": "Two young children rake leaves in a yard while an adult helps.", "source": "school"},
+    "old-practical-life-stock": {"url": "https://www.rockridgemontessori.org/wp-content/uploads/2022/09/practical-life-stock-1800.jpg", "pos": "45% 45%", "alt": "A young child in a striped shirt spoons items between bowls on a tray.", "source": "school"},
+    "old-practical-life-classroom": {"url": "https://www.rockridgemontessori.org/wp-content/uploads/2025/02/IMG_1444.jpeg", "pos": "50% 50%", "alt": "A teacher guides a child through a bright classroom with open shelves of materials.", "source": "school"},
+    "old-sensorial": {"url": "https://www.rockridgemontessori.org/wp-content/uploads/2019/05/giles-cube.jpg", "pos": "50% 45%", "alt": "A child concentrates on stacking the red and blue Binomial Cube beside its wooden box.", "source": "school"},
+    "old-reading": {"url": "https://www.rockridgemontessori.org/wp-content/uploads/2019/05/holden-mehair.jpg", "pos": "65% 40%", "alt": "Two young children look through picture books together.", "source": "school"},
+    "old-moveable-alphabet": {"url": "https://www.rockridgemontessori.org/wp-content/uploads/2019/05/moveable-alphabet.jpg", "pos": "50% 50%", "alt": "A child’s hand reaches into the Moveable Alphabet box of red and blue wooden letters.", "source": "school"},
+    "old-bead-cabinet": {"url": "https://www.rockridgemontessori.org/wp-content/uploads/2022/03/bead-cabinet-web-1800.jpg", "pos": "50% 50%", "alt": "Montessori bead chains hang in rows in colors by number.", "source": "school"},
+    "old-geometric-solids": {"url": "https://www.rockridgemontessori.org/wp-content/uploads/2022/03/geometric-solids-web-1600.jpg", "pos": "50% 55%", "alt": "Blue Montessori geometric solids (sphere, cylinder, cone, prism, and ovoid) on a white table.", "source": "school"},
+    "old-flowers": {"url": "https://www.rockridgemontessori.org/wp-content/uploads/2019/05/newgate-flowers.jpg", "pos": "50% 50%", "alt": "Pink and orange flowers blooming in a wooden planter box outside.", "source": "school"},
+    "old-science-child": {"url": "https://www.rockridgemontessori.org/wp-content/uploads/2025/02/pexels-gabby-k-5062989-scaled.jpg", "pos": "50% 40%", "alt": "A girl studies a houseplant leaf closely through a magnifying glass.", "source": "school"}
   }
 }

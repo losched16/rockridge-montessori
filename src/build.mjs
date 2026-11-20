@@ -159,8 +159,8 @@ write(
 const photos = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/photos.json'), 'utf8')).photos;
 write(
   'docs/PHOTO-CREDITS.md',
-  `# Photo credits\n\nAll photography is **stand-in stock** under the [Unsplash License](https://unsplash.com/license) (free for commercial use, no attribution required). None of it shows Rockridge or Oak Grove students, staff, or classrooms. Replace with the school's own photography before launch: swap files in \`public/assets/img/photos/\` (or edit \`src/content/photos.json\` and run \`python3 scripts/build-images.py\`).\n\n${Object.entries(photos)
-    .map(([name, p]) => `- \`${name}\`: https://unsplash.com/photos/${p.unsplash}`)
+  `# Photo credits\n\nPhotos named \`old-*\` come from the school's previous website. All other photography is **stand-in stock** under the [Unsplash License](https://unsplash.com/license) (free for commercial use, no attribution required). None of it shows Rockridge or Oak Grove students, staff, or classrooms. Replace with the school's own photography before launch: swap files in \`public/assets/img/photos/\` (or edit \`src/content/photos.json\` and run \`python3 scripts/build-images.py\`).\n\n${Object.entries(photos)
+    .map(([name, p]) => `- \`${name}\`: ${p.unsplash ? 'https://unsplash.com/photos/' + p.unsplash : 'from the school\'s previous website (' + p.url + ')'}`)
     .join('\n')}\n`
 );
 

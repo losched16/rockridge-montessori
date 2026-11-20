@@ -21,7 +21,7 @@ generated = {}
 for name, p in photos.items():
     src = CACHE / f"{name}.jpg"
     if not src.exists():
-        url = f"https://images.unsplash.com/photo-{p['cdn']}?fm=jpg&q=85&w=2200&fit=max&auto=format"
+        url = p.get("url") or f"https://images.unsplash.com/photo-{p['cdn']}?fm=jpg&q=85&w=2200&fit=max&auto=format"
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         src.write_bytes(urllib.request.urlopen(req, timeout=60).read())
     im = Image.open(src).convert("RGB")

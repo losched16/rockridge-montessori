@@ -1,6 +1,6 @@
 # Photo credits
 
-All photography is **stand-in stock** under the [Unsplash License](https://unsplash.com/license) (free for commercial use, no attribution required). None of it shows Rockridge or Oak Grove students, staff, or classrooms. Replace with the school's own photography before launch: swap files in `public/assets/img/photos/` (or edit `src/content/photos.json` and run `python3 scripts/build-images.py`).
+Photos named `old-*` come from the school's previous website. All other photography is **stand-in stock** under the [Unsplash License](https://unsplash.com/license) (free for commercial use, no attribution required). None of it shows Rockridge or Oak Grove students, staff, or classrooms. Replace with the school's own photography before launch: swap files in `public/assets/img/photos/` (or edit `src/content/photos.json` and run `python3 scripts/build-images.py`).
 
 - `apron-girl`: https://unsplash.com/photos/BjMK_8hEPaA
 - `calm-table`: https://unsplash.com/photos/FHFfHWWzbCc
@@ -28,3 +28,13 @@ All photography is **stand-in stock** under the [Unsplash License](https://unspl
 - `art-table`: https://unsplash.com/photos/OV44gxH71DU
 - `drawing`: https://unsplash.com/photos/YfNWGrQI3a4
 - `story-circle`: https://unsplash.com/photos/8LITuYkZRIo
+- `old-practical-life`: from the school's previous website (https://www.rockridgemontessori.org/wp-content/uploads/2025/01/109592789.jpg)
+- `old-practical-life-stock`: from the school's previous website (https://www.rockridgemontessori.org/wp-content/uploads/2022/09/practical-life-stock-1800.jpg)
+- `old-practical-life-classroom`: from the school's previous website (https://www.rockridgemontessori.org/wp-content/uploads/2025/02/IMG_1444.jpeg)
+- `old-sensorial`: from the school's previous website (https://www.rockridgemontessori.org/wp-content/uploads/2019/05/giles-cube.jpg)
+- `old-reading`: from the school's previous website (https://www.rockridgemontessori.org/wp-content/uploads/2019/05/holden-mehair.jpg)
+- `old-moveable-alphabet`: from the school's previous website (https://www.rockridgemontessori.org/wp-content/uploads/2019/05/moveable-alphabet.jpg)
+- `old-bead-cabinet`: from the school's previous website (https://www.rockridgemontessori.org/wp-content/uploads/2022/03/bead-cabinet-web-1800.jpg)
+- `old-geometric-solids`: from the school's previous website (https://www.rockridgemontessori.org/wp-content/uploads/2022/03/geometric-solids-web-1600.jpg)
+- `old-flowers`: from the school's previous website (https://www.rockridgemontessori.org/wp-content/uploads/2019/05/newgate-flowers.jpg)
+- `old-science-child`: from the school's previous website (https://www.rockridgemontessori.org/wp-content/uploads/2025/02/pexels-gabby-k-5062989-scaled.jpg)

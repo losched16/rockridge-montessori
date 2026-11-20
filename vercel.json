@@ -277,6 +277,76 @@
       "permanent": true
     },
     {
+      "source": "/practical-life/",
+      "destination": "/curriculum/practical-life/",
+      "permanent": true
+    },
+    {
+      "source": "/practical-life",
+      "destination": "/curriculum/practical-life/",
+      "permanent": true
+    },
+    {
+      "source": "/sensorial-education-2/",
+      "destination": "/curriculum/sensorial/",
+      "permanent": true
+    },
+    {
+      "source": "/sensorial-education-2",
+      "destination": "/curriculum/sensorial/",
+      "permanent": true
+    },
+    {
+      "source": "/language-arts-2/",
+      "destination": "/curriculum/language-arts/",
+      "permanent": true
+    },
+    {
+      "source": "/language-arts-2",
+      "destination": "/curriculum/language-arts/",
+      "permanent": true
+    },
+    {
+      "source": "/montessori-mathematics/",
+      "destination": "/curriculum/mathematics/",
+      "permanent": true
+    },
+    {
+      "source": "/montessori-mathematics",
+      "destination": "/curriculum/mathematics/",
+      "permanent": true
+    },
+    {
+      "source": "/geography-curriculum-at-newgate-montessori-school/",
+      "destination": "/curriculum/geography/",
+      "permanent": true
+    },
+    {
+      "source": "/geography-curriculum-at-newgate-montessori-school",
+      "destination": "/curriculum/geography/",
+      "permanent": true
+    },
+    {
+      "source": "/montessori-history-curriculum/",
+      "destination": "/curriculum/history/",
+      "permanent": true
+    },
+    {
+      "source": "/montessori-history-curriculum",
+      "destination": "/curriculum/history/",
+      "permanent": true
+    },
+    {
+      "source": "/science-2-2/",
+      "destination": "/curriculum/science/",
+      "permanent": true
+    },
+    {
+      "source": "/science-2-2",
+      "destination": "/curriculum/science/",
+      "permanent": true
+    },
+    {
       "source": "/manila-ave/:path*/",
       "destination": "/campuses/rockridge/",
       "permanent": false

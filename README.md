@@ -12,7 +12,7 @@ src/
   content/photos.json     photo manifest (alt text, focal points, sources)
   components.mjs          SiteHeader/Footer, heroes, ImageText, Features, ProgramCards, CampusPanels,
                           FAQ, Timeline, TuitionBlock, TourCTA, ContactForm, Gallery, ...
-  pages/*.mjs             the 18 pages (copy lives here)
+  pages/*.mjs             the 23 pages (copy lives here)
   build.mjs               generator; also writes sitemap.xml, robots.txt, vercel.json, 404.html, docs/
   check.mjs               QA checker (links, anchors, images, alt text, headings, meta, JSON-LD, hygiene)
 public/                   generated site + hand-written assets/css/styles.css and assets/js/site.js
@@ -40,7 +40,7 @@ adds a content hash to their URLs so browsers pick up changes despite long cache
 ## Pages
 
 `/` · `/about/` · `/montessori-method/` · `/programs/` (`toddler/`, `preschool/`, `kindergarten/`) ·
-`/curriculum/` (`practical-life/`, `language-arts/`) · `/campuses/` (`rockridge/`, `oak-grove/`) ·
+`/curriculum/` (`practical-life/`, `sensorial/`, `language-arts/`, `mathematics/`, `geography/`, `history/`, `science/`) · `/campuses/` (`rockridge/`, `oak-grove/`) ·
 `/admissions/` (`how-to-apply/`) · `/tuition/` · `/schedule-a-tour/` · `/contact/`
 
 ## Time-sensitive content (all in `src/content/site.mjs`)
@@ -98,4 +98,4 @@ Max content width 1240px. No competing accent colors.
 
 ## Quality checks run on this build
 
-`npm run check` (links, anchors, images, alt, headings, meta, JSON-LD, hygiene), axe-core (WCAG 2.1 A/AA and best-practice) on all 18 pages at 390px and 1440px, HTML validation, and responsive overflow checks at 390/768/1440px.
+`npm run check` (links, anchors, images, alt, headings, meta, JSON-LD, hygiene), axe-core (WCAG 2.1 A/AA and best-practice) on all 23 pages at 390px and 1440px, HTML validation, and responsive overflow checks at 390/768/1440px.

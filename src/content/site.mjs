@@ -167,9 +167,16 @@ export const NAV = [
   ] },
   { label: 'Montessori Education', href: '/montessori-method/', children: [
     { label: 'Montessori Method', href: '/montessori-method/' },
-    { label: 'Curriculum', href: '/curriculum/' },
+  ] },
+  { label: 'Curriculum', href: '/curriculum/', children: [
+    { label: 'Curriculum Overview', href: '/curriculum/' },
     { label: 'Practical Life', href: '/curriculum/practical-life/' },
-    { label: 'Language & Reading', href: '/curriculum/language-arts/' },
+    { label: 'Sensorial Education', href: '/curriculum/sensorial/' },
+    { label: 'Language Arts', href: '/curriculum/language-arts/' },
+    { label: 'Mathematics', href: '/curriculum/mathematics/' },
+    { label: 'Geography', href: '/curriculum/geography/' },
+    { label: 'History', href: '/curriculum/history/' },
+    { label: 'Science', href: '/curriculum/science/' },
   ] },
   { label: 'Our Campuses', href: '/campuses/', children: [
     { label: 'Rockridge', href: '/campuses/rockridge/' },
@@ -203,6 +210,14 @@ export const OAK_GROVE_REDIRECTS = [
 export const MAIN_REDIRECTS = [
   ['/how-to-apply', '/admissions/how-to-apply/'],
   ['/tuition-2', '/tuition/'],
+  // Old WordPress curriculum pages → new curriculum pages
+  ['/practical-life', '/curriculum/practical-life/'],
+  ['/sensorial-education-2', '/curriculum/sensorial/'],
+  ['/language-arts-2', '/curriculum/language-arts/'],
+  ['/montessori-mathematics', '/curriculum/mathematics/'],
+  ['/geography-curriculum-at-newgate-montessori-school', '/curriculum/geography/'],
+  ['/montessori-history-curriculum', '/curriculum/history/'],
+  ['/science-2-2', '/curriculum/science/'],
 ];
 // Routes that only ever existed on the earlier preview build (non-permanent).
 export const PREVIEW_ERA_REDIRECTS = [
