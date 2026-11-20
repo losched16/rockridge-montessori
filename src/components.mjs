@@ -152,7 +152,7 @@ ${c.hours ? `<p>${c.hours}</p>` : ''}
 <p>A family-owned Montessori school serving Oakland families since ${SITE.established}.</p>
 ${btn('/schedule-a-tour/', 'Schedule a Tour', 'light')}
 </div>
-${col('Programs', [['/programs/', 'Programs overview'], ['/programs/toddler/', 'Toddler'], ['/programs/preschool/', 'Preschool / Primary'], ['/programs/kindergarten/', 'TK &amp; Kindergarten']])}
+${col('Programs', [['/programs/', 'Programs overview'], ['/programs/infant/', 'Infant (Rockridge)'], ['/programs/toddler/', 'Toddler (Oak Grove)'], ['/programs/preschool/', 'Preschool / Primary'], ['/programs/kindergarten/', 'TK &amp; Kindergarten']])}
 ${col('Learn more', [['/about/', 'About'], ['/montessori-method/', 'Montessori Method'], ['/curriculum/', 'Curriculum'], ['/campuses/', 'Our Campuses']])}
 ${col('Admissions', [['/admissions/', 'Admissions overview'], ['/admissions/how-to-apply/', 'How to apply'], ['/tuition/', 'Tuition'], ['/schedule-a-tour/', 'Schedule a tour'], ['/contact/', 'Contact']])}
 </div>
@@ -243,8 +243,8 @@ export function features(items, { numbered = true, cols = 2 } = {}) {
     .join('')}</ol>`;
 }
 
-export function programCards(keys = ['toddler', 'preschool', 'kindergarten']) {
-  return `<div class="pcards">${keys
+export function programCards(keys = ['infant', 'toddler', 'preschool', 'kindergarten']) {
+  return `<div class="pcards pcards--${keys.length}">${keys
     .map((k) => {
       const p = PROGRAMS[k];
       return `<a class="pcard" href="${p.path}">
@@ -257,8 +257,8 @@ export function programCards(keys = ['toddler', 'preschool', 'kindergarten']) {
 
 export function campusPanels({ withTour = true } = {}) {
   const info = {
-    rockridge: { photo: 'room-shelves', pos: '50% 50%', blurb: 'Serving Oakland families since 1986, our original Rockridge locations provide warm, engaging Montessori environments for children in their earliest years through kindergarten.', ages: 'Approximately 12 months through age six' },
-    'oak-grove': { photo: 'room', pos: '50% 50%', blurb: 'Opened in 2020, Oak Grove offers a welcoming, year-round Montessori environment in Oakland’s Oak Knoll neighborhood, with toddler, preschool, and kindergarten programming.', ages: 'Toddler, preschool, and kindergarten' },
+    rockridge: { photo: 'room-shelves', pos: '50% 50%', blurb: 'Serving Oakland families since 1986, our original Rockridge locations provide warm, engaging Montessori environments for children in their earliest years through kindergarten.', ages: 'Infant (12–24 months), preschool, and kindergarten' },
+    'oak-grove': { photo: 'room', pos: '50% 50%', blurb: 'Opened in 2020, Oak Grove offers a welcoming, year-round Montessori environment in Oakland’s Oak Knoll neighborhood, with toddler, preschool, and kindergarten programming.', ages: 'Toddler (18–36 months), preschool, and kindergarten' },
   };
   return `<div class="cpanels">${CAMPUS_LIST.map((c) => {
     const i = info[c.key];

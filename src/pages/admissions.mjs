@@ -31,7 +31,7 @@ export const admissions = {
     }),
     timeline(
       [
-        { title: 'Explore Our Programs', text: 'Learn about our toddler, preschool, and kindergarten learning environments and discover which campus may be right for your family.' },
+        { title: 'Explore Our Programs', text: 'Learn about our infant (Rockridge), toddler (Oak Grove), preschool, and kindergarten learning environments and discover which campus may be right for your family.' },
         { title: 'Schedule a Tour', text: 'Visit our classrooms, meet members of our team, and experience Montessori learning firsthand.' },
         { title: 'Complete the Application', text: 'After learning more about the school, families can proceed with the appropriate registration or application process.' },
         { title: 'Student Visit, When Applicable', text: 'Depending on the program and campus, children may be invited to participate in a classroom visit as part of the admissions process.' },
@@ -76,7 +76,7 @@ export const howToApply = {
       [
         { title: 'Begin With a Visit', text: 'The first step is to schedule a tour and become familiar with the school’s educational philosophy, classrooms, and programs.' },
         { title: 'Submit Your Application', text: 'Families who wish to move forward will receive the appropriate application or registration materials.' },
-        { title: 'Student Visit', text: 'For certain programs, a classroom visit may be part of the process. Toddler applicants may participate in a brief visit with a classroom teacher. Early childhood applicants may be invited to spend part of a school day in the classroom. Specific procedures depend on the campus and program.' },
+        { title: 'Student Visit', text: 'For certain programs, a classroom visit may be part of the process. Infant and toddler applicants may participate in a brief visit with a classroom teacher. Early childhood applicants may be invited to spend part of a school day in the classroom. Specific procedures depend on the campus and program.' },
         { title: 'Admissions Review', text: 'After the application process is complete, the school reviews the information and determines whether an appropriate placement is available.' },
         { title: 'Enrollment Confirmation', text: 'Families receiving an offer of enrollment will be guided through the required enrollment paperwork and deposit process.' },
       ],
@@ -85,7 +85,7 @@ export const howToApply = {
     faq(
       [
         { q: 'What is the first step?', a: P(`Begin with a visit. <a href="${tourHref()}">Schedule a tour</a> to see the classrooms and meet our team.`) },
-        { q: 'What happens at a student visit?', a: P('For certain programs, a classroom visit may be part of the process. Toddler applicants may participate in a brief visit with a classroom teacher, and early childhood applicants may be invited to spend part of a school day in the classroom. Specific procedures depend on the campus and program.') },
+        { q: 'What happens at a student visit?', a: P('For certain programs, a classroom visit may be part of the process. Infant and toddler applicants may participate in a brief visit with a classroom teacher, and early childhood applicants may be invited to spend part of a school day in the classroom. Specific procedures depend on the campus and program.') },
         { q: 'What happens after we apply?', a: P('The school reviews the information and determines whether an appropriate placement is available. Families receiving an offer of enrollment are guided through the enrollment paperwork and deposit process.') },
         { q: 'Who can I ask for help?', a: P('Our admissions teams are happy to help at either campus. Contact details are just below.') },
       ],

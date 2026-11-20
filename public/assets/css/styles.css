@@ -206,6 +206,7 @@ a:hover > .link-arrow svg, .link-arrow:hover svg { transform: translateX(4px); }
 
 /* ---------- Program cards, campus panels, tiles ---------- */
 .pcards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3.4vw, 48px); }
+.pcards--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 32px); }
 .pcard { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
 .pcard:hover { text-decoration: none; }
 .pcard__body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding-top: 22px; }

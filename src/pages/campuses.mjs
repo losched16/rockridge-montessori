@@ -35,7 +35,7 @@ export const campuses = {
       eyebrow: 'OAK KNOLL NEIGHBORHOOD',
       h2: 'Oak Grove Campus',
       body:
-        P('Opened in 2020, Oak Grove offers a warm, year-round Montessori preschool experience in Oakland’s Oak Knoll neighborhood.', 'The campus provides toddler, preschool, and transitional kindergarten/kindergarten learning opportunities.') +
+        P('Opened in 2020, Oak Grove offers a warm, year-round Montessori preschool experience in Oakland’s Oak Knoll neighborhood.', 'The campus provides toddler (approximately 18–36 months), preschool, and transitional kindergarten/kindergarten learning opportunities. Oak Grove does not offer an infant program; that is at Rockridge.') +
         `<h3>Address</h3><p>8115 Fontaine Avenue<br>Oakland, CA 94605</p>`,
       photo: 'room',
       ratio: '54',
@@ -55,7 +55,9 @@ export const campuses = {
       `<div class="wrap"><div class="section__head">${eyebrow('AT A GLANCE')}<h2>Each Campus at a Glance</h2><p class="lede">Both campuses share the Montessori approach. Program availability and age placement vary, so please confirm with admissions.</p></div>${compareTable([
         ['Neighborhood', 'North Oakland', 'Oak Knoll'],
         ['Serving families since', '1986', '2020'],
-        ['Programs', 'Children from approximately 12 months through age six. Confirm placement with admissions.', 'Toddler, preschool, and transitional kindergarten/kindergarten'],
+        ['Infant (approx. 12–24 months)', 'Offered', 'Not offered'],
+        ['Toddler (approx. 18–36 months)', 'Not offered', 'Offered'],
+        ['Preschool & kindergarten', 'Offered. Confirm placement with admissions.', 'Offered'],
         ['Hours', 'Please contact admissions', O.hours],
         ['Admissions', `<a href="tel:${R.tel}">${R.phone}</a>`, `<a href="tel:${O.tel}">${O.phone}</a>`],
       ])}</div>`,
@@ -109,8 +111,8 @@ export const rockridge = {
       eyebrow: 'OUR PROGRAMS',
       h2: 'Programs at Rockridge',
       body:
-        P('Rockridge serves children from approximately 12 months through age six.', 'Program availability and age placement are confirmed with our admissions team.') +
-        `<ul><li><a href="/programs/toddler/">Toddler Program</a></li><li><a href="/programs/preschool/">Preschool &amp; Primary</a></li><li><a href="/programs/kindergarten/">Transitional Kindergarten &amp; Kindergarten</a></li></ul>`,
+        P('Rockridge serves children from approximately 12 months through age six, beginning with our Infant program (approximately 12–24 months).', 'The Toddler program is offered at Oak Grove only. Program availability and age placement are confirmed with our admissions team.') +
+        `<ul><li><a href="/programs/infant/">Infant Program</a> (approximately 12–24 months)</li><li><a href="/programs/preschool/">Preschool &amp; Primary</a></li><li><a href="/programs/kindergarten/">Transitional Kindergarten &amp; Kindergarten</a></li></ul>`,
       ctas: [{ href: '/contact/', label: 'Ask Admissions About Availability', variant: 'ghost' }],
       tone: 'cream',
     }),
@@ -151,7 +153,7 @@ export const rockridge = {
 // ── /campuses/oak-grove/ ────────────────────────────────────────────────────
 const ogPrograms = tiles(
   [
-    { photo: 'toddler-stack', title: 'Toddler', text: 'Ages 18–36 months.', href: '/programs/toddler/', cta: 'Explore Toddler', pos: '50% 30%' },
+    { photo: 'toddler-stack', title: 'Toddler', text: 'Ages 18–36 months. Offered at Oak Grove only.', href: '/programs/toddler/', cta: 'Explore Toddler', pos: '50% 30%' },
     { photo: 'craft-table', title: 'Preschool', text: 'Ages 2–5 years.', href: '/programs/preschool/', cta: 'Explore Preschool' },
     { photo: 'writing-class', title: 'Transitional Kindergarten & Kindergarten', text: 'An enriching continuation of the Montessori experience.', href: '/programs/kindergarten/', cta: 'Explore Kindergarten' },
   ],
@@ -163,7 +165,7 @@ export const oakGrove = {
   crumb: 'Oak Grove',
   campus: 'oak-grove',
   title: 'Oak Grove Campus, Oak Knoll | Rockridge Montessori School',
-  description: 'Oak Grove is our year-round Montessori campus in Oakland’s Oak Knoll neighborhood, with toddler, preschool, and kindergarten programs.',
+  description: 'Oak Grove is our year-round Montessori campus in Oakland’s Oak Knoll neighborhood, with toddler (18–36 months), preschool, and kindergarten programs.',
   main: [
     heroFull({
       eyebrow: 'OAK GROVE CAMPUS',

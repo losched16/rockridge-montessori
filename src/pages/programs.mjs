@@ -5,8 +5,8 @@ import { tourHref, OAK_GROVE_FACTS as OG, CAMPUSES } from '../content/site.mjs';
 const programsFaq = faq(
   [
     { q: 'How do I know which program is right for my child?', a: P('Program placement is based on age, developmental readiness, campus availability, and the needs of each child. Our admissions team can walk you through the options at each campus.') },
-    { q: 'Are all programs available at both campuses?', a: P(`Program availability varies by campus. Oak Grove offers toddler, preschool, and transitional kindergarten and kindergarten programs. Rockridge serves children from approximately 12 months through age six. Please contact admissions to confirm what is available for your child’s age.`) },
-    { q: 'What ages do you serve?', a: P(`Rockridge Montessori serves children from approximately 12 months through age six, depending on campus and placement. At Oak Grove, the toddler program serves ${OG.toddlerAges} and the preschool program serves ages ${OG.preschoolAges}.`) },
+    { q: 'Are all programs available at both campuses?', a: P(`Program availability varies by campus. The Infant program (approximately 12–24 months) is offered at Rockridge only, and the Toddler program (approximately 18–36 months) is offered at Oak Grove only. Preschool and kindergarten programs are offered at both campuses. Please contact admissions to confirm what is available for your child’s age.`) },
+    { q: 'What ages do you serve?', a: P(`Our Infant program at Rockridge serves children approximately 12–24 months, and our Toddler program at Oak Grove serves ${OG.toddlerAges}. Preschool and Primary serves ages ${OG.preschoolAges} at Oak Grove, and kindergarten continues through age six. Please contact admissions to confirm placement for your child.`) },
     { q: 'Can we visit before deciding?', a: P(`Yes. Visiting is the best way to see how children learn in our classrooms. <a href="${tourHref()}">Schedule a tour</a> at the campus that interests you.`) },
   ],
   { h2: 'Questions About Our Programs' }
@@ -15,13 +15,13 @@ const programsFaq = faq(
 export const programsOverview = {
   path: '/programs/',
   crumb: 'Programs',
-  title: 'Toddler, Preschool & Kindergarten Programs | Rockridge Montessori',
-  description: 'Explore Montessori toddler, preschool, and kindergarten programs in Oakland. Warm, thoughtfully prepared classrooms for every stage of early childhood.',
+  title: 'Infant to Kindergarten Programs | Rockridge Montessori',
+  description: 'Explore Montessori infant, toddler, preschool, and kindergarten programs in Oakland. Warm, thoughtfully prepared classrooms for every stage of early childhood.',
   main: [
     heroSplit({
       eyebrow: 'OUR PROGRAMS',
       h1: 'Meaningful Learning for Every Stage of Early Childhood',
-      lede: '<p>From the earliest discoveries of toddlerhood to the growing independence of kindergarten, our Montessori programs provide developmentally appropriate experiences in warm, engaging classrooms.</p>',
+      lede: '<p>From the earliest discoveries of infancy and toddlerhood to the growing independence of kindergarten, our Montessori programs provide developmentally appropriate experiences in warm, engaging classrooms.</p>',
       ctas: [
         { href: tourHref(), label: 'Schedule a Tour', variant: 'primary' },
         { href: '/contact/', label: 'Talk With Admissions', variant: 'ghost' },
@@ -41,13 +41,24 @@ export const programsOverview = {
       tone: 'ivory',
     }),
     imageText({
-      eyebrow: 'TODDLER PROGRAM',
+      eyebrow: 'INFANT PROGRAM · ROCKRIDGE CAMPUS',
+      h2: 'Infant Program',
+      body: `<p class="meta-line">Approximately 12–24 months · Rockridge campus only</p>` + P('A calm, loving first Montessori environment where our youngest children build trust, movement, language, and early independence.'),
+      photo: 'toddler-sunlit',
+      ratio: '54',
+      pos: '50% 40%',
+      tone: 'cream',
+      ctas: [{ href: '/programs/infant/', label: 'Explore the Infant Program', variant: 'ghost' }],
+    }),
+    imageText({
+      eyebrow: 'TODDLER PROGRAM · OAK GROVE CAMPUS',
       h2: 'Toddler Program',
-      body: `<p class="meta-line">Approximately 12–36 months, depending on campus and placement</p>` + P('Our youngest learners begin building independence through everyday experiences, sensory exploration, movement, and positive interactions with teachers and peers.'),
+      body: `<p class="meta-line">Approximately 18–36 months · Oak Grove campus only</p>` + P('Our youngest learners begin building independence through everyday experiences, sensory exploration, movement, and positive interactions with teachers and peers.'),
       photo: 'toddler-stack',
       ratio: '54',
       pos: '50% 35%',
-      tone: 'cream',
+      reverse: true,
+      tone: 'ivory',
       ctas: [{ href: '/programs/toddler/', label: 'Explore the Toddler Program', variant: 'ghost' }],
     }),
     imageText({
@@ -56,8 +67,7 @@ export const programsOverview = {
       body: `<p class="meta-line">Approximately 2–5 years</p>` + P('Children explore a rich Montessori curriculum through hands-on materials, individual lessons, collaborative experiences, and purposeful work.'),
       photo: 'craft-table',
       ratio: '54',
-      reverse: true,
-      tone: 'ivory',
+      tone: 'cream',
       ctas: [{ href: '/programs/preschool/', label: 'Explore Preschool & Primary', variant: 'ghost' }],
     }),
     imageText({
@@ -66,7 +76,8 @@ export const programsOverview = {
       body: P('Older children deepen their understanding of language and mathematics, strengthen leadership skills, and prepare for the transition to elementary education.'),
       photo: 'writing-class',
       ratio: '54',
-      tone: 'cream',
+      reverse: true,
+      tone: 'ivory',
       ctas: [{ href: '/programs/kindergarten/', label: 'Explore Kindergarten', variant: 'ghost' }],
     }),
     textBlock({
@@ -74,7 +85,7 @@ export const programsOverview = {
       h2: 'Choosing the Right Program',
       body:
         P('Program placement is based on age, developmental readiness, campus availability, and the needs of each child.', 'Our admissions team can help families understand the options available at each campus.') +
-        `<ul><li><strong>Rockridge</strong> serves children from approximately 12 months through age six.</li><li><strong>Oak Grove</strong> offers toddler, preschool, and transitional kindergarten and kindergarten programs.</li></ul>`,
+        `<ul><li><strong>Rockridge</strong> offers an Infant program (approximately 12–24 months), preschool and primary, and kindergarten. Toddler is not offered at Rockridge.</li><li><strong>Oak Grove</strong> offers a Toddler program (approximately 18–36 months), preschool, and transitional kindergarten and kindergarten. Infant is not offered at Oak Grove.</li></ul>`,
       ctas: [{ href: '/contact/', label: 'Talk With Admissions', variant: 'primary' }],
       tone: 'ivory',
     }),
@@ -93,14 +104,14 @@ export const toddler = {
   path: '/programs/toddler/',
   crumb: 'Toddler',
   title: 'Montessori Toddler Program in Oakland | Rockridge Montessori',
-  description: 'A warm, thoughtfully prepared Montessori toddler environment where young children build independence, language, coordination, and confidence.',
+  description: 'Our Oak Grove campus toddler program (approx. 18–36 months): a warm Montessori environment for independence, language, coordination, and confidence.',
   main: [
     heroSplit({
       eyebrow: 'TODDLER PROGRAM',
       h1: 'Little Hands. Big Discoveries.',
       lede: '<p>Our Montessori Toddler Program provides a warm, thoughtfully prepared environment where young children build independence, language, coordination, and confidence through meaningful everyday experiences.</p>',
       ctas: [{ href: tourHref(), label: 'Schedule a Toddler Program Tour', variant: 'primary' }],
-      trust: 'Approximately 12&ndash;36 months, depending on campus and placement',
+      trust: 'Approximately 18&ndash;36 months &nbsp;|&nbsp; Oak Grove campus only',
       photo: 'toddler-sunlit',
       ratio: '45',
       pos: '50% 38%',
@@ -149,9 +160,9 @@ export const toddler = {
       { eyebrow: 'MATERIALS UP CLOSE', h2: 'Made for Small Hands', tone: 'white' }
     ),
     callout({
-      eyebrow: 'AT OAK GROVE',
+      eyebrow: 'OAK GROVE CAMPUS ONLY',
       h2: 'Oak Grove Toddler Program Details',
-      body: P(`At Oak Grove, our toddler program serves children ${OG.toddlerAges}, with a maximum classroom size of ${OG.toddlerMaxClass} children and a teacher-to-child ratio of ${OG.toddlerRatio}.`, `For details about toddler placement at Rockridge, please contact our admissions team.`),
+      body: P(`At Oak Grove, our toddler program serves children ${OG.toddlerAges}, with a maximum classroom size of ${OG.toddlerMaxClass} children and a teacher-to-child ratio of ${OG.toddlerRatio}.`, `The Toddler program is offered at Oak Grove only. Families at the Rockridge campus with a child approximately 12–24 months should see our <a href="/programs/infant/">Infant program</a>.`),
       ctas: [{ href: CAMPUSES['oak-grove'].path, label: 'Visit the Oak Grove Page', variant: 'ghost' }],
       tone: 'ivory',
     }),
@@ -159,6 +170,87 @@ export const toddler = {
       h2: 'A Wonderful Beginning Awaits',
       text: 'We would love to show you how our toddler environments nurture confidence, curiosity, and independence.',
       primary: 'Schedule a Toddler Program Tour',
+      photo: 'toddler-letters',
+      pos: '50% 55%',
+    }),
+  ].join('\n'),
+};
+
+// ── /programs/infant/ ───────────────────────────────────────────────────────
+export const infant = {
+  path: '/programs/infant/',
+  crumb: 'Infant',
+  title: 'Montessori Infant Program in Oakland | Rockridge Montessori',
+  description: 'Our Rockridge campus infant program (approx. 12–24 months): a calm, loving Montessori environment for trust, movement, language, and early independence.',
+  main: [
+    heroSplit({
+      eyebrow: 'INFANT PROGRAM',
+      h1: 'A Gentle, Loving Beginning',
+      lede: '<p>Our Montessori Infant Program offers a calm, nurturing first school experience where our youngest children feel safe, move freely, and begin to discover the world around them.</p>',
+      ctas: [{ href: tourHref('rockridge'), label: 'Schedule a Rockridge Tour', variant: 'primary' }],
+      trust: 'Approximately 12&ndash;24 months &nbsp;|&nbsp; Rockridge campus only',
+      photo: 'toddler-sunlit',
+      ratio: '45',
+      pos: '50% 38%',
+    }),
+    callout({
+      eyebrow: 'ROCKRIDGE CAMPUS ONLY',
+      h2: 'Where and When the Infant Program Is Offered',
+      body: P(
+        'The Infant program is offered at our <strong>Rockridge campus</strong> for children approximately <strong>12 to 24 months</strong>.',
+        `It is not offered at Oak Grove. Oak Grove’s <a href="/programs/toddler/">Toddler program</a> serves children approximately 18 to 36 months.`
+      ),
+      ctas: [{ href: CAMPUSES.rockridge.path, label: 'Visit the Rockridge Page', variant: 'ghost' }],
+      tone: 'white',
+    }),
+    imageText({
+      eyebrow: 'A SECURE FIRST STEP',
+      h2: 'A Place to Feel Safe and Free to Explore',
+      body: P(
+        'The first years of life are a time of remarkable growth. Children are learning to crawl, stand, and walk, to understand the language around them, and to say their first words.',
+        'Our teachers build warm, trusting relationships with each child and prepare a peaceful space where little ones can move, reach, and discover at their own pace.'
+      ),
+      photo: 'toddler-letters',
+      ratio: '54',
+      pos: '50% 55%',
+      tone: 'ivory',
+    }),
+    section(
+      `<div class="wrap"><div class="section__head">${eyebrow('DAILY LEARNING HIGHLIGHTS')}<h2>What Growing Looks Like</h2></div>${features(
+        [
+          { title: 'Trust & Connection', text: 'Consistent, caring relationships help children feel secure as they separate from home and settle into the classroom community.' },
+          { title: 'Movement & Coordination', text: 'Open, safe spaces and child-sized materials invite reaching, grasping, pulling up, and walking as children gain strength and balance.' },
+          { title: 'Language & Communication', text: 'Songs, stories, conversation, and naming real objects help children understand language and begin to express what they need and feel.' },
+          { title: 'Early Independence', text: 'Simple, purposeful activities let children try things themselves, supported by patient teachers who respect each child’s readiness.' },
+        ],
+        { cols: 2 }
+      )}</div>`,
+      { tone: 'cream' }
+    ),
+    gallery(
+      [
+        { photo: 'sorter', span: 'a', ratio: '43' },
+        { photo: 'toddler-stack', span: 'b', ratio: '32', pos: '50% 30%' },
+        { photo: 'rings', span: 'c', ratio: '34' },
+        { photo: 'toddler-sunlit', span: 'd', ratio: '169', pos: '50% 40%' },
+      ],
+      { eyebrow: 'MATERIALS UP CLOSE', h2: 'Made for Small Hands', tone: 'white' }
+    ),
+    textBlock({
+      eyebrow: 'WHAT COMES NEXT',
+      h2: 'A Foundation for the Years Ahead',
+      body: P(
+        'Children who begin in our Infant program build the confidence and independence that carry them into preschool and Primary learning (approximately ages 2–5).',
+        'To talk about timing, placement, and availability for your child, please contact our admissions team.'
+      ),
+      ctas: [{ href: '/contact/', label: 'Talk With Admissions', variant: 'primary' }],
+      tone: 'ivory',
+    }),
+    tourCta({
+      h2: 'Meet Our Youngest Learners’ Classroom',
+      text: 'Visit the Rockridge campus to see the infant environment, meet our teachers, and ask any question about this first step.',
+      campus: 'rockridge',
+      primary: 'Schedule a Rockridge Tour',
       photo: 'toddler-letters',
       pos: '50% 55%',
     }),

@@ -74,12 +74,23 @@ export const tourHref = (campusKey) => (campusKey ? `/schedule-a-tour/#book-${ca
 
 // ── Programs ────────────────────────────────────────────────────────────────
 export const PROGRAMS = {
+  infant: {
+    path: '/programs/infant/',
+    name: 'Infant Program',
+    ages: 'Approximately 12–24 months · Rockridge campus only',
+    agesShort: '12–24 months',
+    badge: 'Rockridge · 12–24 months',
+    summary:
+      'A calm, loving first Montessori environment where our youngest children build trust, movement, language, and early independence alongside caring teachers.',
+    cta: 'Explore Infant Program',
+    photo: 'toddler-sunlit',
+  },
   toddler: {
     path: '/programs/toddler/',
     name: 'Toddler Program',
-    ages: 'Approximately 12–36 months, depending on campus and placement',
-    agesShort: '12–36 months',
-    badge: 'Approx. 12–36 months',
+    ages: 'Approximately 18–36 months · Oak Grove campus only',
+    agesShort: '18–36 months',
+    badge: 'Oak Grove · 18–36 months',
     summary:
       'A nurturing introduction to Montessori where young children develop independence, language, coordination, and confidence through meaningful everyday experiences.',
     cta: 'Explore Toddler Program',
@@ -113,6 +124,8 @@ export const PROGRAMS = {
 // Keep these specific to Oak Grove. Re-confirm before launch.
 export const OAK_GROVE_FACTS = {
   toddlerAges: 'approximately 18–36 months',
+  // Infant program is Rockridge-only (not Oak Grove). Kept here so the age range has one source.
+
   toddlerMaxClass: 11,
   toddlerRatio: '1:6',
   preschoolAges: '2–5',
@@ -161,7 +174,8 @@ export const FORMS = {
 export const NAV = [
   { label: 'About', href: '/about/' },
   { label: 'Our Programs', href: '/programs/', children: [
-    { label: 'Toddler', href: '/programs/toddler/' },
+    { label: 'Infant (Rockridge)', href: '/programs/infant/' },
+    { label: 'Toddler (Oak Grove)', href: '/programs/toddler/' },
     { label: 'Preschool / Primary', href: '/programs/preschool/' },
     { label: 'Transitional Kindergarten & Kindergarten', href: '/programs/kindergarten/' },
   ] },
@@ -241,8 +255,8 @@ export const REVIEW = [
   { sev: 'med', area: 'Oak Grove', item: 'Weekly Spanish classes appear on the Oak Grove homepage ("included for all children enrolled") but not on its preschool, TK/K or about pages. Published on the new site as stated; confirm still offered.', status: 'verified' },
   { sev: 'med', area: 'Oak Grove', item: 'Toddler details published on the Oak Grove toddler page: ages 18–36 months, maximum class size 11, teacher ratio 1:6. Preschool: ages 2–5, three mixed-age classrooms, Montessori-trained lead teachers. Shown only on the Oak Grove-specific sections. Re-confirm before launch.', status: 'verified' },
   { sev: 'med', area: 'Oak Grove', item: '"Oak Knoll neighborhood" and "just off the 580 Freeway at the Keller Avenue exit" come from the Oak Grove location page.', status: 'verified' },
-  { sev: 'med', area: 'Programs', item: 'Rockridge program ages: the brief says approximately 12 months through age six; the current Rockridge site lists a Toddler/Nido program (about 12–24 months, with admissions saying up to 3 years) and Primary (2–5), and says Rockridge serves "from age one through early childhood (age 6)". The site says "approximately" and defers to admissions. Confirm exact programs offered at each Rockridge address.', status: 'confirm' },
-  { sev: 'med', area: 'Programs', item: 'Each program page avoids claiming every program is offered at every campus. Confirm which programs run at which campus so the campus pages can list them precisely.', status: 'confirm' },
+  { sev: 'med', area: 'Programs', item: 'Client direction: the Infant program is Rockridge only (approximately 12–24 months) and the Toddler program is Oak Grove only (approximately 18–36 months). The site now says so everywhere and no longer uses "12–36 months". The Infant page copy is general Montessori language with no class size, ratio, or schedule; supply those (and confirm which Rockridge address hosts the infant classroom) before launch. Previously the old Rockridge site called this program Toddler/Nido and admissions said "up to 3 years"; confirm the new naming.', status: 'confirm' },
+  { sev: 'med', area: 'Programs', item: 'Preschool/Primary (ages 2–5) and Transitional Kindergarten/Kindergarten are shown at both campuses. Confirm that each runs at every Rockridge address.', status: 'confirm' },
   { sev: 'med', area: 'Enrollment', item: 'Oak Grove\'s site advertises "Open Enrollment … year-round based on availability" and "Now Enrolling". Not used anywhere on the new site until availability is verified (ENROLLMENT in site.mjs).', status: 'confirm' },
   { sev: 'med', area: 'Events', item: 'The current Rockridge site announces an Open House on Saturday, November 14 at 9:30 AM at the Oak Grove location; Oak Grove\'s site lists October 3 and 10 (expired). None are on the new site. Add approved events to OPEN_HOUSES in site.mjs; they hide themselves after they end.', status: 'confirm' },
   { sev: 'med', area: 'Domain', item: 'Canonical URLs use https://www.rockridgemontessori.org (as in the brief). Confirm www vs apex before launch (SITE.url).', status: 'confirm' },

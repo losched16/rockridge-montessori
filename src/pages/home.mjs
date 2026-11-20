@@ -64,7 +64,7 @@ const programs = section(
 <div class="section__head">
 ${eyebrow('GROWING TOGETHER')}
 <h2>A Thoughtful Beginning for Every Stage</h2>
-<p class="lede">From a toddler’s first steps toward independence to the remarkable growth of the kindergarten years, our programs meet children where they are and help them discover what comes next.</p>
+<p class="lede">From a child’s first steps toward independence to the remarkable growth of the kindergarten years, our programs meet children where they are and help them discover what comes next.</p>
 </div>
 ${programCards()}
 <p class="fine">Ages are approximate and vary by campus and placement.</p>
