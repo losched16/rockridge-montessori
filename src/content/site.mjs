@@ -8,7 +8,7 @@
 // ── Which site is being built ───────────────────────────────────────────────
 // This repository builds TWO separate websites from one codebase:
 //   SITE_KEY=rockridge  → public/            (the Rockridge Montessori School site)
-//   SITE_KEY=oak-grove  → sites/oak-grove/   (the Oak Grove Montessori site)
+//   SITE_KEY=oak-grove  → sites/oak-grove/   (the Rockridge Montessori at Oak Grove site)
 // `npm run build` builds both. Each site presents its own campus in full and tells visitors there are
 // two campuses, linking to the other campus's site.
 export const SITE_KEY = process.env.SITE_KEY === 'oak-grove' ? 'oak-grove' : 'rockridge';
@@ -41,9 +41,10 @@ const SITE_SPECIFIC = {
   'oak-grove': {
     url: SITE_URLS['oak-grove'],
     name: 'Rockridge Montessori School, Oak Grove Campus',
-    shortName: 'Oak Grove Montessori',
-    brand: 'Oak Grove Montessori',
-    titleBrand: 'Oak Grove Montessori',
+    shortName: 'Rockridge Montessori at Oak Grove',
+    brand: 'Rockridge Montessori at Oak Grove',
+    titleBrand: 'Rockridge at Oak Grove',
+    descBrand: 'Rockridge at Oak Grove',
     outDir: 'sites/oak-grove/public',
   },
 };

@@ -169,7 +169,7 @@ export const oakGrove = {
   main: [
     heroFull({
       eyebrow: 'OAK GROVE CAMPUS',
-      h1: 'A Warm Welcome to Oak Grove Montessori',
+      h1: 'A Warm Welcome to Rockridge Montessori at Oak Grove',
       lede: '<p>Located in Oakland’s Oak Knoll neighborhood, Oak Grove offers a nurturing, year-round Montessori learning environment where children are encouraged to explore, grow, and discover their potential.</p>',
       ctas: [{ href: tourHref('oak-grove'), label: 'Schedule an Oak Grove Tour', variant: 'light' }, { href: `tel:${O.tel}`, label: `Call ${O.phone}`, variant: 'outline-light' }],
       photo: 'room',

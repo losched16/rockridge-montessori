@@ -481,3 +481,11 @@ a:hover > .link-arrow svg, .link-arrow:hover svg { transform: translateX(4px); }
 .campusbar a:hover { text-decoration-thickness: 2px; }
 .footer__two { grid-column: 1 / -1; margin: 0 0 4px; opacity: .9; }
 @media (max-width: 640px) { .campusbar { font-size: .8rem; } .campusbar__here { display: block; } }
+
+/* Per-site identity: Oak Grove gets its own accent so the two sites don't read as the same header. */
+.brand__tag { display: flex; flex-direction: column; gap: 3px; padding-left: 14px; border-left: 1px solid var(--sand-deep); }
+.brand__tag b { font: 400 1.05rem/1.1 var(--serif); color: var(--ink); white-space: nowrap; }
+.brand__tag i { font: 600 .68rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--navy); font-style: normal; white-space: nowrap; }
+@media (max-width: 1180px) { .brand__tag { display: none; } }
+body[data-site="oak-grove"] { --navy: #1F4D3A; --navy-hover: #2C6B50; --tint: #EDF3EF; }
+body[data-site="oak-grove"] .site-header { border-top: 4px solid var(--navy); }

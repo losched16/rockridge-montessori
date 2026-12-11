@@ -37,8 +37,8 @@ export const section = (inner, { tone = 'ivory', cls = '', id = '', label } = {}
 // ── Layout ──────────────────────────────────────────────────────────────────
 // Page titles are written with a '| Rockridge Montessori School' suffix; each site swaps in its own brand.
 const brandTitle = (title) => title.replace(/\|\s*Rockridge Montessori( School)?\s*$/, `| ${SITE.titleBrand}`);
-// Descriptions on the Oak Grove site say "Oak Grove Montessori" where shared copy says "Rockridge Montessori".
-const brandText = (s) => (SITE.brand === 'Rockridge Montessori' ? s : s.replace(/Rockridge Montessori( School)?/g, SITE.brand));
+// Descriptions on the Oak Grove site say "Rockridge Montessori at Oak Grove" where shared copy says "Rockridge Montessori".
+const brandText = (s) => (SITE.brand === 'Rockridge Montessori' ? s : s.replace(/Rockridge Montessori( School)?( at Oak Grove)?/g, SITE.descBrand));
 
 export function layout({ title: rawTitle, description: rawDescription, path, main, ogImage = '/assets/img/og.jpg', schema = [], campus = null, assetV = '1' }) {
   const title = brandTitle(rawTitle);
@@ -73,7 +73,7 @@ export function layout({ title: rawTitle, description: rawDescription, path, mai
 <link rel="stylesheet" href="/assets/css/styles.css?v=${assetV}">
 ${ld}
 </head>
-<body${campus ? ` data-campus="${campus}"` : ''}>
+<body data-site="${SITE_KEY}"${campus ? ` data-campus="${campus}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
 ${campusBar()}
 ${header(path)}
@@ -128,7 +128,7 @@ export function header(path) {
 
   return `<header class="site-header" data-header>
 <div class="wrap header-row">
-<a class="brand" href="/">${logo(ME.logo, { height: 72, cls: 'brand__logo', alt: `${ME.logoAlt}. Home`, priority: true })}</a>
+<a class="brand" href="/">${logo(ME.logo, { height: 72, cls: 'brand__logo', alt: `${ME.logoAlt}. Home`, priority: true })}<span class="brand__tag" aria-hidden="true"><b>${SITE_KEY === 'oak-grove' ? 'Rockridge Montessori' : 'Rockridge Montessori School'}</b><i>${SITE_KEY === 'oak-grove' ? 'at Oak Grove · Oak Knoll' : 'North Oakland · Since 1986'}</i></span></a>
 <nav class="nav" aria-label="Primary"><ul>
 ${items}
 </ul></nav>
@@ -164,7 +164,7 @@ ${own ? '' : `<p><a href="${siteUrlFor(c.key, '/')}" rel="noopener">Visit the ${
 <div class="footer__grid">
 <div class="footer__brand">
 <a class="footer__logo" href="/">${logo(ME.logo, { height: 128, alt: `${ME.logoAlt}. Home` })}</a>
-<p>${SITE_KEY === 'oak-grove' ? `Oak Grove Montessori opened in ${ME.since} as part of the family-owned Rockridge Montessori School, serving Oakland families since ${SITE.established}.` : `A family-owned Montessori school serving Oakland families since ${SITE.established}.`}</p>
+<p>${SITE_KEY === 'oak-grove' ? `Rockridge Montessori at Oak Grove opened in ${ME.since} as part of the family-owned Rockridge Montessori School, serving Oakland families since ${SITE.established}.` : `A family-owned Montessori school serving Oakland families since ${SITE.established}.`}</p>
 ${btn('/schedule-a-tour/', 'Schedule a Tour', 'light')}
 </div>
 ${col('Programs', programLinks)}

@@ -31,7 +31,7 @@ const programsFaq = faq(
 export const programsOverview = {
   path: '/programs/',
   crumb: 'Programs',
-  title: bySite({ rockridge: 'Infant to Kindergarten Programs | Rockridge Montessori', 'oak-grove': 'Toddler to Kindergarten Programs | Oak Grove Montessori' }),
+  title: bySite({ rockridge: 'Infant to Kindergarten Programs | Rockridge Montessori', 'oak-grove': 'Toddler to Kindergarten Programs | Rockridge Montessori at Oak Grove' }),
   description: bySite({ rockridge: 'Explore Montessori infant, preschool, and kindergarten programs at our Rockridge campus in Oakland, for children from about 12 months through kindergarten.', 'oak-grove': 'Explore Montessori toddler, preschool, and kindergarten programs at our Oak Grove campus in Oakland, for children from about 18 months through kindergarten.' }),
   main: [
     heroSplit({

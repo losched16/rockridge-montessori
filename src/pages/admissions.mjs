@@ -206,7 +206,7 @@ export const tour = {
   path: '/schedule-a-tour/',
   crumb: 'Schedule a Tour',
   title: 'Schedule a Tour | Rockridge Montessori School',
-  description: `Visit our ${ME.short} Montessori classrooms, meet our team, and see how children learn. Schedule your tour of the ${ME.short} campus.`,
+  description: `Visit our ${ME.short} classrooms, meet our team, and see how children learn. Schedule your tour of the ${ME.short} campus.`,
   main: [
     heroSplit({
       eyebrow: 'SCHEDULE A TOUR',

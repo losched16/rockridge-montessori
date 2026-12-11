@@ -4,8 +4,8 @@ import { tourHref, SITE, bySite } from '../content/site.mjs';
 const about = {
   path: '/about/',
   crumb: 'About',
-  title: bySite({ rockridge: 'About Rockridge Montessori | Family-Owned Since 1986', 'oak-grove': 'About Oak Grove Montessori | A Rockridge Montessori Campus' }),
-  description: bySite({ rockridge: 'Since 1986, Rockridge Montessori has welcomed Oakland families into a learning community built around curiosity, independence, and the wonder of childhood.', 'oak-grove': 'Opened in 2020 as part of the family-owned Rockridge Montessori School, Oak Grove welcomes Oakland families into a year-round Montessori community.' }),
+  title: bySite({ rockridge: 'About Rockridge Montessori | Family-Owned Since 1986', 'oak-grove': 'About Rockridge Montessori at Oak Grove | Oakland, CA' }),
+  description: bySite({ rockridge: 'Since 1986, Rockridge Montessori has welcomed Oakland families into a learning community built around curiosity, independence, and the wonder of childhood.', 'oak-grove': 'Opened in 2020 as part of the family-owned Rockridge school family, Oak Grove welcomes Oakland families into a year-round Montessori community.' }),
   main: [
     heroCentered({
       eyebrow: bySite({ rockridge: 'ABOUT ROCKRIDGE', 'oak-grove': 'ABOUT OAK GROVE' }),
@@ -24,7 +24,7 @@ const about = {
           'Today, our mission remains centered on the child.'
         ),
         'oak-grove': P(
-          'Oak Grove Montessori is part of the family-owned Rockridge Montessori School, which has been rooted in the Montessori philosophy and serving Oakland families since 1986.',
+          'Rockridge Montessori at Oak Grove is part of the family-owned Rockridge Montessori School, which has been rooted in the Montessori philosophy and serving Oakland families since 1986.',
           'In 2020, the school family opened Oak Grove in Oakland’s Oak Knoll neighborhood, bringing the same child-centered approach to a year-round campus with its own teachers, classrooms, and admissions team.',
           'Our original Rockridge campus in North Oakland has its own website.',
           'Today, our mission remains centered on the child.'
