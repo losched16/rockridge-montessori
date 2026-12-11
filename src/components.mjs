@@ -1,7 +1,7 @@
 // Reusable components. Each returns an HTML string. Pages compose these;
 // header/footer/CTAs/forms are defined once so a nav change is a one-line edit.
 
-import { SITE, CAMPUSES, CAMPUS_LIST, NAV, FORMS, PROGRAMS, tourHref, mapsEmbed, mapsLink, upcomingEvents } from './content/site.mjs';
+import { SITE, SITE_KEY, ME, OTHER, isOwn, campusHref, siteUrlFor, CAMPUSES, CAMPUS_LIST, NAV, FORMS, PROGRAMS, PROGRAM_LIST, tourHref, mapsEmbed, mapsLink, upcomingEvents } from './content/site.mjs';
 import { img, logo, esc } from './photos.mjs';
 
 export { esc };
@@ -35,7 +35,14 @@ export const section = (inner, { tone = 'ivory', cls = '', id = '', label } = {}
   `<section class="section section--${tone}${cls ? ' ' + cls : ''}"${id ? ` id="${id}"` : ''}${label ? ` aria-labelledby="${label}"` : ''}>${inner}</section>`;
 
 // ── Layout ──────────────────────────────────────────────────────────────────
-export function layout({ title, description, path, main, ogImage = '/assets/img/og.jpg', schema = [], campus = null, assetV = '1' }) {
+// Page titles are written with a '| Rockridge Montessori School' suffix; each site swaps in its own brand.
+const brandTitle = (title) => title.replace(/\|\s*Rockridge Montessori( School)?\s*$/, `| ${SITE.titleBrand}`);
+// Descriptions on the Oak Grove site say "Oak Grove Montessori" where shared copy says "Rockridge Montessori".
+const brandText = (s) => (SITE.brand === 'Rockridge Montessori' ? s : s.replace(/Rockridge Montessori( School)?/g, SITE.brand));
+
+export function layout({ title: rawTitle, description: rawDescription, path, main, ogImage = '/assets/img/og.jpg', schema = [], campus = null, assetV = '1' }) {
+  const title = brandTitle(rawTitle);
+  const description = brandText(rawDescription);
   const url = SITE.url + path;
   const robots = SITE.preview ? '\n<meta name="robots" content="noindex, nofollow">' : '';
   const ld = schema.map((s) => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n');
@@ -68,12 +75,13 @@ ${ld}
 </head>
 <body${campus ? ` data-campus="${campus}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
+${campusBar()}
 ${header(path)}
 <main id="main">
 ${main}
 </main>
 ${footer()}
-${mobileBar(campus)}
+${mobileBar(campus ?? SITE_KEY)}
 <script src="/assets/js/site.js?v=${assetV}" defer></script>
 </body>
 </html>
@@ -86,6 +94,11 @@ const navIsCurrent = (item, path) => {
   return (item.children ?? []).some((c) => c.href !== '/' && path.startsWith(c.href));
 };
 
+// Slim strip above the header: every page tells visitors there are two campuses and links to the other one.
+export function campusBar() {
+  return `<div class="campusbar"><div class="wrap"><p><span class="campusbar__here">You’re on the <strong>${ME.short} campus</strong> website.</span> Rockridge Montessori School has two Oakland campuses. <a href="${siteUrlFor(OTHER.key, '/')}" rel="noopener">Visit the ${OTHER.short} campus website${I.arrow}</a></p></div></div>`;
+}
+
 export function header(path) {
   const items = NAV.map((item, i) => {
     const cur = navIsCurrent(item, path);
@@ -94,7 +107,7 @@ export function header(path) {
       return `<li class="nav__item"><a class="nav__link${cur ? ' is-current' : ''}" href="${item.href}"${ariaCur}>${item.label}</a></li>`;
     }
     const subs = item.children
-      .map((c) => `<li><a href="${c.href}"${c.href === path ? ' aria-current="page"' : ''}>${c.label}</a></li>`)
+      .map((c) => `<li><a href="${c.href}"${c.href === path ? ' aria-current="page"' : ''}${c.external ? ' rel="noopener"' : ''}>${c.label}${c.external ? ' <span aria-hidden="true">↗</span>' : ''}</a></li>`)
       .join('');
     return `<li class="nav__item has-sub">
 <a class="nav__link${cur ? ' is-current' : ''}" href="${item.href}"${ariaCur}>${item.label}</a><button class="nav__toggle" type="button" aria-expanded="false" aria-controls="sub-${i}"><span class="sr-only">${item.label} submenu</span>${I.chevron}</button>
@@ -105,17 +118,17 @@ export function header(path) {
     if (!item.children) return `<li><a href="${item.href}">${item.label}</a></li>`;
     const hasOverview = item.children.some((c) => c.href === item.href);
     const first = hasOverview ? '' : `<li><a href="${item.href}">All ${item.label.replace(/^Our /, '').toLowerCase()}</a></li>`;
-    const subs = item.children.map((c) => `<li><a href="${c.href}">${c.label}</a></li>`).join('');
+    const subs = item.children.map((c) => `<li><a href="${c.href}"${c.external ? ' rel="noopener"' : ''}>${c.label}${c.external ? ' ↗' : ''}</a></li>`).join('');
     return `<li><details${navIsCurrent(item, path) ? ' open' : ''}><summary>${item.label}${I.chevron}</summary><ul>${first}${subs}</ul></details></li>`;
   }).join('\n');
 
-  const phones = CAMPUS_LIST.map(
+  const phones = [ME].map(
     (c) => `<a href="tel:${c.tel}">${I.phone}<span><span class="sr-only">Call </span>${c.short}<br><strong>${c.phone}</strong></span></a>`
   ).join('');
 
   return `<header class="site-header" data-header>
 <div class="wrap header-row">
-<a class="brand" href="/">${logo('rockridge-logo', { height: 72, cls: 'brand__logo', alt: `${SITE.name}, Oakland, California. Home`, priority: true })}</a>
+<a class="brand" href="/">${logo(ME.logo, { height: 72, cls: 'brand__logo', alt: `${ME.logoAlt}. Home`, priority: true })}</a>
 <nav class="nav" aria-label="Primary"><ul>
 ${items}
 </ul></nav>
@@ -138,26 +151,30 @@ ${mobile}
 export function footer() {
   const col = (title, links) =>
     `<nav class="footer__col" aria-label="${esc(title)}"><h2 class="footer__h">${title}</h2><ul>${links.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></nav>`;
-  const campus = (c) => `<div class="footer__campus">
-<h3>${c.name}</h3>
+  const campus = (c, own) => `<div class="footer__campus">
+<h3>${own ? `${c.name} (this website)` : `<a href="${siteUrlFor(c.key, '/')}" rel="noopener">${c.name}</a>`}</h3>
 <p>${c.addresses.join('<br>')}<br>${c.cityLine}</p>
 ${c.hours ? `<p>${c.hours}</p>` : ''}
 <p><a href="tel:${c.tel}">${c.phone}</a><br><a href="mailto:${c.email}">${c.email}</a></p>
+${own ? '' : `<p><a href="${siteUrlFor(c.key, '/')}" rel="noopener">Visit the ${c.short} campus website &rarr;</a></p>`}
 </div>`;
+  const programLinks = [['/programs/', 'Programs overview'], ...PROGRAM_LIST.map((k) => [PROGRAMS[k].path, PROGRAMS[k].name.replace('&', '&amp;')])];
   return `<footer class="footer">
 <div class="wrap">
 <div class="footer__grid">
 <div class="footer__brand">
-<a class="footer__logo" href="/">${logo('rockridge-logo', { height: 128, alt: `${SITE.name}, Oakland, California. Home` })}</a>
-<p>A family-owned Montessori school serving Oakland families since ${SITE.established}.</p>
+<a class="footer__logo" href="/">${logo(ME.logo, { height: 128, alt: `${ME.logoAlt}. Home` })}</a>
+<p>${SITE_KEY === 'oak-grove' ? `Oak Grove Montessori opened in ${ME.since} as part of the family-owned Rockridge Montessori School, serving Oakland families since ${SITE.established}.` : `A family-owned Montessori school serving Oakland families since ${SITE.established}.`}</p>
 ${btn('/schedule-a-tour/', 'Schedule a Tour', 'light')}
 </div>
-${col('Programs', [['/programs/', 'Programs overview'], ['/programs/infant/', 'Infant (Rockridge)'], ['/programs/toddler/', 'Toddler (Oak Grove)'], ['/programs/preschool/', 'Preschool / Primary'], ['/programs/kindergarten/', 'TK &amp; Kindergarten']])}
-${col('Learn more', [['/about/', 'About'], ['/montessori-method/', 'Montessori Method'], ['/curriculum/', 'Curriculum'], ['/campuses/', 'Our Campuses']])}
+${col('Programs', programLinks)}
+${col('Learn more', [['/about/', 'About'], ['/montessori-method/', 'Montessori Method'], ['/curriculum/', 'Curriculum'], ['/campuses/', 'Our Two Campuses']])}
 ${col('Admissions', [['/admissions/', 'Admissions overview'], ['/admissions/how-to-apply/', 'How to apply'], ['/tuition/', 'Tuition'], ['/schedule-a-tour/', 'Schedule a tour'], ['/contact/', 'Contact']])}
 </div>
 <div class="footer__campuses">
-${CAMPUS_LIST.map(campus).join('\n')}
+<p class="footer__two">Rockridge Montessori School has two Oakland campuses, each with its own website.</p>
+${campus(ME, true)}
+${campus(OTHER, false)}
 </div>
 <p class="footer__legal">&copy; ${new Date().getFullYear()} ${esc(SITE.name)}. Oakland, California.</p>
 </div>
@@ -243,8 +260,8 @@ export function features(items, { numbered = true, cols = 2 } = {}) {
     .join('')}</ol>`;
 }
 
-export function programCards(keys = ['infant', 'toddler', 'preschool', 'kindergarten']) {
-  return `<div class="pcards pcards--${keys.length}">${keys
+export function programCards(keys = PROGRAM_LIST) {
+  return `<div class="pcards">${keys
     .map((k) => {
       const p = PROGRAMS[k];
       return `<a class="pcard" href="${p.path}">
@@ -263,13 +280,13 @@ export function campusPanels({ withTour = true } = {}) {
   return `<div class="cpanels">${CAMPUS_LIST.map((c) => {
     const i = info[c.key];
     return `<article class="cpanel">
-<a class="cpanel__img" href="${c.path}" tabindex="-1" aria-hidden="true"><figure class="ph r-32">${img(i.photo, { sizes: '(min-width: 900px) 50vw, 100vw', pos: i.pos })}</figure><span class="cpanel__badge">${logo(c.logo, { height: 84 })}</span></a>
+<a class="cpanel__img" href="${campusHref(c)}" tabindex="-1" aria-hidden="true"${isOwn(c) ? '' : ' rel="noopener"'}><figure class="ph r-32">${img(i.photo, { sizes: '(min-width: 900px) 50vw, 100vw', pos: i.pos })}</figure><span class="cpanel__badge">${logo(c.logo, { height: 84 })}</span></a>
 <div class="cpanel__body">
-<p class="eyebrow">${c.area}${c.key === 'rockridge' ? '' : ' neighborhood'}</p>
-<h3><a href="${c.path}">${c.name}</a></h3>
+<p class="eyebrow">${c.area}${c.key === 'rockridge' ? '' : ' neighborhood'}${isOwn(c) ? ' · this website' : ''}</p>
+<h3><a href="${campusHref(c)}"${isOwn(c) ? '' : ' rel="noopener"'}>${c.name}</a></h3>
 <p>${i.blurb}</p>
 <dl class="meta"><div><dt>Location</dt><dd>${c.addresses.join('<br>')}<br>${c.cityLine}</dd></div><div><dt>Programs</dt><dd>${i.ages}</dd></div></dl>
-<div class="actions">${btn(c.path, `Explore ${c.short}`, 'ghost')}${withTour ? btn(tourHref(c.key), c.key === 'rockridge' ? 'Tour Rockridge' : 'Tour Oak Grove', 'primary') : ''}</div>
+<div class="actions">${btn(campusHref(c), isOwn(c) ? `Explore ${c.short}` : `Visit the ${c.short} website`, 'ghost')}${withTour ? btn(tourHref(c.key), `Tour ${c.short}`, 'primary') : ''}</div>
 </div>
 </article>`;
   }).join('')}</div>`;
@@ -357,22 +374,16 @@ export const directionsLink = (q, label = 'Get directions') => `<a class="link-a
 export function contactForm({ purpose = 'contact', defaultCampus = '', idp = 'cf', submit = 'Send via email', intro, messageLabel = 'Message' } = {}) {
   const cfg = FORMS[purpose];
   const live = Boolean(cfg?.endpoint);
-  const campusOpts = [
-    ['', 'Select a campus'],
-    ['rockridge', 'Rockridge Campus'],
-    ['oak-grove', 'Oak Grove Campus'],
-    ['unsure', 'Not sure yet'],
-  ]
-    .map(([v, l]) => `<option value="${v}"${v === defaultCampus ? ' selected' : ''}>${l}</option>`)
-    .join('');
-  const mail = JSON.stringify({ rockridge: CAMPUSES.rockridge.email, 'oak-grove': CAMPUSES['oak-grove'].email, unsure: CAMPUSES.rockridge.email });
+  // Each site serves one campus: the campus field is fixed (hidden) so email routes to this campus.
+  const campusOpts = `<option value="${ME.key}" selected>${ME.name}</option>`;
+  const mail = JSON.stringify({ [ME.key]: ME.email });
   return `<form class="form" data-form="${purpose}" ${live ? `action="${esc(cfg.endpoint)}" method="post"` : `data-mailto='${mail}' novalidate`}>
 ${intro ? `<p class="form__intro">${intro}</p>` : ''}
 <div class="form__grid">
 <div class="field"><label for="${idp}-name">Parent name</label><input id="${idp}-name" name="name" type="text" autocomplete="name" required></div>
 <div class="field"><label for="${idp}-email">Email</label><input id="${idp}-email" name="email" type="email" autocomplete="email" required></div>
 <div class="field"><label for="${idp}-phone">Phone</label><input id="${idp}-phone" name="phone" type="tel" autocomplete="tel"></div>
-<div class="field"><label for="${idp}-campus">Campus of interest</label><select id="${idp}-campus" name="campus" required>${campusOpts}</select></div>
+<div class="field" hidden><label for="${idp}-campus">Campus</label><select id="${idp}-campus" name="campus" required>${campusOpts}</select></div>
 <div class="field field--full"><label for="${idp}-age">Child&rsquo;s age</label><input id="${idp}-age" name="age" type="text" placeholder="For example, 2 years 4 months"></div>
 <div class="field field--full"><label for="${idp}-msg">${messageLabel}</label><textarea id="${idp}-msg" name="message" rows="5"></textarea></div>
 </div>

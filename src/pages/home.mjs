@@ -1,15 +1,18 @@
 import { heroSplit, imageText, section, features, programCards, campusPanels, quote, tourCta, media, link, eyebrow, eventsStrip, textBlock } from '../components.mjs';
-import { tourHref } from '../content/site.mjs';
+import { tourHref, SITE, SITE_KEY, ME, OTHER, bySite, siteUrlFor } from '../content/site.mjs';
 
 const hero = heroSplit({
-  eyebrow: 'WELCOME TO ROCKRIDGE MONTESSORI',
+  eyebrow: bySite({ rockridge: 'WELCOME TO ROCKRIDGE MONTESSORI', 'oak-grove': 'WELCOME TO OAK GROVE MONTESSORI' }),
   h1: 'Where Curiosity Grows and a Love of Learning Begins',
-  lede: `<p>Every child has a natural desire to explore, discover, and understand the world around them. At Rockridge Montessori, we nurture that curiosity in thoughtfully prepared classrooms where children develop independence, confidence, creativity, and a lifelong love of learning.</p><p>Proudly serving Oakland families since 1986.</p>`,
+  lede: bySite({
+    rockridge: `<p>Every child has a natural desire to explore, discover, and understand the world around them. At Rockridge Montessori, we nurture that curiosity in thoughtfully prepared classrooms where children develop independence, confidence, creativity, and a lifelong love of learning.</p><p>Proudly serving Oakland families since 1986.</p>`,
+    'oak-grove': `<p>Every child has a natural desire to explore, discover, and understand the world around them. At Oak Grove Montessori, we nurture that curiosity in thoughtfully prepared classrooms where children develop independence, confidence, creativity, and a lifelong love of learning.</p><p>A year-round campus in Oakland’s Oak Knoll neighborhood, part of the Rockridge Montessori family.</p>`,
+  }),
   ctas: [
     { href: tourHref(), label: 'Schedule a Tour', variant: 'primary' },
     { href: '/programs/', label: 'Explore Our Programs', variant: 'ghost' },
   ],
-  trust: 'Family-Owned Since 1986 &nbsp;|&nbsp; Ages 12 Months&ndash;6 Years',
+  trust: bySite({ rockridge: 'Family-Owned Since 1986 &nbsp;|&nbsp; Ages 12 Months&ndash;6 Years', 'oak-grove': 'Year-Round &nbsp;|&nbsp; Ages 18 Months&ndash;Kindergarten' }),
   photo: 'apron-girl',
   ratio: '45',
   arch: true,
@@ -20,8 +23,11 @@ const welcome = imageText({
   eyebrow: 'A PLACE TO BELONG',
   h2: 'A Beautiful Beginning to a Lifetime of Learning',
   body: `<p>The early years are filled with extraordinary moments of discovery. A first friendship. A new skill mastered independently. The quiet satisfaction of completing a challenging task.</p>
-<p>At Rockridge Montessori, we believe these moments deserve an environment where children feel safe, respected, and inspired.</p>
-<p>Our family-owned school has been part of the Oakland community since 1986. Through our Rockridge and Oak Grove campuses, we offer nurturing Montessori learning environments designed to support each child’s unique journey.</p>
+<p>At ${SITE.brand}, we believe these moments deserve an environment where children feel safe, respected, and inspired.</p>
+${bySite({
+  rockridge: '<p>Our family-owned school has been part of the Oakland community since 1986. Our Rockridge campus in North Oakland offers nurturing Montessori learning environments for children from about 12 months through kindergarten, designed to support each child’s unique journey.</p>',
+  'oak-grove': '<p>Oak Grove opened in 2020 as part of the family-owned Rockridge Montessori School, which has served Oakland since 1986. Our Oak Knoll campus offers year-round Montessori learning for children from about 18 months through kindergarten, designed to support each child’s unique journey.</p>',
+})}
 <p>Our teachers guide with warmth and intention, encouraging children to follow their curiosity, develop meaningful relationships, and discover the joy of doing things for themselves.</p>`,
   photo: 'guidance',
   ratio: '45',
@@ -67,7 +73,7 @@ ${eyebrow('GROWING TOGETHER')}
 <p class="lede">From a child’s first steps toward independence to the remarkable growth of the kindergarten years, our programs meet children where they are and help them discover what comes next.</p>
 </div>
 ${programCards()}
-<p class="fine">Ages are approximate and vary by campus and placement.</p>
+<p class="fine">Ages are approximate and depend on placement. ${bySite({ rockridge: 'The Toddler program (about 18–36 months) is offered at our Oak Grove campus.', 'oak-grove': 'The Infant program (about 12–24 months) is offered at our Rockridge campus.' })}</p>
 </div>`,
   { tone: 'ivory' }
 );
@@ -75,13 +81,13 @@ ${programCards()}
 const campuses = section(
   `<div class="wrap">
 <div class="section__head">
-${eyebrow('ONE SCHOOL FAMILY')}
-<h2>Two Welcoming Campus Communities in Oakland</h2>
-<div class="prose" style="margin-top:1.2rem"><p>Rockridge Montessori brings families together through thoughtfully designed learning environments, experienced educators, and a shared commitment to the Montessori philosophy.</p>
-<p>Whether you are exploring our original Rockridge locations or our Oak Grove campus, you will find a community dedicated to helping children feel known, supported, and inspired.</p></div>
+${eyebrow('TWO CAMPUSES')}
+<h2>Two Welcoming Campuses in Oakland</h2>
+<div class="prose" style="margin-top:1.2rem"><p>Rockridge Montessori School has two Oakland campuses, each with its own website, programs, and admissions team. You are on the ${ME.short} campus website.</p>
+<p>Both campuses share a commitment to the Montessori philosophy and a community dedicated to helping children feel known, supported, and inspired.</p></div>
 </div>
 ${campusPanels()}
-<div class="actions center" style="justify-content:center;margin-top:3rem">${link('/campuses/', 'Explore Our Campuses')}</div>
+<div class="actions center" style="justify-content:center;margin-top:3rem">${link('/campuses/', 'Compare Our Two Campuses')}</div>
 </div>`,
   { tone: 'white' }
 );
@@ -94,7 +100,7 @@ const why = section(
 </div>
 <div class="textblock__body">
 ${features([
-    { title: 'A Warm, Family-Owned Community', text: 'Rockridge has been family-owned since 1986, and families are valued as partners in each child’s journey.' },
+    { title: 'A Warm, Family-Owned Community', text: 'Rockridge Montessori School has been family-owned since 1986, and families are valued as partners in each child’s journey.' },
     { title: 'Individualized Montessori Learning', text: 'Teachers observe each child and introduce new work when they are ready, so every child learns at their own pace.' },
     { title: 'Thoughtfully Prepared Classrooms', text: 'Beautiful, accessible materials invite curiosity and concentration from the moment a child walks in.' },
     { title: 'Social & Emotional Growth', text: 'Children practice respect, cooperation, communication, and empathy as members of their classroom community.' },
@@ -108,8 +114,8 @@ ${features([
 
 export default {
   path: '/',
-  title: 'Rockridge Montessori School | Montessori Preschool in Oakland, CA',
-  description: 'Discover Rockridge Montessori School in Oakland, California. Family-owned since 1986, nurturing independence, creativity, and joyful learning.',
+  title: bySite({ rockridge: 'Rockridge Montessori School | Montessori Preschool in Oakland, CA', 'oak-grove': 'Oak Grove Montessori | Year-Round Montessori in Oakland, CA' }),
+  description: bySite({ rockridge: 'Discover Rockridge Montessori School in Oakland, California. Family-owned since 1986, with an infant program and preschool through kindergarten.', 'oak-grove': 'Oak Grove Montessori is a year-round Montessori campus in Oakland’s Oak Knoll neighborhood for ages 18 months through kindergarten.' }),
   main: [
     eventsStrip(),
     hero,
@@ -121,7 +127,7 @@ export default {
     quote({ text: '“Help me to do it myself.”', attribution: 'Montessori educational principle' }),
     tourCta({
       h2: 'Come See the Wonder for Yourself',
-      text: 'The best way to understand Rockridge Montessori is to experience it. Visit our classrooms, meet our team, and discover an environment where children are encouraged to grow into their most capable, confident selves.',
+      text: `The best way to understand ${SITE.brand} is to experience it. Visit our classrooms, meet our team, and discover an environment where children are encouraged to grow into their most capable, confident selves.`,
       photo: 'calm-table',
       pos: '65% 45%',
     }),

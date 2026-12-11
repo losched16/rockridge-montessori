@@ -1,5 +1,5 @@
 import { heroSplit, imageText, textBlock, quote, tourCta, P } from '../components.mjs';
-import { tourHref } from '../content/site.mjs';
+import { tourHref, SITE } from '../content/site.mjs';
 
 // The seven curriculum-area pages. Copy and photos come from the school's previous website
 // (rockridgemontessori.org); photos named `old-*` are those originals (see src/content/photos.json).
@@ -337,7 +337,7 @@ export const geography = areaPage({
   sections: [
     {
       eyebrow: 'A GLOBAL PERSPECTIVE',
-      h2: 'Geography at Rockridge Montessori School',
+      h2: `Geography at ${SITE.name.replace(', Oak Grove Campus', '')}`,
       body: P(
         'We are all members of the human family. Our goal is to develop a global perspective, and the study of world cultures forms a cornerstone of our curriculum.',
         'With this goal in mind, we teach world cultures from age three and up. Our youngest students work with specially designed maps and begin to learn the names of the world’s continents and countries.',

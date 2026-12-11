@@ -1,80 +1,80 @@
 import { heroCentered, heroFull, imageText, textBlock, section, gallery, tiles, compareTable, contactCard, map, directionsLink, tourCta, eyebrow, btn, link, P } from '../components.mjs';
-import { CAMPUSES, CAMPUS_LIST, OAK_GROVE_FACTS as OG, TUITION_GUIDE, tourHref, mapsLink } from '../content/site.mjs';
+import { CAMPUSES, CAMPUS_LIST, OAK_GROVE_FACTS as OG, TUITION_GUIDE, SITE_KEY, ME, OTHER, isOwn, campusHref, siteUrlFor, tourHref, mapsLink } from '../content/site.mjs';
 
 const R = CAMPUSES.rockridge;
 const O = CAMPUSES['oak-grove'];
 const addrList = (c) => `<ul class="addr-list">${c.addresses.map((a) => `<li><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 18s5.5-5 5.5-9.2A5.5 5.5 0 0 0 4.5 8.8C4.5 13 10 18 10 18Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="10" cy="8.7" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span>${a}, ${c.cityLine}<br>${directionsLink(`${a}, ${c.cityLine}`)}</span></li>`).join('')}</ul>`;
 
 // ── /campuses/ ──────────────────────────────────────────────────────────────
+// Both sites show this page: it explains that Rockridge Montessori School has two campuses, each with its
+// own website, and compares them. The sister campus's links go to its own site.
+const sister = (label) => `<a href="${siteUrlFor(OTHER.key, '/')}" rel="noopener">${label}</a>`;
+const campusBlock = (c) => {
+  const own = isOwn(c);
+  const isR = c.key === 'rockridge';
+  return imageText({
+    eyebrow: `${isR ? 'NORTH OAKLAND' : 'OAK KNOLL NEIGHBORHOOD'}${own ? ' · THIS WEBSITE' : ''}`,
+    h2: c.name,
+    body: isR
+      ? P('Our original Rockridge locations have been part of the Oakland community since 1986.', 'Located in North Oakland, these thoughtfully prepared environments serve children from approximately 12 months through kindergarten, beginning with our Infant program (about 12–24 months).') +
+        `<h3>Locations</h3><p>5610 Broadway<br>5616 Broadway<br>5633 Manila Avenue<br>Oakland, CA 94618</p>`
+      : P('Opened in 2020, Oak Grove offers a warm, year-round Montessori experience in Oakland’s Oak Knoll neighborhood.', 'The campus serves children from approximately 18 months through kindergarten, beginning with our Toddler program (about 18–36 months).') +
+        `<h3>Address</h3><p>8115 Fontaine Avenue<br>Oakland, CA 94605</p>`,
+    photo: isR ? 'room-shelves' : 'room',
+    ratio: '54',
+    reverse: !isR,
+    tone: isR ? 'ivory' : 'cream',
+    ctas: own
+      ? [{ href: c.path, label: `Explore ${c.short}`, variant: 'primary' }, { href: tourHref(c.key), label: `Tour ${c.short}`, variant: 'ghost' }]
+      : [{ href: campusHref(c), label: `Visit the ${c.short} campus website`, variant: 'primary' }, { href: tourHref(c.key), label: `Tour ${c.short}`, variant: 'ghost' }],
+  });
+};
+
 export const campuses = {
   path: '/campuses/',
   crumb: 'Campuses',
-  title: 'Our Oakland Campuses | Rockridge Montessori School',
-  description: 'Rockridge Montessori is one school family with two Oakland campus communities: our original Rockridge locations and the Oak Grove campus.',
+  title: 'Our Two Oakland Campuses | Rockridge Montessori School',
+  description: 'Rockridge Montessori School has two Oakland campuses, Rockridge and Oak Grove, each with its own website, programs, ages served, and admissions team.',
   main: [
     heroCentered({
-      eyebrow: 'OUR CAMPUSES',
-      h1: 'Welcoming Montessori Communities Across Oakland',
-      lede: '<p>Discover the learning environments that make up the Rockridge Montessori family. Each campus shares our commitment to nurturing independence, curiosity, confidence, and joyful learning.</p>',
+      eyebrow: 'OUR TWO CAMPUSES',
+      h1: 'Two Montessori Campuses in Oakland',
+      lede: `<p>Rockridge Montessori School has two Oakland campuses. Each has its own website, programs, and admissions team, and each shares our commitment to nurturing independence, curiosity, confidence, and joyful learning. You are on the ${ME.short} campus website.</p>`,
     }),
-    imageText({
-      eyebrow: 'NORTH OAKLAND',
-      h2: 'Rockridge Campus',
-      body:
-        P('Our original Rockridge locations have been part of the Oakland community since 1986.', 'Located in North Oakland, these thoughtfully prepared environments provide children with opportunities for exploration, meaningful work, and social connection.') +
-        `<h3>Locations</h3><p>5610 Broadway<br>5616 Broadway<br>5633 Manila Avenue<br>Oakland, CA 94618</p>`,
-      photo: 'room-shelves',
-      ratio: '54',
-      tone: 'ivory',
-      ctas: [
-        { href: R.path, label: 'Explore Rockridge Campus', variant: 'primary' },
-        { href: tourHref('rockridge'), label: 'Tour Rockridge', variant: 'ghost' },
-      ],
-    }),
-    imageText({
-      eyebrow: 'OAK KNOLL NEIGHBORHOOD',
-      h2: 'Oak Grove Campus',
-      body:
-        P('Opened in 2020, Oak Grove offers a warm, year-round Montessori preschool experience in Oakland’s Oak Knoll neighborhood.', 'The campus provides toddler (approximately 18–36 months), preschool, and transitional kindergarten/kindergarten learning opportunities. Oak Grove does not offer an infant program; that is at Rockridge.') +
-        `<h3>Address</h3><p>8115 Fontaine Avenue<br>Oakland, CA 94605</p>`,
-      photo: 'room',
-      ratio: '54',
-      reverse: true,
-      tone: 'cream',
-      ctas: [
-        { href: O.path, label: 'Explore Oak Grove Campus', variant: 'primary' },
-        { href: tourHref('oak-grove'), label: 'Tour Oak Grove', variant: 'ghost' },
-      ],
-    }),
+    campusBlock(R),
+    campusBlock(O),
     section(
       `<div class="wrap"><div class="section__head">${eyebrow('FIND US')}<h2>Two Neighborhoods, One Shared Philosophy</h2></div>
 <div class="pair"><div>${map(R)}<p style="margin-top:14px">${directionsLink(R.mapQuery, 'Directions to Rockridge')}</p></div><div>${map(O)}<p style="margin-top:14px">${directionsLink(O.mapQuery, 'Directions to Oak Grove')}</p></div></div></div>`,
       { tone: 'white' }
     ),
     section(
-      `<div class="wrap"><div class="section__head">${eyebrow('AT A GLANCE')}<h2>Each Campus at a Glance</h2><p class="lede">Both campuses share the Montessori approach. Program availability and age placement vary, so please confirm with admissions.</p></div>${compareTable([
+      `<div class="wrap"><div class="section__head">${eyebrow('AT A GLANCE')}<h2>Each Campus at a Glance</h2><p class="lede">Programs and ages differ by campus. Please confirm placement with the campus admissions team.</p></div>${compareTable([
         ['Neighborhood', 'North Oakland', 'Oak Knoll'],
         ['Serving families since', '1986', '2020'],
+        ['Ages served', 'Approximately 12 months through kindergarten', 'Approximately 18 months through kindergarten'],
         ['Infant (approx. 12–24 months)', 'Offered', 'Not offered'],
         ['Toddler (approx. 18–36 months)', 'Not offered', 'Offered'],
         ['Preschool & kindergarten', 'Offered. Confirm placement with admissions.', 'Offered'],
         ['Hours', 'Please contact admissions', O.hours],
         ['Admissions', `<a href="tel:${R.tel}">${R.phone}</a>`, `<a href="tel:${O.tel}">${O.phone}</a>`],
+        ['Website', SITE_KEY === 'rockridge' ? 'You are here' : sister('rockridgemontessori.org'), SITE_KEY === 'oak-grove' ? 'You are here' : sister('oakgrove.rockridgemontessori.org')],
       ])}</div>`,
       { tone: 'ivory' }
     ),
     textBlock({
       eyebrow: 'FINDING THE RIGHT FIT',
       h2: 'Finding the Right Campus',
-      body: P('Our admissions team can help you understand program availability, age requirements, scheduling options, and the learning environment that may best suit your family.'),
-      ctas: [{ href: '/contact/', label: 'Contact Admissions', variant: 'primary' }],
+      body: P('Our admissions teams can help you understand program availability, age requirements, scheduling options, and the learning environment that may best suit your family.'),
+      ctas: [{ href: '/contact/', label: `Contact ${ME.short} Admissions`, variant: 'primary' }, { href: siteUrlFor(OTHER.key, '/contact/'), label: `Contact ${OTHER.short} Admissions`, variant: 'ghost' }],
       tone: 'cream',
     }),
     tourCta({
       h2: 'Visit the Campus That Feels Right',
-      text: 'Choose your campus and come see the classrooms, meet the team, and ask your questions.',
+      text: `Come see the classrooms at ${ME.short}, meet the team, and ask your questions. Touring ${OTHER.short}? It has its own website.`,
       photo: 'craft-table',
       pos: '50% 45%',
+      secondary: { href: siteUrlFor(OTHER.key, '/'), label: `Visit ${OTHER.short} Website` },
     }),
   ].join('\n'),
 };
@@ -187,7 +187,7 @@ export const oakGrove = {
       ratio: '54',
       tone: 'ivory',
     }),
-    section(`<div class="wrap"><div class="section__head">${eyebrow('OUR PROGRAMS')}<h2>Programs at Oak Grove</h2></div>${ogPrograms}</div>`, { tone: 'cream' }),
+    section(`<div class="wrap"><div class="section__head">${eyebrow('OUR PROGRAMS')}<h2>Programs at Oak Grove</h2><p class="lede">Oak Grove serves children from approximately 18 months through kindergarten. The Infant program (about 12–24 months) is offered at our <a href="${siteUrlFor('rockridge', '/programs/infant/')}" rel="noopener">Rockridge campus</a>.</p></div>${ogPrograms}</div>`, { tone: 'cream' }),
     imageText({
       eyebrow: 'LEARNING AT OAK GROVE',
       h2: 'A Nurturing Learning Environment',

@@ -1,23 +1,28 @@
 import { heroCentered, heroSplit, imageText, textBlock, section, timeline, faq, callout, contactCard, contactForm, scheduleCards, tourCta, eyebrow, btn, link, P } from '../components.mjs';
 import { logo } from '../photos.mjs';
-import { CAMPUSES, CAMPUS_LIST, OAK_GROVE_FACTS as OG, TUITION_GUIDE, tourHref } from '../content/site.mjs';
+import { CAMPUSES, SITE, SITE_KEY, ME, OTHER, bySite, siteUrlFor, OAK_GROVE_FACTS as OG, TUITION_GUIDE, tourHref } from '../content/site.mjs';
 
 const R = CAMPUSES.rockridge;
 const O = CAMPUSES['oak-grove'];
 
-const campusTourButtons = `<div class="actions" style="justify-content:center">${btn(tourHref('rockridge'), 'Tour Rockridge', 'primary')}${btn(tourHref('oak-grove'), 'Tour Oak Grove', 'primary')}</div>`;
+const OG_SITE = SITE_KEY === 'oak-grove';
+const otherSiteLink = (label = `Visit the ${OTHER.short} campus website`) => `<a href="${siteUrlFor(OTHER.key, '/')}" rel="noopener">${label}</a>`;
+const campusTourButtons = `<div class="actions" style="justify-content:center">${btn(tourHref(ME.key), `Tour ${ME.short}`, 'primary')}</div>`;
+// First-visit wording differs by campus: infants (Rockridge) vs. toddlers (Oak Grove).
+const youngest = OG_SITE ? 'Toddler' : 'Infant';
+const twoCampusNote = `<p>Rockridge Montessori School has two Oakland campuses, each with its own website and admissions team. You are on the ${ME.short} campus website. If you are looking for ${OTHER.short} (${OG_SITE ? 'our North Oakland campus, with an infant program for ages 12–24 months' : 'our Oak Knoll campus, with a toddler program for ages 18–36 months'}), ${otherSiteLink('visit the ' + OTHER.short + ' website')}.</p>`;
 
 // ── /admissions/ ────────────────────────────────────────────────────────────
 export const admissions = {
   path: '/admissions/',
   crumb: 'Admissions',
   title: 'Admissions | Rockridge Montessori School',
-  description: 'Begin your family’s Montessori journey: explore our programs, schedule a tour, and learn how admissions works at Rockridge Montessori School in Oakland.',
+  description: bySite({ rockridge: 'Begin your family’s Montessori journey: explore our programs, schedule a tour, and learn how admissions works at our Rockridge campus in Oakland.', 'oak-grove': 'Begin your family’s Montessori journey: explore our programs, schedule a tour, and learn how admissions works at our Oak Grove campus in Oakland.' }),
   main: [
     heroCentered({
       eyebrow: 'ADMISSIONS',
       h1: 'Your Family’s Montessori Journey Begins Here',
-      lede: '<p>Choosing a school is an important decision. Our admissions process is designed to help you get to know Rockridge Montessori, explore our learning environments, and determine the right fit for your child.</p>',
+      lede: `<p>Choosing a school is an important decision. Our admissions process is designed to help you get to know ${SITE.brand}, explore our learning environments, and determine the right fit for your child.</p>`,
       ctas: [{ href: tourHref(), label: 'Schedule a Tour', variant: 'primary' }, { href: '/admissions/how-to-apply/', label: 'How to Apply', variant: 'ghost' }],
     }),
     textBlock({
@@ -31,7 +36,7 @@ export const admissions = {
     }),
     timeline(
       [
-        { title: 'Explore Our Programs', text: 'Learn about our infant (Rockridge), toddler (Oak Grove), preschool, and kindergarten learning environments and discover which campus may be right for your family.' },
+        { title: 'Explore Our Programs', text: `Learn about our ${SITE_KEY === 'rockridge' ? 'infant' : 'toddler'}, preschool, and kindergarten learning environments at the ${ME.short} campus.` },
         { title: 'Schedule a Tour', text: 'Visit our classrooms, meet members of our team, and experience Montessori learning firsthand.' },
         { title: 'Complete the Application', text: 'After learning more about the school, families can proceed with the appropriate registration or application process.' },
         { title: 'Student Visit, When Applicable', text: 'Depending on the program and campus, children may be invited to participate in a classroom visit as part of the admissions process.' },
@@ -42,20 +47,20 @@ export const admissions = {
     textBlock({
       eyebrow: 'WE ARE HERE TO HELP',
       h2: 'Questions Are Always Welcome',
-      body: P('Our goal is to help families understand Montessori education and determine whether Rockridge Montessori is the right environment for their child.'),
+      body: P(`Our goal is to help families understand Montessori education and determine whether ${SITE.brand} is the right environment for their child.`) + twoCampusNote,
       ctas: [{ href: '/admissions/how-to-apply/', label: 'See How to Apply', variant: 'ghost' }],
       tone: 'ivory',
     }),
     faq(
       [
-        { q: 'Do I need to tour before I apply?', a: P(`The first step is to schedule a tour so you can see our classrooms and learn about our programs. <a href="${tourHref()}">Schedule a tour</a> at the campus you are considering.`) },
+        { q: 'Do I need to tour before I apply?', a: P(`The first step is to schedule a tour so you can see our classrooms and learn about our programs. <a href="${tourHref()}">Schedule a tour</a> at ${ME.short}.`) },
         { q: 'Will my child visit the classroom?', a: P('Depending on the program and campus, children may be invited to participate in a classroom visit as part of the admissions process. Your admissions contact will explain what to expect.') },
         { q: 'How will I know if there is space for my child?', a: P('Availability depends on the campus, the program, and your child’s age. Our admissions team can share current availability when you get in touch.') },
-        { q: 'Which campus should I contact?', a: P(`Reach out to the campus you are interested in: Rockridge at <a href="tel:${R.tel}">${R.phone}</a> or Oak Grove at <a href="tel:${O.tel}">${O.phone}</a>. If you are not sure which campus fits your family, contact admissions and we will help you find the right fit.`) },
+        { q: 'Which campus should I contact?', a: P(`For ${ME.short}, call <a href="tel:${ME.tel}">${ME.phone}</a>. For the ${OTHER.short} campus, ${otherSiteLink('visit its website')} for its admissions contacts. If you are not sure which campus fits your family, contact us and we will help you find the right fit.`) },
       ],
       { h2: 'Admissions Questions', tone: 'cream' }
     ),
-    section(`<div class="wrap center"><div class="section__head section__head--center">${eyebrow('VISIT US')}<h2>We Look Forward to Meeting Your Family</h2><p class="lede">Choose the campus you would like to visit.</p></div>${campusTourButtons}</div>`, { tone: 'ivory' }),
+    section(`<div class="wrap center"><div class="section__head section__head--center">${eyebrow('VISIT US')}<h2>We Look Forward to Meeting Your Family</h2><p class="lede">Tour the ${ME.short} campus, or ${otherSiteLink('visit the ' + OTHER.short + ' campus website')} to tour our other campus.</p></div>${campusTourButtons}</div>`, { tone: 'ivory' }),
   ].join('\n'),
 };
 
@@ -64,7 +69,7 @@ export const howToApply = {
   path: '/admissions/how-to-apply/',
   crumb: 'How to Apply',
   title: 'How to Apply | Rockridge Montessori School',
-  description: 'A simple, supportive path to enrollment at Rockridge Montessori: begin with a visit, submit your application, and our admissions team guides each step.',
+  description: `A simple, supportive path to enrollment at ${SITE.brand}: begin with a visit, submit your application, and our admissions team guides each step.`,
   main: [
     heroCentered({
       eyebrow: 'HOW TO APPLY',
@@ -76,7 +81,7 @@ export const howToApply = {
       [
         { title: 'Begin With a Visit', text: 'The first step is to schedule a tour and become familiar with the school’s educational philosophy, classrooms, and programs.' },
         { title: 'Submit Your Application', text: 'Families who wish to move forward will receive the appropriate application or registration materials.' },
-        { title: 'Student Visit', text: 'For certain programs, a classroom visit may be part of the process. Infant and toddler applicants may participate in a brief visit with a classroom teacher. Early childhood applicants may be invited to spend part of a school day in the classroom. Specific procedures depend on the campus and program.' },
+        { title: 'Student Visit', text: `For certain programs, a classroom visit may be part of the process. ${youngest} applicants may participate in a brief visit with a classroom teacher. Early childhood applicants may be invited to spend part of a school day in the classroom. Specific procedures depend on the campus and program.` },
         { title: 'Admissions Review', text: 'After the application process is complete, the school reviews the information and determines whether an appropriate placement is available.' },
         { title: 'Enrollment Confirmation', text: 'Families receiving an offer of enrollment will be guided through the required enrollment paperwork and deposit process.' },
       ],
@@ -85,14 +90,14 @@ export const howToApply = {
     faq(
       [
         { q: 'What is the first step?', a: P(`Begin with a visit. <a href="${tourHref()}">Schedule a tour</a> to see the classrooms and meet our team.`) },
-        { q: 'What happens at a student visit?', a: P('For certain programs, a classroom visit may be part of the process. Infant and toddler applicants may participate in a brief visit with a classroom teacher, and early childhood applicants may be invited to spend part of a school day in the classroom. Specific procedures depend on the campus and program.') },
+        { q: 'What happens at a student visit?', a: P(`For certain programs, a classroom visit may be part of the process. ${youngest} applicants may participate in a brief visit with a classroom teacher, and early childhood applicants may be invited to spend part of a school day in the classroom. Specific procedures depend on the campus and program.`) },
         { q: 'What happens after we apply?', a: P('The school reviews the information and determines whether an appropriate placement is available. Families receiving an offer of enrollment are guided through the enrollment paperwork and deposit process.') },
-        { q: 'Who can I ask for help?', a: P('Our admissions teams are happy to help at either campus. Contact details are just below.') },
+        { q: 'Who can I ask for help?', a: P(`Our ${ME.short} admissions team is happy to help. Contact details are just below.`) },
       ],
       { h2: 'Helpful Answers', tone: 'cream' }
     ),
     section(
-      `<div class="wrap"><div class="section__head">${eyebrow('NEED HELP?')}<h2>Talk With Our Admissions Teams</h2></div><div class="pair">${contactCard(R, { withLogo: true })}${contactCard(O, { withLogo: true })}</div></div>`,
+      `<div class="wrap"><div class="section__head">${eyebrow('NEED HELP?')}<h2>Talk With Our Admissions Team</h2></div>${contactCard(ME, { withLogo: true })}<div class="prose" style="margin-top:1.6rem">${twoCampusNote}</div></div>`,
       { tone: 'ivory' }
     ),
     tourCta({
@@ -111,9 +116,10 @@ const guideBtn = (c) => `<a class="btn btn--primary" href="#request-guide" data-
 
 const tuitionFaq = faq(
   [
-    { q: 'How do I get the tuition guide?', a: P(`Use the request form above and choose your campus. You can also call Rockridge at <a href="tel:${R.tel}">${R.phone}</a> or Oak Grove at <a href="tel:${O.tel}">${O.phone}</a>.`) },
-    { q: 'What schedules does Oak Grove offer?', a: P(`Oak Grove offers extended-day (${OG.schedules[0].hours}) and full-day (${OG.schedules[1].hours}) schedules, four or five days per week, for children approximately 18 months through kindergarten.`) },
-    { q: 'Is financial assistance available?', a: P(`${OG.financialAssistance} For Rockridge, please ask our admissions team about current options.`) },
+    { q: 'How do I get the tuition guide?', a: P(`Use the request form above, or call ${ME.short} at <a href="tel:${ME.tel}">${ME.phone}</a>.`) },
+    ...(OG_SITE ? [{ q: 'What schedules does Oak Grove offer?', a: P(`Oak Grove offers extended-day (${OG.schedules[0].hours}) and full-day (${OG.schedules[1].hours}) schedules, four or five days per week, for children approximately 18 months through kindergarten.`) }] : []),
+    { q: 'Is financial assistance available?', a: P(OG_SITE ? OG.financialAssistance : 'Please ask our admissions team about current financial assistance options.') },
+    { q: `Is tuition different at the ${OTHER.short} campus?`, a: P(`Each campus has its own tuition guide. For ${OTHER.short}, ${otherSiteLink('visit its website')} and request that campus’s guide.`) },
   ],
   { h2: 'Tuition Questions', tone: 'cream' }
 );
@@ -122,7 +128,7 @@ export const tuition = {
   path: '/tuition/',
   crumb: 'Tuition',
   title: 'Tuition | Rockridge Montessori School',
-  description: 'Request the tuition guide for Rockridge or Oak Grove, see Oak Grove’s schedule options, and learn about financial assistance.',
+  description: bySite({ rockridge: 'Request the tuition guide for our Rockridge campus and learn about financial assistance and how to talk with our admissions team.', 'oak-grove': 'Request the tuition guide for our Oak Grove campus, see our schedule options, and learn about financial assistance.' }),
   main: [
     heroCentered({
       eyebrow: 'TUITION',
@@ -134,27 +140,26 @@ export const tuition = {
       eyebrow: 'UNDERSTANDING TUITION',
       h2: 'Supported by Tuition',
       body: P(
-        'Rockridge Montessori is an independent educational institution supported by tuition.',
+        `${SITE.brand} is an independent educational institution supported by tuition.`,
         'Tuition helps provide thoughtfully prepared learning environments, educational materials, and dedicated teachers who guide children’s development.'
       ),
       tone: 'ivory',
     }),
     section(
-      `<div class="wrap"><div class="section__head">${eyebrow('BY CAMPUS')}<h2>Tuition Guides for Each Campus</h2><p class="lede">Each campus shares its own current tuition guide with families. Choose your campus below or use the request form.</p></div><div class="pair">
-<article class="callout tour-panel" id="rockridge-tuition">${eyebrow('ROCKRIDGE CAMPUS')}<h3>Rockridge Campus</h3><div class="prose">${P('Please contact the Rockridge admissions team for the current tuition schedule and program options.')}</div><p style="margin-top:1rem"><a href="tel:${R.tel}">${R.phone}</a><br><a href="mailto:${R.email}">${R.email}</a></p><div class="actions">${guideBtn(R)}</div></article>
-<article class="callout tour-panel" id="oak-grove-tuition">${eyebrow('OAK GROVE CAMPUS')}<h3>Oak Grove Campus</h3><div class="prose">${P('Oak Grove is a year-round program for children approximately 18 months through kindergarten, with two schedule options.')}</div>${scheduleCards(OG.schedules)}<p style="margin-top:1rem"><a href="tel:${O.tel}">${O.phone}</a><br><a href="mailto:${O.email}">${O.email}</a></p><div class="actions">${guideBtn(O)}</div></article>
-</div></div>`,
+      `<div class="wrap"><div class="section__head">${eyebrow(`${ME.short.toUpperCase()} CAMPUS`)}<h2>The ${ME.short} Tuition Guide</h2><p class="lede">Each campus shares its own current tuition guide with families.</p></div>
+<article class="callout tour-panel" id="${ME.key}-tuition">${eyebrow(`${ME.name.toUpperCase()}`)}<h3>${ME.name}</h3><div class="prose">${P(OG_SITE ? 'Oak Grove is a year-round program for children approximately 18 months through kindergarten, with two schedule options.' : 'Please contact the Rockridge admissions team for the current tuition schedule and program options.')}</div>${OG_SITE ? scheduleCards(OG.schedules) : ''}<p style="margin-top:1rem"><a href="tel:${ME.tel}">${ME.phone}</a><br><a href="mailto:${ME.email}">${ME.email}</a></p><div class="actions">${guideBtn(ME)}</div></article>
+<div class="prose" style="margin-top:1.6rem">${twoCampusNote}</div></div>`,
       { tone: 'cream' }
     ),
     section(
-      `<div class="wrap textblock"><div class="textblock__head">${eyebrow('REQUEST THE TUITION GUIDE')}<h2>Request the Tuition Guide</h2><div class="prose" style="margin-top:1rem">${P('Tell us a little about your family and choose your campus. Our admissions team will share the tuition guide for that campus.')}</div></div><div class="textblock__body">${contactForm({ purpose: 'tuition', idp: 'tg', submit: TUITION_GUIDE.label, messageLabel: 'Anything we should know? (optional)' })}</div></div>`,
+      `<div class="wrap textblock"><div class="textblock__head">${eyebrow('REQUEST THE TUITION GUIDE')}<h2>Request the Tuition Guide</h2><div class="prose" style="margin-top:1rem">${P(`Tell us a little about your family. Our ${ME.short} admissions team will share the tuition guide.`)}</div></div><div class="textblock__body">${contactForm({ purpose: 'tuition', idp: 'tg', submit: TUITION_GUIDE.label, messageLabel: 'Anything we should know? (optional)' })}</div></div>`,
       { tone: 'ivory', id: 'request-guide' }
     ),
     textBlock({
       eyebrow: 'FINANCIAL ASSISTANCE',
       h2: 'Financial Assistance',
-      body: P(`${OG.financialAssistance}`, 'Contact the school to discuss current eligibility and availability.'),
-      ctas: [{ href: `tel:${O.tel}`, label: `Call Oak Grove: ${O.phone}`, variant: 'ghost' }],
+      body: P(OG_SITE ? OG.financialAssistance : 'Please ask our admissions team about current financial assistance options.', 'Contact the school to discuss current eligibility and availability.'),
+      ctas: [{ href: `tel:${ME.tel}`, label: `Call ${ME.short}: ${ME.phone}`, variant: 'ghost' }],
       tone: 'white',
     }),
     textBlock({
@@ -201,13 +206,13 @@ export const tour = {
   path: '/schedule-a-tour/',
   crumb: 'Schedule a Tour',
   title: 'Schedule a Tour | Rockridge Montessori School',
-  description: 'Visit our Montessori classrooms, meet our team, and see how children learn. Choose Rockridge or Oak Grove and schedule your tour.',
+  description: `Visit our ${ME.short} Montessori classrooms, meet our team, and see how children learn. Schedule your tour of the ${ME.short} campus.`,
   main: [
     heroSplit({
       eyebrow: 'SCHEDULE A TOUR',
-      h1: 'Come Experience Rockridge Montessori',
+      h1: `Come Experience ${SITE.brand}`,
       lede: '<p>There is no better way to understand our school than to experience it firsthand.</p><p>Visit our learning environments, meet our team, and discover how Montessori education supports children’s independence, curiosity, and confidence.</p>',
-      ctas: [{ href: '#book-rockridge', label: 'Rockridge Campus', variant: 'primary' }, { href: '#book-oak-grove', label: 'Oak Grove Campus', variant: 'ghost' }],
+      ctas: [{ href: `#book-${ME.key}`, label: `Tour ${ME.short}`, variant: 'primary' }, { href: siteUrlFor(OTHER.key, '/schedule-a-tour/'), label: `Tour ${OTHER.short} (its own website)`, variant: 'ghost' }],
       photo: 'guidance',
       ratio: '45',
       pos: '50% 60%',
@@ -217,18 +222,18 @@ export const tour = {
       { tone: 'ivory' }
     ),
     section(
-      `<div class="wrap"><div class="section__head">${eyebrow('BOOK YOUR VISIT')}<h2>Choose Your Campus</h2><p class="lede">Each campus schedules its own tours. Choose the campus you would like to visit.</p></div><div class="pair">${bookingBlock(R)}${bookingBlock(O)}</div></div>`,
+      `<div class="wrap"><div class="section__head">${eyebrow('BOOK YOUR VISIT')}<h2>Tour the ${ME.short} Campus</h2><p class="lede">Each campus schedules its own tours on its own website.</p></div>${bookingBlock(ME)}<div class="prose" style="margin-top:1.6rem">${twoCampusNote}</div></div>`,
       { tone: 'cream' }
     ),
     section(
-      `<div class="wrap textblock"><div class="textblock__head">${eyebrow('QUESTIONS BEFORE YOUR VISIT?')}<h2>Prefer to Request a Tour?</h2><div class="prose" style="margin-top:1rem">${P('Send us a few details and choose your campus. We will be happy to help.')}</div></div><div class="textblock__body" id="request">${contactForm({ purpose: 'tour', idp: 'tf', submit: 'Request a Tour by Email' })}</div></div>`,
+      `<div class="wrap textblock"><div class="textblock__head">${eyebrow('QUESTIONS BEFORE YOUR VISIT?')}<h2>Prefer to Request a Tour?</h2><div class="prose" style="margin-top:1rem">${P('Send us a few details and we will be happy to help.')}</div></div><div class="textblock__body" id="request">${contactForm({ purpose: 'tour', idp: 'tf', submit: 'Request a Tour by Email' })}</div></div>`,
       { tone: 'ivory', id: 'request-form' }
     ),
     faq(
       [
         { q: 'How long does a tour take?', a: P('Tour length can vary by campus and by how many questions you have. Our admissions team will let you know what to expect when you schedule.') },
         { q: 'Should I bring my child?', a: P('Please ask the admissions team when you schedule. Depending on the program and campus, children may be invited for a classroom visit later in the admissions process.') },
-        { q: 'What if I am not sure which campus to visit?', a: P('Contact admissions and we will help you find the right fit based on your child’s age and your family’s needs.') },
+        { q: 'What if I am not sure which campus to visit?', a: P(`Contact admissions and we will help you find the right fit based on your child’s age and your family’s needs. Rockridge serves ages ${'approximately 12 months through kindergarten'}; Oak Grove serves ages ${'approximately 18 months through kindergarten'}. ${otherSiteLink('Visit the ' + OTHER.short + ' website')} to book a tour there.`) },
       ],
       { h2: 'Before You Visit', tone: 'cream' }
     ),

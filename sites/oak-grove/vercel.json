@@ -1,0 +1,154 @@
+{
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/about-our-school/",
+      "destination": "/campuses/oak-grove/",
+      "permanent": true
+    },
+    {
+      "source": "/about-our-school",
+      "destination": "/campuses/oak-grove/",
+      "permanent": true
+    },
+    {
+      "source": "/toddler/",
+      "destination": "/programs/toddler/",
+      "permanent": true
+    },
+    {
+      "source": "/toddler",
+      "destination": "/programs/toddler/",
+      "permanent": true
+    },
+    {
+      "source": "/preschool/",
+      "destination": "/programs/preschool/",
+      "permanent": true
+    },
+    {
+      "source": "/preschool",
+      "destination": "/programs/preschool/",
+      "permanent": true
+    },
+    {
+      "source": "/transitional-kindergarten-kindergarten/",
+      "destination": "/programs/kindergarten/",
+      "permanent": true
+    },
+    {
+      "source": "/transitional-kindergarten-kindergarten",
+      "destination": "/programs/kindergarten/",
+      "permanent": true
+    },
+    {
+      "source": "/practical-life/",
+      "destination": "/curriculum/practical-life/",
+      "permanent": true
+    },
+    {
+      "source": "/practical-life",
+      "destination": "/curriculum/practical-life/",
+      "permanent": true
+    },
+    {
+      "source": "/language-arts-and-reading/",
+      "destination": "/curriculum/language-arts/",
+      "permanent": true
+    },
+    {
+      "source": "/language-arts-and-reading",
+      "destination": "/curriculum/language-arts/",
+      "permanent": true
+    },
+    {
+      "source": "/enrollment/",
+      "destination": "/admissions/",
+      "permanent": true
+    },
+    {
+      "source": "/enrollment",
+      "destination": "/admissions/",
+      "permanent": true
+    },
+    {
+      "source": "/location/",
+      "destination": "/campuses/oak-grove/",
+      "permanent": true
+    },
+    {
+      "source": "/location",
+      "destination": "/campuses/oak-grove/",
+      "permanent": true
+    },
+    {
+      "source": "/oak-grove/:path*/",
+      "destination": "/campuses/oak-grove/",
+      "permanent": false
+    },
+    {
+      "source": "/oak-grove/:path*",
+      "destination": "/campuses/oak-grove/",
+      "permanent": false
+    },
+    {
+      "source": "/manila-ave/:path*/",
+      "destination": "https://www.rockridgemontessori.org/campuses/rockridge/",
+      "permanent": false
+    },
+    {
+      "source": "/manila-ave/:path*",
+      "destination": "https://www.rockridgemontessori.org/campuses/rockridge/",
+      "permanent": false
+    },
+    {
+      "source": "/tuition-and-aid/:path*/",
+      "destination": "/tuition/",
+      "permanent": false
+    },
+    {
+      "source": "/tuition-and-aid/:path*",
+      "destination": "/tuition/",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(css|js)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}

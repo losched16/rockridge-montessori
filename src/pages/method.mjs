@@ -1,4 +1,5 @@
 import { heroFull, imageText, textBlock, processStrip, gallery, tourCta, P } from '../components.mjs';
+import { SITE } from '../content/site.mjs';
 
 export default {
   path: '/montessori-method/',
@@ -99,7 +100,7 @@ export default {
     ),
     tourCta({
       h2: 'See Montessori Learning in Action',
-      text: 'Visit Rockridge Montessori and experience how a carefully prepared environment encourages children to become active participants in their own education.',
+      text: `Visit ${SITE.brand} and experience how a carefully prepared environment encourages children to become active participants in their own education.`,
       photo: 'calm-table',
       pos: '65% 45%',
     }),

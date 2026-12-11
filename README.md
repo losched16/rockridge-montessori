@@ -1,6 +1,7 @@
 # Rockridge Montessori School website
 
-A fast, accessible static website for Rockridge Montessori School (Rockridge campus and Oak Grove campus, Oakland, CA).
+Static websites for Rockridge Montessori School's two Oakland campuses. **Rockridge** and **Oak Grove** are two
+separate sites built from one codebase; each links to the other and says there are two campuses.
 No framework and no runtime dependencies. HTML is **generated** from `src/` into `public/` by a small Node script, and
 `public/` is committed, so Vercel serves it as-is (no build step on the host).
 
@@ -21,6 +22,18 @@ scripts/                  build-images.py (photos), build-logos.py (logos + favi
 docs/                     CLIENT-REVIEW.md (generated checklist), PHOTO-CREDITS.md
 vercel.json               GENERATED (output folder, clean URLs, redirects, headers)
 ```
+
+## Two sites
+
+`SITE_KEY` selects the site (`rockridge` default, `oak-grove`). `npm run build` builds both.
+
+| Site | Output | Vercel |
+|---|---|---|
+| Rockridge | `public/` + root `vercel.json` | existing project, Root Directory = repo root |
+| Oak Grove | `sites/oak-grove/public/` + `sites/oak-grove/vercel.json` | new project, Root Directory = `sites/oak-grove` |
+
+Ages: Infant (about 12–24 months) is Rockridge only; Toddler (about 18–36 months) is Oak Grove only. Origins used for
+cross-site links are `SITE_URLS` in `src/content/site.mjs`. `npm run serve:oak-grove` previews the Oak Grove site.
 
 ## Everyday commands
 

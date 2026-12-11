@@ -7,11 +7,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, CAMPUS_LIST, OAK_GROVE_REDIRECTS, MAIN_REDIRECTS } from './content/site.mjs';
+import { SITE, SITE_KEY, ME, OTHER, CAMPUS_LIST } from './content/site.mjs';
 import { pages } from './pages/index.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PUB = path.join(ROOT, 'public');
+const PUB = path.join(ROOT, SITE.outDir);
+const VERCEL = path.join(SITE_KEY === 'rockridge' ? ROOT : path.join(ROOT, 'sites', SITE_KEY), 'vercel.json');
 const errors = [];
 const warns = [];
 const err = (page, msg) => errors.push(`${page}: ${msg}`);
@@ -127,7 +128,7 @@ const robots = fs.readFileSync(path.join(PUB, 'robots.txt'), 'utf8');
 if (SITE.preview && !/Disallow: \/\s*$/m.test(robots)) err('robots.txt', 'preview mode but not blocking crawlers');
 if (!SITE.preview && !/Sitemap:/.test(robots)) err('robots.txt', 'launch mode but no Sitemap line');
 try {
-  const v = JSON.parse(fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8'));
+  const v = JSON.parse(fs.readFileSync(VERCEL, 'utf8'));
   const routes = new Set(pages.map((p) => p.path));
   for (const r of v.redirects) {
     const dest = r.destination.replace(SITE.url, '').split('#')[0];
@@ -141,7 +142,18 @@ try {
 } catch (e) { err('vercel.json', e.message); }
 if (!exists('404.html')) err('public', 'missing 404.html');
 
-console.log(`Checked ${pages.length} pages.`);
+// ── two-campus rules: each site must show only its own campus's programs and acknowledge the other campus ──
+for (const p of pages) {
+  const h = html.get(p.path);
+  if (!h.includes('class="campusbar"')) err(p.path, 'missing two-campus bar');
+  const otherHome = new RegExp(`href="${(OTHER.key === 'rockridge' ? 'https://www.rockridgemontessori.org' : 'https://oakgrove.rockridgemontessori.org').replace(/[.]/g, '\\.')}/`);
+  if (!otherHome.test(h)) err(p.path, `no link to the ${OTHER.short} campus website`);
+  // Programs not offered here must not appear as a program of this campus
+  const forbidden = SITE_KEY === 'rockridge' ? /href="\/programs\/toddler\/"/ : /href="\/programs\/infant\/"/;
+  if (forbidden.test(h)) err(p.path, `links to a program this campus does not offer`);
+  if (/12[–-]36 months|12 to 36 months/.test(visibleText(h))) err(p.path, 'uses the retired "12–36 months" wording');
+}
+console.log(`[${SITE_KEY}] Checked ${pages.length} pages.`);
 if (warns.length) console.log(`\n${warns.length} warning(s):\n  - ${warns.join('\n  - ')}`);
 if (errors.length) { console.error(`\n${errors.length} error(s):\n  - ${errors.join('\n  - ')}`); process.exit(1); }
-console.log('All checks passed.');
+console.log(`[${SITE_KEY}] All checks passed.`);

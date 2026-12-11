@@ -5,18 +5,49 @@
 // booking links. Pages read from this file; run `npm run build` after editing.
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const SITE = {
+// ── Which site is being built ───────────────────────────────────────────────
+// This repository builds TWO separate websites from one codebase:
+//   SITE_KEY=rockridge  → public/            (the Rockridge Montessori School site)
+//   SITE_KEY=oak-grove  → sites/oak-grove/   (the Oak Grove Montessori site)
+// `npm run build` builds both. Each site presents its own campus in full and tells visitors there are
+// two campuses, linking to the other campus's site.
+export const SITE_KEY = process.env.SITE_KEY === 'oak-grove' ? 'oak-grove' : 'rockridge';
+export const bySite = (o) => o[SITE_KEY];
+
+// Each site's own origin. CONFIRM before launch (see CLIENT-REVIEW): Oak Grove currently lives on a
+// subdomain of rockridgemontessori.org; its staff email is on oakgrovelearning.com.
+export const SITE_URLS = {
+  rockridge: 'https://www.rockridgemontessori.org',
+  'oak-grove': 'https://oakgrove.rockridgemontessori.org',
+};
+
+const SITE_BASE = {
   // PREVIEW SWITCH. While true: robots.txt disallows all, every page gets
   // <meta name="robots" content="noindex">, and vercel.json sends X-Robots-Tag.
   // Set to false (and rebuild) at launch.
   preview: true,
-
-  url: 'https://www.rockridgemontessori.org', // canonical origin; confirm www vs apex at launch
-  name: 'Rockridge Montessori School',
-  shortName: 'Rockridge Montessori',
-  established: 1986,
+  established: 1986, // the school family (Oak Grove opened 2020)
   mission: 'To inspire joyful lifelong learning and nurture curiosity, creativity, and imagination.',
 };
+const SITE_SPECIFIC = {
+  rockridge: {
+    url: SITE_URLS.rockridge,
+    name: 'Rockridge Montessori School',
+    shortName: 'Rockridge Montessori',
+    brand: 'Rockridge Montessori',
+    titleBrand: 'Rockridge Montessori School',
+    outDir: 'public',
+  },
+  'oak-grove': {
+    url: SITE_URLS['oak-grove'],
+    name: 'Rockridge Montessori School, Oak Grove Campus',
+    shortName: 'Oak Grove Montessori',
+    brand: 'Oak Grove Montessori',
+    titleBrand: 'Oak Grove Montessori',
+    outDir: 'sites/oak-grove/public',
+  },
+};
+export const SITE = { ...SITE_BASE, ...SITE_SPECIFIC[SITE_KEY] };
 
 // ── Campuses ────────────────────────────────────────────────────────────────
 // Rockridge is ONE campus group with three addresses. Oak Grove is the sister campus.
@@ -67,13 +98,23 @@ export const CAMPUSES = {
   },
 };
 export const CAMPUS_LIST = [CAMPUSES.rockridge, CAMPUSES['oak-grove']];
+// This site's own campus, and the sister campus (which lives on the other site).
+export const ME = CAMPUSES[SITE_KEY];
+export const OTHER = CAMPUSES[SITE_KEY === 'rockridge' ? 'oak-grove' : 'rockridge'];
+export const isOwn = (c) => c.key === SITE_KEY;
+// Absolute URL for a path on a campus's own site.
+export const siteUrlFor = (campusKey, p = '/') => SITE_URLS[campusKey] + p;
+// Link to a campus's page: internal for this site's campus, external for the sister campus.
+export const campusHref = (c) => (isOwn(c) ? c.path : siteUrlFor(c.key, c.path));
 
 export const mapsEmbed = (c) => `https://maps.google.com/maps?q=${encodeURIComponent(c.mapQuery)}&z=15&output=embed`;
 export const mapsLink = (q) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
-export const tourHref = (campusKey) => (campusKey ? `/schedule-a-tour/#book-${campusKey}` : '/schedule-a-tour/');
+// Tours are booked on each campus's own site: the sister campus's tour link goes to that site.
+export const tourHref = (campusKey) =>
+  campusKey && campusKey !== SITE_KEY ? siteUrlFor(campusKey, '/schedule-a-tour/') : '/schedule-a-tour/';
 
 // ── Programs ────────────────────────────────────────────────────────────────
-export const PROGRAMS = {
+export const PROGRAMS_ALL = {
   infant: {
     path: '/programs/infant/',
     name: 'Infant Program',
@@ -119,6 +160,14 @@ export const PROGRAMS = {
     photo: 'writing-class',
   },
 };
+
+// Only the programs this campus offers (Infant: Rockridge only; Toddler: Oak Grove only).
+const PROGRAM_KEYS = {
+  rockridge: ['infant', 'preschool', 'kindergarten'],
+  'oak-grove': ['toddler', 'preschool', 'kindergarten'],
+};
+export const PROGRAM_LIST = PROGRAM_KEYS[SITE_KEY];
+export const PROGRAMS = Object.fromEntries(PROGRAM_LIST.map((k) => [k, PROGRAMS_ALL[k]]));
 
 // ── Oak Grove program facts (published on oakgrove.rockridgemontessori.org; checked 2026-11-13) ──
 // Keep these specific to Oak Grove. Re-confirm before launch.
@@ -171,14 +220,15 @@ export const FORMS = {
 };
 
 // ── Navigation ──────────────────────────────────────────────────────────────
+const PROGRAM_NAV = {
+  infant: { label: 'Infant (12–24 months)', href: '/programs/infant/' },
+  toddler: { label: 'Toddler (18–36 months)', href: '/programs/toddler/' },
+  preschool: { label: 'Preschool / Primary', href: '/programs/preschool/' },
+  kindergarten: { label: 'Transitional Kindergarten & Kindergarten', href: '/programs/kindergarten/' },
+};
 export const NAV = [
   { label: 'About', href: '/about/' },
-  { label: 'Our Programs', href: '/programs/', children: [
-    { label: 'Infant (Rockridge)', href: '/programs/infant/' },
-    { label: 'Toddler (Oak Grove)', href: '/programs/toddler/' },
-    { label: 'Preschool / Primary', href: '/programs/preschool/' },
-    { label: 'Transitional Kindergarten & Kindergarten', href: '/programs/kindergarten/' },
-  ] },
+  { label: 'Our Programs', href: '/programs/', children: PROGRAM_LIST.map((k) => PROGRAM_NAV[k]) },
   { label: 'Montessori Education', href: '/montessori-method/', children: [
     { label: 'Montessori Method', href: '/montessori-method/' },
   ] },
@@ -192,9 +242,11 @@ export const NAV = [
     { label: 'History', href: '/curriculum/history/' },
     { label: 'Science', href: '/curriculum/science/' },
   ] },
+  // Both sites say there are two campuses; the sister campus is an external link to its own site.
   { label: 'Our Campuses', href: '/campuses/', children: [
-    { label: 'Rockridge', href: '/campuses/rockridge/' },
-    { label: 'Oak Grove', href: '/campuses/oak-grove/' },
+    { label: 'Our Two Campuses', href: '/campuses/' },
+    { label: `${ME.short} (this site)`, href: ME.path },
+    { label: `${OTHER.short} Campus website`, href: siteUrlFor(OTHER.key, '/'), external: true },
   ] },
   { label: 'Admissions', href: '/admissions/', children: [
     { label: 'Admissions Overview', href: '/admissions/' },
@@ -205,22 +257,8 @@ export const NAV = [
   { label: 'Contact', href: '/contact/' },
 ];
 
-// ── Redirects (written into vercel.json by the build) ───────────────────────
-// Old Oak Grove subdomain paths → new pages. Never just the homepage.
-export const OAK_GROVE_HOST = 'oakgrove.rockridgemontessori.org';
-export const OAK_GROVE_REDIRECTS = [
-  ['/about-our-school', '/campuses/oak-grove/'],
-  ['/toddler', '/programs/toddler/'],
-  ['/preschool', '/programs/preschool/'],
-  ['/transitional-kindergarten-kindergarten', '/programs/kindergarten/'],
-  ['/practical-life', '/curriculum/practical-life/'],
-  ['/language-arts-and-reading', '/curriculum/language-arts/'],
-  ['/enrollment', '/admissions/'],
-  ['/tuition', '/tuition/'],
-  ['/location', '/campuses/oak-grove/'],
-  ['/schedule-a-tour', '/schedule-a-tour/#book-oak-grove'],
-];
-// Old www paths (WordPress) → new pages.
+// ── Redirects (written into each site's vercel.json by the build) ───────────
+// Rockridge site: old www (WordPress) paths → new pages.
 export const MAIN_REDIRECTS = [
   ['/how-to-apply', '/admissions/how-to-apply/'],
   ['/tuition-2', '/tuition/'],
@@ -233,18 +271,42 @@ export const MAIN_REDIRECTS = [
   ['/montessori-history-curriculum', '/curriculum/history/'],
   ['/science-2-2', '/curriculum/science/'],
 ];
-// Routes that only ever existed on the earlier preview build (non-permanent).
-export const PREVIEW_ERA_REDIRECTS = [
-  ['/manila-ave/:path*', '/campuses/rockridge/'],
-  ['/oak-grove/:path*', '/campuses/oak-grove/'],
-  ['/tuition-and-aid/:path*', '/tuition/'],
+// Oak Grove site: old oakgrove.rockridgemontessori.org paths → new pages (same host, now its own site).
+export const OAK_GROVE_REDIRECTS = [
+  ['/about-our-school', '/campuses/oak-grove/'],
+  ['/toddler', '/programs/toddler/'],
+  ['/preschool', '/programs/preschool/'],
+  ['/transitional-kindergarten-kindergarten', '/programs/kindergarten/'],
+  ['/practical-life', '/curriculum/practical-life/'],
+  ['/language-arts-and-reading', '/curriculum/language-arts/'],
+  ['/enrollment', '/admissions/'],
+  ['/location', '/campuses/oak-grove/'],
 ];
+// Routes that only ever existed on the earlier combined preview build (non-permanent).
+// The Rockridge site sends Oak Grove routes to the Oak Grove site, and vice versa.
+export const PREVIEW_ERA_REDIRECTS = {
+  rockridge: [
+    ['/manila-ave/:path*', '/campuses/rockridge/'],
+    ['/oak-grove/:path*', SITE_URLS['oak-grove'] + '/campuses/oak-grove/'],
+    ['/tuition-and-aid/:path*', '/tuition/'],
+  ],
+  'oak-grove': [
+    ['/oak-grove/:path*', '/campuses/oak-grove/'],
+    ['/manila-ave/:path*', SITE_URLS.rockridge + '/campuses/rockridge/'],
+    ['/tuition-and-aid/:path*', '/tuition/'],
+  ],
+};
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Client review checklist. Every item here appears in docs/CLIENT-REVIEW.md.
 // status: 'confirm' = needs the client; 'verified' = checked against a source site on 2026-11-13.
 // ─────────────────────────────────────────────────────────────────────────────
 export const REVIEW = [
+  { sev: 'high', area: 'Two sites', item: 'Rockridge and Oak Grove are now two separate sites built from one codebase (SITE_KEY). Each shows a "two campuses" bar, footer and /campuses/ page linking to the other site. Rockridge deploys from the repo root (existing Vercel project); Oak Grove builds into sites/oak-grove/public and needs its own Vercel project with Root Directory sites/oak-grove.', status: 'confirm' },
+  { sev: 'high', area: 'Ages', item: 'Published age rules: Infant is Rockridge only, about 12–24 months; Toddler is Oak Grove only, about 18–36 months. Rockridge is shown as serving 12 months through kindergarten; Oak Grove 18 months through kindergarten. Confirm exact cutoffs, and the Rockridge Transitional Kindergarten/Kindergarten offering (old site says Primary ages 2–5, early childhood 3–6).', status: 'confirm' },
+  { sev: 'high', area: 'Domains', item: 'Oak Grove is assumed to live at https://oakgrove.rockridgemontessori.org and Rockridge at https://www.rockridgemontessori.org (SITE_URLS in site.mjs). Cross-site links use these. Confirm both, plus the email domains (Oak Grove uses oakgrovelearning.com).', status: 'confirm' },
+  { sev: 'med', area: 'Rockridge details', item: 'Rockridge hours, schedules, class sizes, and which of the three addresses (5610 Broadway, 5616 Broadway, 5633 Manila) runs which program were not provided. None are shown. The infant page copy is generic and uses stock photos.', status: 'confirm' },
+  { sev: 'med', area: 'Oak Grove', item: 'Oak Grove\'s old homepage says "infants to kindergarteners" / "Infant / Toddler Program", which conflicts with Infant being Rockridge only. The new site says toddlers from about 18 months. Confirm the old wording was outdated.', status: 'confirm' },
   { sev: 'high', area: 'Enrollment', item: 'The current Rockridge site says Rockridge is full with a waiting list for ages 2–6 for 2026–27 and is building an infant/toddler cohort for children turning 16–18 months by January 2027. The new copy makes NO availability claims. Decide how to present waitlist/availability (and whether the Rockridge "Schedule a Tour" CTA should become "Join the Waitlist").', status: 'confirm' },
   { sev: 'high', area: 'Tuition', item: 'By client decision, NO tuition amounts appear anywhere on the site. Families request the tuition guide from the form on /tuition/ (it routes to the chosen campus). Confirm who sends the guide for each campus and the expected turnaround, and send the school\'s tuition-request form URL or GoHighLevel embed if one exists (FORMS.tuition in site.mjs).', status: 'confirm' },
   { sev: 'med', area: 'Tuition', item: 'Oak Grove\'s current website publishes its tuition rates. At launch, oakgrove.rockridgemontessori.org/tuition/ redirects to the new tuition page (no rates), so those public rates will disappear. Confirm that is intended. (The old rates also remain in this repository\'s git history from an earlier commit.)', status: 'confirm' },
@@ -256,7 +318,7 @@ export const REVIEW = [
   { sev: 'med', area: 'Oak Grove', item: 'Toddler details published on the Oak Grove toddler page: ages 18–36 months, maximum class size 11, teacher ratio 1:6. Preschool: ages 2–5, three mixed-age classrooms, Montessori-trained lead teachers. Shown only on the Oak Grove-specific sections. Re-confirm before launch.', status: 'verified' },
   { sev: 'med', area: 'Oak Grove', item: '"Oak Knoll neighborhood" and "just off the 580 Freeway at the Keller Avenue exit" come from the Oak Grove location page.', status: 'verified' },
   { sev: 'med', area: 'Programs', item: 'Client direction: the Infant program is Rockridge only (approximately 12–24 months) and the Toddler program is Oak Grove only (approximately 18–36 months). The site now says so everywhere and no longer uses "12–36 months". The Infant page copy is general Montessori language with no class size, ratio, or schedule; supply those (and confirm which Rockridge address hosts the infant classroom) before launch. Previously the old Rockridge site called this program Toddler/Nido and admissions said "up to 3 years"; confirm the new naming.', status: 'confirm' },
-  { sev: 'med', area: 'Programs', item: 'Preschool/Primary (ages 2–5) and Transitional Kindergarten/Kindergarten are shown at both campuses. Confirm that each runs at every Rockridge address.', status: 'confirm' },
+  { sev: 'med', area: 'Programs', item: 'Preschool/Primary (ages 2–5) and Transitional Kindergarten/Kindergarten are shown at both campuses. Confirm that each runs at the Rockridge campus and where.', status: 'confirm' },
   { sev: 'med', area: 'Enrollment', item: 'Oak Grove\'s site advertises "Open Enrollment … year-round based on availability" and "Now Enrolling". Not used anywhere on the new site until availability is verified (ENROLLMENT in site.mjs).', status: 'confirm' },
   { sev: 'med', area: 'Events', item: 'The current Rockridge site announces an Open House on Saturday, November 14 at 9:30 AM at the Oak Grove location; Oak Grove\'s site lists October 3 and 10 (expired). None are on the new site. Add approved events to OPEN_HOUSES in site.mjs; they hide themselves after they end.', status: 'confirm' },
   { sev: 'med', area: 'Domain', item: 'Canonical URLs use https://www.rockridgemontessori.org (as in the brief). Confirm www vs apex before launch (SITE.url).', status: 'confirm' },

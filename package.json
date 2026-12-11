@@ -7,11 +7,14 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "node src/build.mjs",
-    "check": "node src/check.mjs",
-    "verify": "node src/build.mjs && node src/check.mjs",
+    "build": "node src/build-all.mjs",
+    "check": "node src/check-all.mjs",
+    "verify": "node src/build-all.mjs && node src/check-all.mjs",
     "serve": "node scripts/serve.mjs",
     "images": "python3 scripts/build-images.py",
-    "logos": "python3 scripts/build-logos.py"
+    "logos": "python3 scripts/build-logos.py",
+    "build:rockridge": "SITE_KEY=rockridge node src/build.mjs",
+    "build:oak-grove": "SITE_KEY=oak-grove node src/build.mjs",
+    "serve:oak-grove": "SITE_KEY=oak-grove node scripts/serve.mjs"
   }
 }
