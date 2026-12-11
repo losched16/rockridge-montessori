@@ -48,11 +48,10 @@ const campusSchema = (c) => ({
   '@context': 'https://schema.org',
   '@type': 'Preschool',
   name: `${SITE.name} – ${c.name}`,
-  url: campusHref(c).startsWith('http') ? campusHref(c) : SITE.url + c.path,
+  url: SITE.url + c.path,
   logo: `${SITE_URLS[c.key]}/assets/img/logos/${c.logo}.png`,
   telephone: c.tel,
   email: c.email,
-  parentOrganization: { '@type': 'EducationalOrganization', name: SITE.name, url: SITE.url },
   address: c.addresses.map((a) => addr(a, c)),
   ...(c.hours ? { openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '07:00', closes: '18:00' }] } : {}),
 });
@@ -65,7 +64,7 @@ const orgSchema = () => ({
   foundingDate: String(SITE.established),
   slogan: SITE.mission,
   contactPoint: [ME].map((c) => ({ '@type': 'ContactPoint', contactType: `${c.name} admissions`, telephone: c.tel, email: c.email, areaServed: 'Oakland, CA' })),
-  department: CAMPUS_LIST.map((c) => ({ '@type': 'Preschool', name: c.name, url: campusHref(c).startsWith('http') ? campusHref(c) : SITE.url + c.path })),
+  department: [ME].map((c) => ({ '@type': 'Preschool', name: c.name, url: SITE.url + c.path })),
 });
 const breadcrumb = (p) => {
   if (p.path === '/') return null;

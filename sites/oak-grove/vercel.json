@@ -84,6 +84,16 @@
       "permanent": true
     },
     {
+      "source": "/campuses/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/campuses",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/oak-grove/:path*/",
       "destination": "/campuses/oak-grove/",
       "permanent": false
@@ -91,16 +101,6 @@
     {
       "source": "/oak-grove/:path*",
       "destination": "/campuses/oak-grove/",
-      "permanent": false
-    },
-    {
-      "source": "/manila-ave/:path*/",
-      "destination": "https://www.rockridgemontessori.org/campuses/rockridge/",
-      "permanent": false
-    },
-    {
-      "source": "/manila-ave/:path*",
-      "destination": "https://www.rockridgemontessori.org/campuses/rockridge/",
       "permanent": false
     },
     {

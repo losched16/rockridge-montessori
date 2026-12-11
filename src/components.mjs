@@ -75,7 +75,6 @@ ${ld}
 </head>
 <body data-site="${SITE_KEY}"${campus ? ` data-campus="${campus}"` : ''}>
 <a class="skip" href="#main">Skip to content</a>
-${campusBar()}
 ${header(path)}
 <main id="main">
 ${main}
@@ -93,11 +92,6 @@ const navIsCurrent = (item, path) => {
   if (item.href === path) return true;
   return (item.children ?? []).some((c) => c.href !== '/' && path.startsWith(c.href));
 };
-
-// Slim strip above the header: every page tells visitors there are two campuses and links to the other one.
-export function campusBar() {
-  return `<div class="campusbar"><div class="wrap"><p><span class="campusbar__here">You’re on the <strong>${ME.short} campus</strong> website.</span> Rockridge Montessori School has two Oakland campuses. <a href="${siteUrlFor(OTHER.key, '/')}" rel="noopener">Visit the ${OTHER.short} campus website${I.arrow}</a></p></div></div>`;
-}
 
 export function header(path) {
   const items = NAV.map((item, i) => {
@@ -151,12 +145,11 @@ ${mobile}
 export function footer() {
   const col = (title, links) =>
     `<nav class="footer__col" aria-label="${esc(title)}"><h2 class="footer__h">${title}</h2><ul>${links.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join('')}</ul></nav>`;
-  const campus = (c, own) => `<div class="footer__campus">
-<h3>${own ? `${c.name} (this website)` : `<a href="${siteUrlFor(c.key, '/')}" rel="noopener">${c.name}</a>`}</h3>
+  const campus = (c) => `<div class="footer__campus">
+<h3>${c.name}</h3>
 <p>${c.addresses.join('<br>')}<br>${c.cityLine}</p>
 ${c.hours ? `<p>${c.hours}</p>` : ''}
 <p><a href="tel:${c.tel}">${c.phone}</a><br><a href="mailto:${c.email}">${c.email}</a></p>
-${own ? '' : `<p><a href="${siteUrlFor(c.key, '/')}" rel="noopener">Visit the ${c.short} campus website &rarr;</a></p>`}
 </div>`;
   const programLinks = [['/programs/', 'Programs overview'], ...PROGRAM_LIST.map((k) => [PROGRAMS[k].path, PROGRAMS[k].name.replace('&', '&amp;')])];
   return `<footer class="footer">
@@ -164,17 +157,15 @@ ${own ? '' : `<p><a href="${siteUrlFor(c.key, '/')}" rel="noopener">Visit the ${
 <div class="footer__grid">
 <div class="footer__brand">
 <a class="footer__logo" href="/">${logo(ME.logo, { height: 128, alt: `${ME.logoAlt}. Home` })}</a>
-<p>${SITE_KEY === 'oak-grove' ? `Rockridge Montessori at Oak Grove opened in ${ME.since} as part of the family-owned Rockridge Montessori School, serving Oakland families since ${SITE.established}.` : `A family-owned Montessori school serving Oakland families since ${SITE.established}.`}</p>
+<p>${SITE_KEY === 'oak-grove' ? `Rockridge Montessori at Oak Grove has served Oakland families since ${ME.since}.` : `A family-owned Montessori school serving Oakland families since ${SITE.established}.`}</p>
 ${btn('/schedule-a-tour/', 'Schedule a Tour', 'light')}
 </div>
 ${col('Programs', programLinks)}
-${col('Learn more', [['/about/', 'About'], ['/montessori-method/', 'Montessori Method'], ['/curriculum/', 'Curriculum'], ['/campuses/', 'Our Two Campuses']])}
+${col('Learn more', [['/about/', 'About'], ['/montessori-method/', 'Montessori Method'], ['/curriculum/', 'Curriculum'], [ME.path, SITE_KEY === 'oak-grove' ? 'Our Campus' : 'Our Locations']])}
 ${col('Admissions', [['/admissions/', 'Admissions overview'], ['/admissions/how-to-apply/', 'How to apply'], ['/tuition/', 'Tuition'], ['/schedule-a-tour/', 'Schedule a tour'], ['/contact/', 'Contact']])}
 </div>
 <div class="footer__campuses">
-<p class="footer__two">Rockridge Montessori School has two Oakland campuses, each with its own website.</p>
-${campus(ME, true)}
-${campus(OTHER, false)}
+${campus(ME)}
 </div>
 <p class="footer__legal">&copy; ${new Date().getFullYear()} ${esc(SITE.name)}. Oakland, California.</p>
 </div>
@@ -270,26 +261,6 @@ export function programCards(keys = PROGRAM_LIST) {
 </a>`;
     })
     .join('')}</div>`;
-}
-
-export function campusPanels({ withTour = true } = {}) {
-  const info = {
-    rockridge: { photo: 'room-shelves', pos: '50% 50%', blurb: 'Serving Oakland families since 1986, our original Rockridge locations provide warm, engaging Montessori environments for children in their earliest years through kindergarten.', ages: 'Infant (12–24 months), preschool, and kindergarten' },
-    'oak-grove': { photo: 'room', pos: '50% 50%', blurb: 'Opened in 2020, Oak Grove offers a welcoming, year-round Montessori environment in Oakland’s Oak Knoll neighborhood, with toddler, preschool, and kindergarten programming.', ages: 'Toddler (18–36 months), preschool, and kindergarten' },
-  };
-  return `<div class="cpanels">${CAMPUS_LIST.map((c) => {
-    const i = info[c.key];
-    return `<article class="cpanel">
-<a class="cpanel__img" href="${campusHref(c)}" tabindex="-1" aria-hidden="true"${isOwn(c) ? '' : ' rel="noopener"'}><figure class="ph r-32">${img(i.photo, { sizes: '(min-width: 900px) 50vw, 100vw', pos: i.pos })}</figure><span class="cpanel__badge">${logo(c.logo, { height: 84 })}</span></a>
-<div class="cpanel__body">
-<p class="eyebrow">${c.area}${c.key === 'rockridge' ? '' : ' neighborhood'}${isOwn(c) ? ' · this website' : ''}</p>
-<h3><a href="${campusHref(c)}"${isOwn(c) ? '' : ' rel="noopener"'}>${c.name}</a></h3>
-<p>${i.blurb}</p>
-<dl class="meta"><div><dt>Location</dt><dd>${c.addresses.join('<br>')}<br>${c.cityLine}</dd></div><div><dt>Programs</dt><dd>${i.ages}</dd></div></dl>
-<div class="actions">${btn(campusHref(c), isOwn(c) ? `Explore ${c.short}` : `Visit the ${c.short} website`, 'ghost')}${withTour ? btn(tourHref(c.key), `Tour ${c.short}`, 'primary') : ''}</div>
-</div>
-</article>`;
-  }).join('')}</div>`;
 }
 
 export function faq(items, { eyebrow: e = 'QUESTIONS', h2 = 'Frequently Asked Questions', tone = 'cream', id = 'faq' } = {}) {

@@ -5,18 +5,18 @@ import method from './method.mjs';
 import { programsOverview, infant, toddler, preschool, kindergarten } from './programs.mjs';
 import { curriculum } from './curriculum.mjs';
 import { practicalLife, sensorial, languageArts, mathematics, geography, history, science } from './curriculum-areas.mjs';
-import { campuses, rockridge, oakGrove } from './campuses.mjs';
+import { rockridge, oakGrove } from './campuses.mjs';
 import { admissions, howToApply, tuition, tour } from './admissions.mjs';
 import contact from './contact.mjs';
 
 // Each site builds its own page list (SITE_KEY). Infant is Rockridge only; Toddler is Oak Grove only.
-// Both sites have /campuses/ ("Our Two Campuses") plus a page for their own campus.
+// Each site has a page for its own campus only.
 const shared = [
   home, about, method,
   programsOverview,
 ];
 const programPages = SITE_KEY === 'rockridge' ? [infant, preschool, kindergarten] : [toddler, preschool, kindergarten];
-const campusPages = SITE_KEY === 'rockridge' ? [campuses, rockridge] : [campuses, oakGrove];
+const campusPages = SITE_KEY === 'rockridge' ? [rockridge] : [oakGrove];
 
 export const pages = [
   ...shared,

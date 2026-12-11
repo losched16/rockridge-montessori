@@ -1,11 +1,7 @@
 import { heroSplit, heroFull, imageText, textBlock, statement, features, gallery, tiles, faq, callout, tourCta, section, eyebrow, link, P } from '../components.mjs';
-import { tourHref, OAK_GROVE_FACTS as OG, CAMPUSES, SITE, SITE_KEY, ME, OTHER, bySite, siteUrlFor } from '../content/site.mjs';
+import { tourHref, OAK_GROVE_FACTS as OG, CAMPUSES, SITE, SITE_KEY, ME, bySite } from '../content/site.mjs';
 
 const OG_SITE = SITE_KEY === 'oak-grove';
-const otherSite = (p = '/', label) => `<a href="${siteUrlFor(OTHER.key, p)}" rel="noopener">${label ?? `${OTHER.short} campus website`}</a>`;
-// Where the program this campus does NOT offer lives (the other campus's own site).
-const infantElsewhere = siteUrlFor('rockridge', '/programs/infant/');
-const toddlerElsewhere = siteUrlFor('oak-grove', '/programs/toddler/');
 
 // ── /programs/ ──────────────────────────────────────────────────────────────
 const programsFaq = faq(
@@ -16,12 +12,6 @@ const programsFaq = faq(
       a: OG_SITE
         ? P(`Our ${ME.short} campus serves children from approximately 18 months through kindergarten: Toddler ${OG.toddlerAges}, Preschool and Primary ages ${OG.preschoolAges}, and Transitional Kindergarten and Kindergarten.`)
         : P('Our Rockridge campus serves children from approximately 12 months through kindergarten: Infant (approximately 12–24 months), Preschool and Primary (approximately ages 2–5), and Kindergarten.'),
-    },
-    {
-      q: OG_SITE ? 'Do you have an infant program?' : 'Do you have a toddler program?',
-      a: OG_SITE
-        ? P(`The Infant program (approximately 12–24 months) is offered at our Rockridge campus only. Visit the ${otherSite('/programs/infant/', 'Rockridge campus website')} to learn more.`)
-        : P(`The Toddler program (approximately 18–36 months) is offered at our Oak Grove campus only. Visit the ${otherSite('/programs/toddler/', 'Oak Grove campus website')} to learn more.`),
     },
     { q: 'Can we visit before deciding?', a: P(`Yes. Visiting is the best way to see how children learn in our classrooms. <a href="${tourHref()}">Schedule a tour</a> of the ${ME.short} campus.`) },
   ],
@@ -104,8 +94,8 @@ export const programsOverview = {
       body:
         P('Program placement is based on age, developmental readiness, campus availability, and the needs of each child.', `Our ${ME.short} admissions team can help families understand the options available.`) +
         (OG_SITE
-          ? `<ul><li><strong>Oak Grove</strong> offers a Toddler program (approximately 18–36 months), preschool, and transitional kindergarten and kindergarten.</li><li>Looking for an infant program (approximately 12–24 months)? That program is offered at our ${otherSite('/programs/infant/', 'Rockridge campus')}.</li></ul>`
-          : `<ul><li><strong>Rockridge</strong> offers an Infant program (approximately 12–24 months), preschool and primary, and kindergarten.</li><li>Looking for a toddler program (approximately 18–36 months)? That program is offered at our ${otherSite('/programs/toddler/', 'Oak Grove campus')}.</li></ul>`),
+          ? `<ul><li><strong>Oak Grove</strong> offers a Toddler program (approximately 18–36 months), preschool, and transitional kindergarten and kindergarten.</li></ul>`
+          : `<ul><li><strong>Rockridge</strong> offers an Infant program (approximately 12–24 months), preschool and primary, and kindergarten.</li></ul>`),
       ctas: [{ href: '/contact/', label: 'Talk With Admissions', variant: 'primary' }],
       tone: 'ivory',
     }),
@@ -131,7 +121,7 @@ export const toddler = {
       h1: 'Little Hands. Big Discoveries.',
       lede: '<p>Our Montessori Toddler Program provides a warm, thoughtfully prepared environment where young children build independence, language, coordination, and confidence through meaningful everyday experiences.</p>',
       ctas: [{ href: tourHref(), label: 'Schedule a Toddler Program Tour', variant: 'primary' }],
-      trust: 'Approximately 18&ndash;36 months &nbsp;|&nbsp; Oak Grove campus only',
+      trust: 'Approximately 18&ndash;36 months &nbsp;|&nbsp; Year-round',
       photo: 'toddler-sunlit',
       ratio: '45',
       pos: '50% 38%',
@@ -182,7 +172,7 @@ export const toddler = {
     callout({
       eyebrow: 'OAK GROVE CAMPUS',
       h2: 'Oak Grove Toddler Program Details',
-      body: P(`At Oak Grove, our toddler program serves children ${OG.toddlerAges}, with a maximum classroom size of ${OG.toddlerMaxClass} children and a teacher-to-child ratio of ${OG.toddlerRatio}.`, `Looking for a program for a child approximately 12–24 months? Our Infant program is offered at the Rockridge campus: <a href="${infantElsewhere}" rel="noopener">visit the Rockridge campus website</a>.`),
+      body: P(`At Oak Grove, our toddler program serves children ${OG.toddlerAges}, with a maximum classroom size of ${OG.toddlerMaxClass} children and a teacher-to-child ratio of ${OG.toddlerRatio}.`),
       ctas: [{ href: CAMPUSES['oak-grove'].path, label: 'Visit the Oak Grove Page', variant: 'ghost' }],
       tone: 'ivory',
     }),
@@ -208,17 +198,16 @@ export const infant = {
       h1: 'A Gentle, Loving Beginning',
       lede: '<p>Our Montessori Infant Program offers a calm, nurturing first school experience where our youngest children feel safe, move freely, and begin to discover the world around them.</p>',
       ctas: [{ href: tourHref('rockridge'), label: 'Schedule a Rockridge Tour', variant: 'primary' }],
-      trust: 'Approximately 12&ndash;24 months &nbsp;|&nbsp; Rockridge campus only',
+      trust: 'Approximately 12&ndash;24 months &nbsp;|&nbsp; Rockridge Montessori',
       photo: 'toddler-sunlit',
       ratio: '45',
       pos: '50% 38%',
     }),
     callout({
       eyebrow: 'ROCKRIDGE CAMPUS',
-      h2: 'Where and When the Infant Program Is Offered',
+      h2: 'About the Infant Program',
       body: P(
-        'The Infant program is offered at our <strong>Rockridge campus</strong> for children approximately <strong>12 to 24 months</strong>.',
-        `Our Oak Grove campus, which has its own website, offers a <a href="${toddlerElsewhere}" rel="noopener">Toddler program</a> for children approximately 18 to 36 months.`
+        'The Infant program is for children approximately <strong>12 to 24 months</strong>. Contact our admissions team to ask about availability and schedules.'
       ),
       ctas: [{ href: CAMPUSES.rockridge.path, label: 'Visit the Rockridge Page', variant: 'ghost' }],
       tone: 'white',

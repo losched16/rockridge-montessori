@@ -9,8 +9,7 @@
 // This repository builds TWO separate websites from one codebase:
 //   SITE_KEY=rockridge  → public/            (the Rockridge Montessori School site)
 //   SITE_KEY=oak-grove  → sites/oak-grove/   (the Rockridge Montessori at Oak Grove site)
-// `npm run build` builds both. Each site presents its own campus in full and tells visitors there are
-// two campuses, linking to the other campus's site.
+// `npm run build` builds both. The two sites are fully independent: neither mentions or links to the other.
 export const SITE_KEY = process.env.SITE_KEY === 'oak-grove' ? 'oak-grove' : 'rockridge';
 export const bySite = (o) => o[SITE_KEY];
 
@@ -243,12 +242,6 @@ export const NAV = [
     { label: 'History', href: '/curriculum/history/' },
     { label: 'Science', href: '/curriculum/science/' },
   ] },
-  // Both sites say there are two campuses; the sister campus is an external link to its own site.
-  { label: 'Our Campuses', href: '/campuses/', children: [
-    { label: 'Our Two Campuses', href: '/campuses/' },
-    { label: `${ME.short} (this site)`, href: ME.path },
-    { label: `${OTHER.short} Campus website`, href: siteUrlFor(OTHER.key, '/'), external: true },
-  ] },
   { label: 'Admissions', href: '/admissions/', children: [
     { label: 'Admissions Overview', href: '/admissions/' },
     { label: 'How to Apply', href: '/admissions/how-to-apply/' },
@@ -284,16 +277,15 @@ export const OAK_GROVE_REDIRECTS = [
   ['/location', '/campuses/oak-grove/'],
 ];
 // Routes that only ever existed on the earlier combined preview build (non-permanent).
-// The Rockridge site sends Oak Grove routes to the Oak Grove site, and vice versa.
 export const PREVIEW_ERA_REDIRECTS = {
   rockridge: [
+    ['/campuses', '/'],
     ['/manila-ave/:path*', '/campuses/rockridge/'],
-    ['/oak-grove/:path*', SITE_URLS['oak-grove'] + '/campuses/oak-grove/'],
     ['/tuition-and-aid/:path*', '/tuition/'],
   ],
   'oak-grove': [
+    ['/campuses', '/'],
     ['/oak-grove/:path*', '/campuses/oak-grove/'],
-    ['/manila-ave/:path*', SITE_URLS.rockridge + '/campuses/rockridge/'],
     ['/tuition-and-aid/:path*', '/tuition/'],
   ],
 };
@@ -303,9 +295,9 @@ export const PREVIEW_ERA_REDIRECTS = {
 // status: 'confirm' = needs the client; 'verified' = checked against a source site on 2026-11-13.
 // ─────────────────────────────────────────────────────────────────────────────
 export const REVIEW = [
-  { sev: 'high', area: 'Two sites', item: 'Rockridge and Oak Grove are now two separate sites built from one codebase (SITE_KEY). Each shows a "two campuses" bar, footer and /campuses/ page linking to the other site. Rockridge deploys from the repo root (existing Vercel project); Oak Grove builds into sites/oak-grove/public and needs its own Vercel project with Root Directory sites/oak-grove.', status: 'confirm' },
-  { sev: 'high', area: 'Ages', item: 'Published age rules: Infant is Rockridge only, about 12–24 months; Toddler is Oak Grove only, about 18–36 months. Rockridge is shown as serving 12 months through kindergarten; Oak Grove 18 months through kindergarten. Confirm exact cutoffs, and the Rockridge Transitional Kindergarten/Kindergarten offering (old site says Primary ages 2–5, early childhood 3–6).', status: 'confirm' },
-  { sev: 'high', area: 'Domains', item: 'Oak Grove is assumed to live at https://oakgrove.rockridgemontessori.org and Rockridge at https://www.rockridgemontessori.org (SITE_URLS in site.mjs). Cross-site links use these. Confirm both, plus the email domains (Oak Grove uses oakgrovelearning.com).', status: 'confirm' },
+  { sev: 'high', area: 'Two sites', item: 'Rockridge and Oak Grove are built as two fully independent websites (separate owners, no banner, menu item, home-page section or links referring to the other campus). They share one codebase (SITE_KEY). Rockridge deploys from the repo root; Oak Grove from sites/oak-grove. Do not re-add cross-site references without the client asking.', status: 'confirm' },
+  { sev: 'high', area: 'Ages', item: 'Published ages: Rockridge serves about 12 months through kindergarten, with an Infant program (about 12–24 months). Oak Grove serves about 18 months through kindergarten, with a Toddler program (about 18–36 months). Confirm exact cutoffs, and the Rockridge Transitional Kindergarten/Kindergarten offering (old site says Primary ages 2–5, early childhood 3–6).', status: 'confirm' },
+  { sev: 'high', area: 'Domains', item: 'Rockridge is assumed to live at https://www.rockridgemontessori.org and Oak Grove at https://oakgrove.rockridgemontessori.org (SITE_URLS in site.mjs; used for canonical URLs and the sitemap). Confirm both, plus the email domains (Oak Grove uses oakgrovelearning.com).', status: 'confirm' },
   { sev: 'med', area: 'Rockridge details', item: 'Rockridge hours, schedules, class sizes, and which of the three addresses (5610 Broadway, 5616 Broadway, 5633 Manila) runs which program were not provided. None are shown. The infant page copy is generic and uses stock photos.', status: 'confirm' },
   { sev: 'med', area: 'Oak Grove', item: 'Oak Grove\'s old homepage says "infants to kindergarteners" / "Infant / Toddler Program", which conflicts with Infant being Rockridge only. The new site says toddlers from about 18 months. Confirm the old wording was outdated.', status: 'confirm' },
   { sev: 'high', area: 'Enrollment', item: 'The current Rockridge site says Rockridge is full with a waiting list for ages 2–6 for 2026–27 and is building an infant/toddler cohort for children turning 16–18 months by January 2027. The new copy makes NO availability claims. Decide how to present waitlist/availability (and whether the Rockridge "Schedule a Tour" CTA should become "Join the Waitlist").', status: 'confirm' },

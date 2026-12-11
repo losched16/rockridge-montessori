@@ -1,8 +1,7 @@
 import { heroCentered, section, contactCard, contactForm, map, directionsLink, tourCta, eyebrow, P } from '../components.mjs';
-import { ME, OTHER, SITE, SITE_KEY, siteUrlFor } from '../content/site.mjs';
+import { ME, SITE, SITE_KEY } from '../content/site.mjs';
 
 const phoneTile = (c) => `<a href="tel:${c.tel}"><small>${c.name}</small><strong>${c.phone}</strong></a>`;
-const otherSite = siteUrlFor(OTHER.key, '/');
 
 export default {
   path: '/contact/',
@@ -31,10 +30,6 @@ export default {
       `<div class="wrap"><div class="section__head">${eyebrow('VISIT US')}<h2>Find Your Way to Us</h2></div>
 <div>${map(ME)}<p class="fine">${ME.addresses.join(' &middot; ')} &middot; ${ME.cityLine}${ME.directions ? `<br>${ME.directions}` : ''}</p><p style="margin-top:8px">${directionsLink(ME.mapQuery, `Directions to ${ME.short}`)}</p></div></div>`,
       { tone: 'white' }
-    ),
-    section(
-      `<div class="wrap textblock"><div class="textblock__head">${eyebrow('OUR OTHER CAMPUS')}<h2>Looking for ${OTHER.short}?</h2></div><div class="textblock__body"><div class="prose">${P(`Rockridge Montessori School has two Oakland campuses, each with its own website and admissions team. For ${OTHER.name}, call <a href="tel:${OTHER.tel}">${OTHER.phone}</a> or <a href="${otherSite}" rel="noopener">visit the ${OTHER.short} website</a>.`)}</div></div></div>`,
-      { tone: 'ivory' }
     ),
     tourCta({
       h2: 'Your Child’s Next Chapter Could Begin Here',

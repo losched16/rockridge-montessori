@@ -1,16 +1,14 @@
 import { heroCentered, heroSplit, imageText, textBlock, section, timeline, faq, callout, contactCard, contactForm, scheduleCards, tourCta, eyebrow, btn, link, P } from '../components.mjs';
 import { logo } from '../photos.mjs';
-import { CAMPUSES, SITE, SITE_KEY, ME, OTHER, bySite, siteUrlFor, OAK_GROVE_FACTS as OG, TUITION_GUIDE, tourHref } from '../content/site.mjs';
+import { CAMPUSES, SITE, SITE_KEY, ME, bySite, OAK_GROVE_FACTS as OG, TUITION_GUIDE, tourHref } from '../content/site.mjs';
 
 const R = CAMPUSES.rockridge;
 const O = CAMPUSES['oak-grove'];
 
 const OG_SITE = SITE_KEY === 'oak-grove';
-const otherSiteLink = (label = `Visit the ${OTHER.short} campus website`) => `<a href="${siteUrlFor(OTHER.key, '/')}" rel="noopener">${label}</a>`;
 const campusTourButtons = `<div class="actions" style="justify-content:center">${btn(tourHref(ME.key), `Tour ${ME.short}`, 'primary')}</div>`;
 // First-visit wording differs by campus: infants (Rockridge) vs. toddlers (Oak Grove).
 const youngest = OG_SITE ? 'Toddler' : 'Infant';
-const twoCampusNote = `<p>Rockridge Montessori School has two Oakland campuses, each with its own website and admissions team. You are on the ${ME.short} campus website. If you are looking for ${OTHER.short} (${OG_SITE ? 'our North Oakland campus, with an infant program for ages 12–24 months' : 'our Oak Knoll campus, with a toddler program for ages 18–36 months'}), ${otherSiteLink('visit the ' + OTHER.short + ' website')}.</p>`;
 
 // ── /admissions/ ────────────────────────────────────────────────────────────
 export const admissions = {
@@ -47,7 +45,7 @@ export const admissions = {
     textBlock({
       eyebrow: 'WE ARE HERE TO HELP',
       h2: 'Questions Are Always Welcome',
-      body: P(`Our goal is to help families understand Montessori education and determine whether ${SITE.brand} is the right environment for their child.`) + twoCampusNote,
+      body: P(`Our goal is to help families understand Montessori education and determine whether ${SITE.brand} is the right environment for their child.`),
       ctas: [{ href: '/admissions/how-to-apply/', label: 'See How to Apply', variant: 'ghost' }],
       tone: 'ivory',
     }),
@@ -56,11 +54,10 @@ export const admissions = {
         { q: 'Do I need to tour before I apply?', a: P(`The first step is to schedule a tour so you can see our classrooms and learn about our programs. <a href="${tourHref()}">Schedule a tour</a> at ${ME.short}.`) },
         { q: 'Will my child visit the classroom?', a: P('Depending on the program and campus, children may be invited to participate in a classroom visit as part of the admissions process. Your admissions contact will explain what to expect.') },
         { q: 'How will I know if there is space for my child?', a: P('Availability depends on the campus, the program, and your child’s age. Our admissions team can share current availability when you get in touch.') },
-        { q: 'Which campus should I contact?', a: P(`For ${ME.short}, call <a href="tel:${ME.tel}">${ME.phone}</a>. For the ${OTHER.short} campus, ${otherSiteLink('visit its website')} for its admissions contacts. If you are not sure which campus fits your family, contact us and we will help you find the right fit.`) },
       ],
       { h2: 'Admissions Questions', tone: 'cream' }
     ),
-    section(`<div class="wrap center"><div class="section__head section__head--center">${eyebrow('VISIT US')}<h2>We Look Forward to Meeting Your Family</h2><p class="lede">Tour the ${ME.short} campus, or ${otherSiteLink('visit the ' + OTHER.short + ' campus website')} to tour our other campus.</p></div>${campusTourButtons}</div>`, { tone: 'ivory' }),
+    section(`<div class="wrap center"><div class="section__head section__head--center">${eyebrow('VISIT US')}<h2>We Look Forward to Meeting Your Family</h2><p class="lede">Come tour the ${ME.short} campus.</p></div>${campusTourButtons}</div>`, { tone: 'ivory' }),
   ].join('\n'),
 };
 
@@ -97,7 +94,7 @@ export const howToApply = {
       { h2: 'Helpful Answers', tone: 'cream' }
     ),
     section(
-      `<div class="wrap"><div class="section__head">${eyebrow('NEED HELP?')}<h2>Talk With Our Admissions Team</h2></div>${contactCard(ME, { withLogo: true })}<div class="prose" style="margin-top:1.6rem">${twoCampusNote}</div></div>`,
+      `<div class="wrap"><div class="section__head">${eyebrow('NEED HELP?')}<h2>Talk With Our Admissions Team</h2></div>${contactCard(ME, { withLogo: true })}</div>`,
       { tone: 'ivory' }
     ),
     tourCta({
@@ -119,7 +116,6 @@ const tuitionFaq = faq(
     { q: 'How do I get the tuition guide?', a: P(`Use the request form above, or call ${ME.short} at <a href="tel:${ME.tel}">${ME.phone}</a>.`) },
     ...(OG_SITE ? [{ q: 'What schedules does Oak Grove offer?', a: P(`Oak Grove offers extended-day (${OG.schedules[0].hours}) and full-day (${OG.schedules[1].hours}) schedules, four or five days per week, for children approximately 18 months through kindergarten.`) }] : []),
     { q: 'Is financial assistance available?', a: P(OG_SITE ? OG.financialAssistance : 'Please ask our admissions team about current financial assistance options.') },
-    { q: `Is tuition different at the ${OTHER.short} campus?`, a: P(`Each campus has its own tuition guide. For ${OTHER.short}, ${otherSiteLink('visit its website')} and request that campus’s guide.`) },
   ],
   { h2: 'Tuition Questions', tone: 'cream' }
 );
@@ -146,9 +142,9 @@ export const tuition = {
       tone: 'ivory',
     }),
     section(
-      `<div class="wrap"><div class="section__head">${eyebrow(`${ME.short.toUpperCase()} CAMPUS`)}<h2>The ${ME.short} Tuition Guide</h2><p class="lede">Each campus shares its own current tuition guide with families.</p></div>
+      `<div class="wrap"><div class="section__head">${eyebrow(`${ME.short.toUpperCase()} CAMPUS`)}<h2>The ${ME.short} Tuition Guide</h2><p class="lede">Request our current tuition guide below.</p></div>
 <article class="callout tour-panel" id="${ME.key}-tuition">${eyebrow(`${ME.name.toUpperCase()}`)}<h3>${ME.name}</h3><div class="prose">${P(OG_SITE ? 'Oak Grove is a year-round program for children approximately 18 months through kindergarten, with two schedule options.' : 'Please contact the Rockridge admissions team for the current tuition schedule and program options.')}</div>${OG_SITE ? scheduleCards(OG.schedules) : ''}<p style="margin-top:1rem"><a href="tel:${ME.tel}">${ME.phone}</a><br><a href="mailto:${ME.email}">${ME.email}</a></p><div class="actions">${guideBtn(ME)}</div></article>
-<div class="prose" style="margin-top:1.6rem">${twoCampusNote}</div></div>`,
+</div>`,
       { tone: 'cream' }
     ),
     section(
@@ -212,7 +208,7 @@ export const tour = {
       eyebrow: 'SCHEDULE A TOUR',
       h1: `Come Experience ${SITE.brand}`,
       lede: '<p>There is no better way to understand our school than to experience it firsthand.</p><p>Visit our learning environments, meet our team, and discover how Montessori education supports children’s independence, curiosity, and confidence.</p>',
-      ctas: [{ href: `#book-${ME.key}`, label: `Tour ${ME.short}`, variant: 'primary' }, { href: siteUrlFor(OTHER.key, '/schedule-a-tour/'), label: `Tour ${OTHER.short} (its own website)`, variant: 'ghost' }],
+      ctas: [{ href: `#book-${ME.key}`, label: `Tour ${ME.short}`, variant: 'primary' }],
       photo: 'guidance',
       ratio: '45',
       pos: '50% 60%',
@@ -222,7 +218,7 @@ export const tour = {
       { tone: 'ivory' }
     ),
     section(
-      `<div class="wrap"><div class="section__head">${eyebrow('BOOK YOUR VISIT')}<h2>Tour the ${ME.short} Campus</h2><p class="lede">Each campus schedules its own tours on its own website.</p></div>${bookingBlock(ME)}<div class="prose" style="margin-top:1.6rem">${twoCampusNote}</div></div>`,
+      `<div class="wrap"><div class="section__head">${eyebrow('BOOK YOUR VISIT')}<h2>Tour the ${ME.short} Campus</h2></div>${bookingBlock(ME)}</div>`,
       { tone: 'cream' }
     ),
     section(
@@ -233,7 +229,6 @@ export const tour = {
       [
         { q: 'How long does a tour take?', a: P('Tour length can vary by campus and by how many questions you have. Our admissions team will let you know what to expect when you schedule.') },
         { q: 'Should I bring my child?', a: P('Please ask the admissions team when you schedule. Depending on the program and campus, children may be invited for a classroom visit later in the admissions process.') },
-        { q: 'What if I am not sure which campus to visit?', a: P(`Contact admissions and we will help you find the right fit based on your child’s age and your family’s needs. Rockridge serves ages ${'approximately 12 months through kindergarten'}; Oak Grove serves ages ${'approximately 18 months through kindergarten'}. ${otherSiteLink('Visit the ' + OTHER.short + ' website')} to book a tour there.`) },
       ],
       { h2: 'Before You Visit', tone: 'cream' }
     ),

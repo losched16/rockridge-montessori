@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SITE, SITE_KEY, ME, OTHER, CAMPUS_LIST } from './content/site.mjs';
+import { SITE, SITE_KEY, ME } from './content/site.mjs';
 import { pages } from './pages/index.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -31,8 +31,8 @@ for (const p of pages) {
   ids.set(p.path, new Set([...h.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1])));
 }
 
-const allowedTel = new Set(CAMPUS_LIST.map((c) => c.tel));
-const allowedMail = new Set(CAMPUS_LIST.map((c) => c.email));
+const allowedTel = new Set([ME].map((c) => c.tel));
+const allowedMail = new Set([ME].map((c) => c.email));
 const titles = new Map();
 const tagText = (h, tag) => [...h.matchAll(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, 'g'))].map((m) => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim());
 const visibleText = (h) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
@@ -142,15 +142,15 @@ try {
 } catch (e) { err('vercel.json', e.message); }
 if (!exists('404.html')) err('public', 'missing 404.html');
 
-// ── two-campus rules: each site must show only its own campus's programs and acknowledge the other campus ──
+// ── independence rules: each site must not mention or link to the other site's campus ──
+const OTHER_TEXT = SITE_KEY === 'rockridge' ? /Oak Grove|oakgrove|\btoddler/i : /Rockridge campus|Broadway|Manila|www\.rockridgemontessori\.org|\binfant|1986|Rockridge Montessori School, which/i;
 for (const p of pages) {
   const h = html.get(p.path);
-  if (!h.includes('class="campusbar"')) err(p.path, 'missing two-campus bar');
-  const otherHome = new RegExp(`href="${(OTHER.key === 'rockridge' ? 'https://www.rockridgemontessori.org' : 'https://oakgrove.rockridgemontessori.org').replace(/[.]/g, '\\.')}/`);
-  if (!otherHome.test(h)) err(p.path, `no link to the ${OTHER.short} campus website`);
-  // Programs not offered here must not appear as a program of this campus
-  const forbidden = SITE_KEY === 'rockridge' ? /href="\/programs\/toddler\/"/ : /href="\/programs\/infant\/"/;
-  if (forbidden.test(h)) err(p.path, `links to a program this campus does not offer`);
+  if (/class="campusbar"|two (Oakland )?campuses/i.test(h)) err(p.path, 'mentions two campuses');
+  const m = visibleText(h).match(OTHER_TEXT);
+  if (m) err(p.path, `mentions the other campus (“${m[0]}”)`);
+  if (SITE_KEY === 'rockridge' && /href="[^"]*oakgrove/i.test(h)) err(p.path, 'links to the other site');
+  if (SITE_KEY === 'oak-grove' && /href="https:\/\/www\.rockridgemontessori\.org/i.test(h)) err(p.path, 'links to the other site');
   if (/12[–-]36 months|12 to 36 months/.test(visibleText(h))) err(p.path, 'uses the retired "12–36 months" wording');
 }
 console.log(`[${SITE_KEY}] Checked ${pages.length} pages.`);

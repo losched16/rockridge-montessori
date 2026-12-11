@@ -1,16 +1,16 @@
-import { heroCentered, imageText, textBlock, statement, campusPanels, section, eyebrow, tourCta, P } from '../components.mjs';
+import { heroCentered, imageText, textBlock, statement, section, eyebrow, tourCta, P } from '../components.mjs';
 import { tourHref, SITE, bySite } from '../content/site.mjs';
 
 const about = {
   path: '/about/',
   crumb: 'About',
   title: bySite({ rockridge: 'About Rockridge Montessori | Family-Owned Since 1986', 'oak-grove': 'About Rockridge Montessori at Oak Grove | Oakland, CA' }),
-  description: bySite({ rockridge: 'Since 1986, Rockridge Montessori has welcomed Oakland families into a learning community built around curiosity, independence, and the wonder of childhood.', 'oak-grove': 'Opened in 2020 as part of the family-owned Rockridge school family, Oak Grove welcomes Oakland families into a year-round Montessori community.' }),
+  description: bySite({ rockridge: 'Since 1986, Rockridge Montessori has welcomed Oakland families into a learning community built around curiosity, independence, and the wonder of childhood.', 'oak-grove': 'Opened in 2020, Rockridge Montessori at Oak Grove welcomes Oakland families into a year-round Montessori community in the Oak Knoll neighborhood.' }),
   main: [
     heroCentered({
       eyebrow: bySite({ rockridge: 'ABOUT ROCKRIDGE', 'oak-grove': 'ABOUT OAK GROVE' }),
       h1: 'A School Built Around the Wonder of Childhood',
-      lede: bySite({ rockridge: '<p>Since 1986, Rockridge Montessori has welcomed Oakland families into a learning community where children are encouraged to explore, grow, and discover their unique potential.</p>', 'oak-grove': '<p>Opened in 2020 as part of the Rockridge Montessori family, Oak Grove welcomes Oakland families into a year-round learning community where children are encouraged to explore, grow, and discover their unique potential.</p>' }),
+      lede: bySite({ rockridge: '<p>Since 1986, Rockridge Montessori has welcomed Oakland families into a learning community where children are encouraged to explore, grow, and discover their unique potential.</p>', 'oak-grove': '<p>Opened in 2020, Oak Grove welcomes Oakland families into a year-round learning community where children are encouraged to explore, grow, and discover their unique potential.</p>' }),
       wide: { photo: 'coloring', ratio: '21', pos: '50% 50%' },
     }),
     imageText({
@@ -20,13 +20,11 @@ const about = {
         rockridge: P(
           'Rockridge Montessori began with a commitment to providing young children with a nurturing educational environment rooted in the Montessori philosophy.',
           'Over the years, our family-owned school has grown alongside the families we serve, creating thoughtfully prepared environments that balance independence, academic exploration, social development, and genuine care.',
-          'In 2020, our school community expanded with the opening of our Oak Grove campus, which has its own website, bringing the same child-centered approach to another Oakland neighborhood.',
           'Today, our mission remains centered on the child.'
         ),
         'oak-grove': P(
-          'Rockridge Montessori at Oak Grove is part of the family-owned Rockridge Montessori School, which has been rooted in the Montessori philosophy and serving Oakland families since 1986.',
-          'In 2020, the school family opened Oak Grove in Oakland’s Oak Knoll neighborhood, bringing the same child-centered approach to a year-round campus with its own teachers, classrooms, and admissions team.',
-          'Our original Rockridge campus in North Oakland has its own website.',
+          'Rockridge Montessori at Oak Grove opened in 2020 in Oakland’s Oak Knoll neighborhood, bringing a child-centered Montessori approach to a year-round school with its own teachers, classrooms, and admissions team.',
+          'Our classrooms combine Montessori materials, individualized guidance, and meaningful opportunities for children to develop independence, confidence, and respect for others.',
           'Today, our mission remains centered on the child.'
         ),
       }),
@@ -75,10 +73,6 @@ const about = {
       tone: 'ivory',
       ctas: [{ href: '/montessori-method/', label: 'Learn About the Montessori Method', variant: 'ghost' }],
     }),
-    section(
-      `<div class="wrap"><div class="section__head">${eyebrow('OUR CAMPUSES')}<h2>One School Family, Two Campuses</h2><p class="lede">Each campus has its own website, programs, and admissions team.</p></div>${campusPanels()}</div>`,
-      { tone: 'white' }
-    ),
     tourCta({
       h2: bySite({ rockridge: 'Become Part of the Rockridge Community', 'oak-grove': 'Become Part of the Oak Grove Community' }),
       text: `We would love to introduce your family to our school, our teachers, and the learning environments that make ${SITE.brand} special.`,
