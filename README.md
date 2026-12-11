@@ -1,6 +1,6 @@
 # Rockridge Montessori School website
 
-Static websites for Rockridge Montessori School and Rockridge Montessori at Oak Grove. They are two fully independent
+Static websites for Rockridge Montessori School and Oak Grove Learning. They are two fully independent
 sites built from one codebase; neither mentions or links to the other.
 No framework and no runtime dependencies. HTML is **generated** from `src/` into `public/` by a small Node script, and
 `public/` is committed, so Vercel serves it as-is (no build step on the host).

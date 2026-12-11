@@ -21,7 +21,7 @@ const programsFaq = faq(
 export const programsOverview = {
   path: '/programs/',
   crumb: 'Programs',
-  title: bySite({ rockridge: 'Infant to Kindergarten Programs | Rockridge Montessori', 'oak-grove': 'Toddler to Kindergarten Programs | Rockridge Montessori at Oak Grove' }),
+  title: bySite({ rockridge: 'Infant to Kindergarten Programs | Rockridge Montessori', 'oak-grove': 'Toddler to Kindergarten Programs | Oak Grove Learning' }),
   description: bySite({ rockridge: 'Explore Montessori infant, preschool, and kindergarten programs at our Rockridge campus in Oakland, for children from about 12 months through kindergarten.', 'oak-grove': 'Explore Montessori toddler, preschool, and kindergarten programs at our Oak Grove campus in Oakland, for children from about 18 months through kindergarten.' }),
   main: [
     heroSplit({
@@ -344,7 +344,7 @@ export const preschool = {
 export const kindergarten = {
   path: '/programs/kindergarten/',
   crumb: 'Kindergarten',
-  title: 'Montessori Transitional Kindergarten & Kindergarten | Rockridge',
+  title: 'Montessori Kindergarten in Oakland | Rockridge Montessori',
   description: 'A Montessori transitional kindergarten and kindergarten experience that deepens academics, builds leadership, and prepares children for what comes next.',
   main: [
     heroFull({

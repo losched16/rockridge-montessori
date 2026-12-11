@@ -2,11 +2,11 @@ import { heroSplit, imageText, section, features, programCards, quote, tourCta, 
 import { tourHref, SITE, SITE_KEY, ME, OTHER, bySite, siteUrlFor } from '../content/site.mjs';
 
 const hero = heroSplit({
-  eyebrow: bySite({ rockridge: 'WELCOME TO ROCKRIDGE MONTESSORI', 'oak-grove': 'WELCOME TO ROCKRIDGE MONTESSORI AT OAK GROVE' }),
+  eyebrow: bySite({ rockridge: 'WELCOME TO ROCKRIDGE MONTESSORI', 'oak-grove': 'WELCOME TO OAK GROVE LEARNING' }),
   h1: 'Where Curiosity Grows and a Love of Learning Begins',
   lede: bySite({
     rockridge: `<p>Every child has a natural desire to explore, discover, and understand the world around them. At Rockridge Montessori, we nurture that curiosity in thoughtfully prepared classrooms where children develop independence, confidence, creativity, and a lifelong love of learning.</p><p>Proudly serving Oakland families since 1986.</p>`,
-    'oak-grove': `<p>Every child has a natural desire to explore, discover, and understand the world around them. At Rockridge Montessori at Oak Grove, we nurture that curiosity in thoughtfully prepared classrooms where children develop independence, confidence, creativity, and a lifelong love of learning.</p><p>A year-round Montessori school in Oakland’s Oak Knoll neighborhood.</p>`,
+    'oak-grove': `<p>Every child has a natural desire to explore, discover, and understand the world around them. At Oak Grove Learning, we nurture that curiosity in thoughtfully prepared classrooms where children develop independence, confidence, creativity, and a lifelong love of learning.</p><p>A year-round Montessori school in Oakland’s Oak Knoll neighborhood.</p>`,
   }),
   ctas: [
     { href: tourHref(), label: 'Schedule a Tour', variant: 'primary' },
@@ -100,8 +100,8 @@ ${features([
 
 export default {
   path: '/',
-  title: bySite({ rockridge: 'Rockridge Montessori School | Montessori Preschool in Oakland, CA', 'oak-grove': 'Rockridge Montessori at Oak Grove | Montessori in Oakland, CA' }),
-  description: bySite({ rockridge: 'Discover Rockridge Montessori School in Oakland, California. Family-owned since 1986, with an infant program and preschool through kindergarten.', 'oak-grove': 'Rockridge Montessori at Oak Grove is a year-round Montessori campus in Oakland’s Oak Knoll neighborhood for ages 18 months through kindergarten.' }),
+  title: bySite({ rockridge: 'Rockridge Montessori School | Montessori Preschool in Oakland, CA', 'oak-grove': 'Oak Grove Learning | Montessori in Oakland, CA' }),
+  description: bySite({ rockridge: 'Discover Rockridge Montessori School in Oakland, California. Family-owned since 1986, with an infant program and preschool through kindergarten.', 'oak-grove': 'Oak Grove Learning is a year-round Montessori campus in Oakland’s Oak Knoll neighborhood for ages 18 months through kindergarten.' }),
   main: [
     eventsStrip(),
     hero,

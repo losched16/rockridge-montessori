@@ -50,7 +50,10 @@ meta["rockridge-logo"] = save_sizes(rock, "rockridge-logo", [240, 480, 960])
 og = Image.open(SRC / "oak-grove-logo-source.webp").convert("RGBA")
 _r, _g, _b, _a = og.split(); _k = Image.new("L", og.size, 0)
 og = Image.merge("RGBA", (_k, _k, _k, _a))  # force pure black, keep the supplied alpha
-og = crop_pad(og)
+# Oak Grove uses the bird-and-oak-leaves mark only (no lettering): cut at the emptiest row below the leaves
+_al = og.getchannel("A"); _rows = [sum(_al.crop((0, y, og.width, y + 1)).getdata()) for y in range(round(og.height * 0.55), round(og.height * 0.68))]
+_cut = round(og.height * 0.55) + _rows.index(min(_rows))
+og = crop_pad(og.crop((0, 0, og.width, _cut)))
 meta["oak-grove-logo"] = save_sizes(og, "oak-grove-logo", [240, 480])
 
 # Favicons: the quail + oak leaves (top of the Rockridge lockup) on ivory

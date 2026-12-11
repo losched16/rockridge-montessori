@@ -4,8 +4,8 @@ import { tourHref, SITE, bySite } from '../content/site.mjs';
 const about = {
   path: '/about/',
   crumb: 'About',
-  title: bySite({ rockridge: 'About Rockridge Montessori | Family-Owned Since 1986', 'oak-grove': 'About Rockridge Montessori at Oak Grove | Oakland, CA' }),
-  description: bySite({ rockridge: 'Since 1986, Rockridge Montessori has welcomed Oakland families into a learning community built around curiosity, independence, and the wonder of childhood.', 'oak-grove': 'Opened in 2020, Rockridge Montessori at Oak Grove welcomes Oakland families into a year-round Montessori community in the Oak Knoll neighborhood.' }),
+  title: bySite({ rockridge: 'About Rockridge Montessori | Family-Owned Since 1986', 'oak-grove': 'About Oak Grove Learning | Oakland, CA' }),
+  description: bySite({ rockridge: 'Since 1986, Rockridge Montessori has welcomed Oakland families into a learning community built around curiosity, independence, and the wonder of childhood.', 'oak-grove': 'Opened in 2020, Oak Grove Learning welcomes Oakland families into a year-round Montessori community in the Oak Knoll neighborhood.' }),
   main: [
     heroCentered({
       eyebrow: bySite({ rockridge: 'ABOUT ROCKRIDGE', 'oak-grove': 'ABOUT OAK GROVE' }),
@@ -23,7 +23,7 @@ const about = {
           'Today, our mission remains centered on the child.'
         ),
         'oak-grove': P(
-          'Rockridge Montessori at Oak Grove opened in 2020 in Oakland’s Oak Knoll neighborhood, bringing a child-centered Montessori approach to a year-round school with its own teachers, classrooms, and admissions team.',
+          'Oak Grove Learning opened in 2020 in Oakland’s Oak Knoll neighborhood, bringing a child-centered Montessori approach to a year-round school with its own teachers, classrooms, and admissions team.',
           'Our classrooms combine Montessori materials, individualized guidance, and meaningful opportunities for children to develop independence, confidence, and respect for others.',
           'Today, our mission remains centered on the child.'
         ),

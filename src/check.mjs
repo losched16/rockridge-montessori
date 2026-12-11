@@ -143,7 +143,7 @@ try {
 if (!exists('404.html')) err('public', 'missing 404.html');
 
 // ── independence rules: each site must not mention or link to the other site's campus ──
-const OTHER_TEXT = SITE_KEY === 'rockridge' ? /Oak Grove|oakgrove|\btoddler/i : /Rockridge campus|Broadway|Manila|www\.rockridgemontessori\.org|\binfant|1986|Rockridge Montessori School, which/i;
+const OTHER_TEXT = SITE_KEY === 'rockridge' ? /Oak Grove|oakgrove|\btoddler/i : /Rockridge|Broadway|Manila|\binfant|1986/i;
 for (const p of pages) {
   const h = html.get(p.path);
   if (/class="campusbar"|two (Oakland )?campuses/i.test(h)) err(p.path, 'mentions two campuses');
