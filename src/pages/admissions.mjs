@@ -114,7 +114,7 @@ const guideBtn = (c) => `<a class="btn btn--primary" href="#request-guide" data-
 const tuitionFaq = faq(
   [
     { q: 'How do I get the tuition guide?', a: P(`Use the request form above, or call ${ME.short} at <a href="tel:${ME.tel}">${ME.phone}</a>.`) },
-    ...(OG_SITE ? [{ q: 'What schedules does Oak Grove offer?', a: P(`Oak Grove offers extended-day (${OG.schedules[0].hours}) and full-day (${OG.schedules[1].hours}) schedules, four or five days per week, for children approximately 18 months through kindergarten.`) }] : []),
+    ...(OG_SITE ? [{ q: 'What schedules does Oak Grove offer?', a: P(`Oak Grove offers extended-day (${OG.schedules[0].hours}) and full-day (${OG.schedules[1].hours}) schedules, three, four, or five days per week, for children approximately 18 months through kindergarten.`) }] : []),
     { q: 'Is financial assistance available?', a: P(OG_SITE ? OG.financialAssistance : 'Please ask our admissions team about current financial assistance options.') },
   ],
   { h2: 'Tuition Questions', tone: 'cream' }

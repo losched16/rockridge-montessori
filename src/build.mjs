@@ -12,7 +12,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { layout, section, btn } from './components.mjs';
 import {
-  SITE, SITE_KEY, SITE_URLS, ME, OTHER, CAMPUSES, CAMPUS_LIST, REVIEW, OAK_GROVE_REDIRECTS, MAIN_REDIRECTS, PREVIEW_ERA_REDIRECTS, campusHref,
+  SITE, SITE_KEY, SITE_URLS, ME, OTHER, CAMPUSES, CAMPUS_LIST, REVIEW, OAK_GROVE_FOUNDERS, OAK_GROVE_REDIRECTS, MAIN_REDIRECTS, PREVIEW_ERA_REDIRECTS, campusHref,
 } from './content/site.mjs';
 import { pages } from './pages/index.mjs';
 
@@ -61,7 +61,8 @@ const orgSchema = () => ({
   name: SITE.name,
   url: SITE.url,
   logo: `${SITE.url}/assets/img/logos/${ME.logo}.png`,
-  foundingDate: String(SITE.established),
+  foundingDate: String(SITE_KEY === 'oak-grove' ? ME.since : SITE.established),
+  ...(SITE_KEY === 'oak-grove' ? { founder: OAK_GROVE_FOUNDERS.map((f) => ({ '@type': 'Person', name: f.name, jobTitle: f.title })) } : {}),
   slogan: SITE.mission,
   contactPoint: [ME].map((c) => ({ '@type': 'ContactPoint', contactType: `${c.name} admissions`, telephone: c.tel, email: c.email, areaServed: 'Oakland, CA' })),
   department: [ME].map((c) => ({ '@type': 'Preschool', name: c.name, url: SITE.url + c.path })),

@@ -1,5 +1,5 @@
 import { heroCentered, imageText, textBlock, statement, section, eyebrow, tourCta, P } from '../components.mjs';
-import { tourHref, SITE, bySite } from '../content/site.mjs';
+import { tourHref, SITE, SITE_KEY, bySite, OAK_GROVE_FOUNDERS } from '../content/site.mjs';
 
 const about = {
   path: '/about/',
@@ -33,6 +33,12 @@ const about = {
       pos: '50% 50%',
       tone: 'ivory',
     }),
+    ...(SITE_KEY === 'oak-grove' ? [textBlock({
+      eyebrow: 'OUR FOUNDERS',
+      h2: 'Founded by Family',
+      body: P('Oak Grove Learning was founded in 2020 by:') + `<ul>${OAK_GROVE_FOUNDERS.map((f) => `<li><strong>${f.name}</strong>, ${f.title}</li>`).join('')}</ul>`,
+      tone: 'cream',
+    })] : []),
     statement({
       eyebrow: 'OUR MISSION',
       text: 'To inspire joyful lifelong learning and nurture curiosity, creativity, and imagination.',

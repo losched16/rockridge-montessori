@@ -171,6 +171,12 @@ export const PROGRAMS = Object.fromEntries(PROGRAM_LIST.map((k) => [k, PROGRAMS_
 
 // ── Oak Grove program facts (published on oakgrove.rockridgemontessori.org; checked 2026-11-13) ──
 // Keep these specific to Oak Grove. Re-confirm before launch.
+// Oak Grove founders (client-supplied; confirm titles and spelling before launch).
+export const OAK_GROVE_FOUNDERS = [
+  { name: 'Paul O’Valle', title: 'Sponsor and Co-Founder' },
+  { name: 'Diana O’Valle', title: 'Co-Founder and Owner' },
+  { name: 'Michael O’Valle', title: 'Co-Founder' },
+];
 export const OAK_GROVE_FACTS = {
   toddlerAges: 'approximately 18–36 months',
   // Infant program is Rockridge-only (not Oak Grove). Kept here so the age range has one source.
@@ -182,11 +188,11 @@ export const OAK_GROVE_FACTS = {
   spanish: 'Weekly Spanish classes are included for all enrolled children.',
   hours: 'Monday–Friday, 7:00 AM–6:00 PM',
   schedules: [
-    { name: 'Extended Day', hours: '8:45 AM–4:00 PM', days: '4 or 5 days per week' },
-    { name: 'Full Day', hours: '7:00 AM–6:00 PM', days: '4 or 5 days per week' },
+    { name: 'Extended Day', hours: '8:45 AM–4:00 PM', days: '3, 4, or 5 days per week' },
+    { name: 'Full Day', hours: '7:00 AM–6:00 PM', days: '3, 4, or 5 days per week' },
   ],
   financialAssistance:
-    'Oak Grove accepts families on subsidy programs, and scholarships may be available to private-pay families.',
+    'Oak Grove accepts families on subsidy programs, including CAPP, CalWORKs Stages 1–3, the Bridge Program, and MCCYN, as well as families working with BANANAS, 4Cs, and Hively.',
 };
 
 // ── Tuition ─────────────────────────────────────────────────────────────────
@@ -295,6 +301,9 @@ export const PREVIEW_ERA_REDIRECTS = {
 // status: 'confirm' = needs the client; 'verified' = checked against a source site on 2026-11-13.
 // ─────────────────────────────────────────────────────────────────────────────
 export const REVIEW = [
+  { sev: 'med', area: 'Oak Grove', item: 'Subsidies named on the Tuition page and FAQ: CAPP, CalWORKs Stages 1–3, the Bridge Program, MCCYN, plus BANANAS, 4Cs and Hively. Confirm the list and wording with leadership (OAK_GROVE_FACTS.financialAssistance). Scholarship language was removed per the packet review.', status: 'confirm' },
+  { sev: 'med', area: 'Oak Grove', item: 'Schedules: Extended Day and Full Day are listed as 3, 4, or 5 days per week (per the rate sheet and enrollment agreement). Confirm.', status: 'confirm' },
+  { sev: 'med', area: 'Oak Grove', item: 'Founders listed on the Oak Grove About page and in search data: Paul O’Valle (Sponsor and Co-Founder), Diana O’Valle (Co-Founder and Owner), Michael O’Valle (Co-Founder). Oak Grove founding year is 2020. Confirm names, titles and year (OAK_GROVE_FOUNDERS in site.mjs).', status: 'confirm' },
   { sev: 'high', area: 'Two sites', item: 'Rockridge and Oak Grove are built as two fully independent websites (separate owners, no banner, menu item, home-page section or links referring to the other campus). They share one codebase (SITE_KEY). Rockridge deploys from the repo root; Oak Grove from sites/oak-grove. Do not re-add cross-site references without the client asking.', status: 'confirm' },
   { sev: 'high', area: 'Ages', item: 'Published ages: Rockridge serves about 12 months through kindergarten, with an Infant program (about 12–24 months). Oak Grove serves about 18 months through kindergarten, with a Toddler program (about 18–36 months). Confirm exact cutoffs, and the Rockridge Transitional Kindergarten/Kindergarten offering (old site says Primary ages 2–5, early childhood 3–6).', status: 'confirm' },
   { sev: 'high', area: 'Domains', item: 'Rockridge is assumed to live at https://www.rockridgemontessori.org and Oak Grove at https://oakgrove.rockridgemontessori.org (SITE_URLS in site.mjs; used for canonical URLs and the sitemap). Confirm both, plus the email domains (Oak Grove uses oakgrovelearning.com).', status: 'confirm' },

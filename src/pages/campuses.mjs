@@ -134,7 +134,7 @@ export const oakGrove = {
     ),
     section(
       `<div class="wrap pair"><div>${eyebrow('FLEXIBLE SCHEDULING')}<h2 style="margin-bottom:1.2rem">Schedules That Fit Your Family</h2><div class="prose">${P(
-        `Oak Grove offers extended-day (${OG.schedules[0].hours}) and full-day (${OG.schedules[1].hours}) schedules, four or five days a week.`,
+        `Oak Grove offers extended-day (${OG.schedules[0].hours}) and full-day (${OG.schedules[1].hours}) schedules, three, four, or five days a week.`,
         'Families should contact the school to confirm current availability and program-specific scheduling.'
       )}</div></div><div>${eyebrow('ENRICHMENT')}<h2 style="margin-bottom:1.2rem">Beyond the Classroom Walls</h2><div class="prose">${P(
         'Oak Grove includes weekly Spanish classes for enrolled children, along with opportunities for physical, creative, and cultural exploration.'
